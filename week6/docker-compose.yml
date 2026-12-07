@@ -1,0 +1,35 @@
+# Week 6 — CDN Lokal · Origin + Edge Proxy Cache
+# Semua berjalan di Node1 (192.168.56.102) sesuai arsitektur
+# Origin : host :8082 → container :80  (serve file langsung)
+# Edge   : host :8083 → container :80  (proxy_cache ke Origin)
+#
+# Mulai  : docker compose up -d
+# Stop   : docker compose down -v
+# Log HIT: docker compose logs -f edge
+
+services:
+
+  # ── Origin · Nginx · melayani file video langsung ─────────────────────
+  origin:
+    image: nginx:alpine
+    ports:
+      - "8082:80"
+    volumes:
+      - ./files:/usr/share/nginx/html:ro
+      - ./origin/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+
+  # ── Edge · Nginx · proxy cache di depan Origin ────────────────────────
+  edge:
+    image: nginx:alpine
+    ports:
+      - "8083:80"
+    volumes:
+      - ./edge/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - edge-cache:/var/cache/nginx
+    depends_on:
+      - origin
+    restart: unless-stopped
+
+volumes:
+  edge-cache:

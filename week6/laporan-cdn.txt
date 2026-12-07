@@ -1,0 +1,1104 @@
+2026-11-24T08:28:25+00:00
+Origin: HTTP 200, bytes=5000000, waktu=0.038142s
+HTTP/1.1 200 OK
+Content-Length: 5000000
+X-Cache-Status: MISS
+HTTP/1.1 200 OK
+Content-Length: 5000000
+X-Cache-Status: HIT
+
+=== Tahap 1: sebelum tes Origin ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+b93fc2d641b6   week6-origin-1   0.00%     6.922MiB / 2.235GiB   0.30%     15.5kB / 10MB   11.5MB / 24.6kB   3
+3c930bddf8f4   week6-edge-1     0.00%     4.129MiB / 2.235GiB   0.18%     5.02MB / 10MB   0B / 10MB         4
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 15m30s max duration (incl. graceful stop):
+              * download_once: 1000 iterations shared among 1000 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+Init            [  62% ] 0622/1000 VUs initialized
+download_once   [   0% ]
+
+running (00m00.7s), 0457/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m00.7s/15m0s  0000/1000 shared iters
+
+running (00m01.7s), 0793/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m01.6s/15m0s  0000/1000 shared iters
+
+running (00m02.6s), 1000/1000 VUs, 1 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m02.6s/15m0s  0001/1000 shared iters
+
+running (00m03.7s), 0992/1000 VUs, 8 complete and 0 interrupted iterations
+download_once   [   1% ] 1000 VUs  00m03.7s/15m0s  0008/1000 shared iters
+
+running (00m04.6s), 0978/1000 VUs, 22 complete and 0 interrupted iterations
+download_once   [   2% ] 1000 VUs  00m04.6s/15m0s  0022/1000 shared iters
+
+running (00m05.7s), 0967/1000 VUs, 34 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m05.6s/15m0s  0034/1000 shared iters
+
+running (00m06.7s), 0961/1000 VUs, 39 complete and 0 interrupted iterations
+download_once   [   4% ] 1000 VUs  00m06.7s/15m0s  0039/1000 shared iters
+
+running (00m07.7s), 0927/1000 VUs, 73 complete and 0 interrupted iterations
+download_once   [   7% ] 1000 VUs  00m07.7s/15m0s  0073/1000 shared iters
+
+running (00m08.7s), 0906/1000 VUs, 94 complete and 0 interrupted iterations
+download_once   [   9% ] 1000 VUs  00m08.7s/15m0s  0094/1000 shared iters
+
+running (00m09.7s), 0819/1000 VUs, 181 complete and 0 interrupted iterations
+download_once   [  18% ] 1000 VUs  00m09.7s/15m0s  0181/1000 shared iters
+
+running (00m10.7s), 0738/1000 VUs, 262 complete and 0 interrupted iterations
+download_once   [  26% ] 1000 VUs  00m10.7s/15m0s  0262/1000 shared iters
+
+running (00m11.7s), 0560/1000 VUs, 440 complete and 0 interrupted iterations
+download_once   [  44% ] 1000 VUs  00m11.7s/15m0s  0440/1000 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1000   79.947519/s
+    checks_succeeded...: 98.80% 988 out of 1000
+    checks_failed......: 1.20%  12 out of 1000
+
+    ✗ file download returned HTTP 200
+      ↳  98% — ✓ 988 / ✗ 12
+
+    HTTP
+    http_req_duration..............: avg=8.95s min=153.59ms med=9.08s max=11.9s  p(90)=11.42s p(95)=11.66s
+      { expected_response:true }...: avg=9.05s min=1.03s    med=9.11s max=11.9s  p(90)=11.43s p(95)=11.66s
+    http_req_failed................: 1.20%  12 out of 1000
+    http_reqs......................: 1000   79.947519/s
+
+    EXECUTION
+    iteration_duration.............: avg=9.69s min=931.02ms med=10s   max=12.38s p(90)=11.77s p(95)=11.96s
+    iterations.....................: 1000   79.947519/s
+    vus............................: 554    min=0          max=1000
+    vus_max........................: 1000   min=626        max=1000
+
+    NETWORK
+    data_received..................: 4.9 GB 395 MB/s
+    data_sent......................: 87 kB  7.0 kB/s
+
+
+
+
+running (00m12.5s), 0000/1000 VUs, 1000 complete and 0 interrupted iterations
+download_once ✓ [ 100% ] 1000 VUs  00m12.5s/15m0s  1000/1000 shared iters
+
+=== Tahap 1: setelah tes Origin ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+b93fc2d641b6   week6-origin-1   0.00%     6.957MiB / 2.235GiB   0.30%     56.1MB / 5.73GB   11.6MB / 24.6kB   3
+3c930bddf8f4   week6-edge-1     0.00%     4.125MiB / 2.235GiB   0.18%     5.02MB / 10MB     0B / 10MB         4
+Origin siap: HTTP 200, bytes=5000000
+HTTP/1.1 200 OK
+Content-Length: 5000000
+X-Cache-Status: HIT
+
+=== Tahap 2: sebelum tes Edge ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+b93fc2d641b6   week6-origin-1   0.00%     3.984MiB / 2.235GiB   0.17%     4.88kB / 5.01MB   1.63MB / 8.19kB   3
+3c930bddf8f4   week6-edge-1     0.00%     4.125MiB / 2.235GiB   0.18%     5.02MB / 15MB     983kB / 10MB      4
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 15m30s max duration (incl. graceful stop):
+              * download_once: 1000 iterations shared among 1000 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+Init            [  72% ] 0718/1000 VUs initialized
+download_once   [   0% ]
+
+running (00m00.7s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m00.7s/15m0s  0000/1000 shared iters
+
+running (00m01.8s), 1000/1000 VUs, 7 complete and 0 interrupted iterations
+download_once   [   1% ] 1000 VUs  00m01.8s/15m0s  0007/1000 shared iters
+
+running (00m02.9s), 0987/1000 VUs, 13 complete and 0 interrupted iterations
+download_once   [   1% ] 1000 VUs  00m02.9s/15m0s  0013/1000 shared iters
+
+running (00m03.8s), 0881/1000 VUs, 119 complete and 0 interrupted iterations
+download_once   [  12% ] 1000 VUs  00m03.8s/15m0s  0119/1000 shared iters
+
+running (00m04.8s), 0872/1000 VUs, 128 complete and 0 interrupted iterations
+download_once   [  13% ] 1000 VUs  00m04.8s/15m0s  0128/1000 shared iters
+
+running (00m05.7s), 0860/1000 VUs, 140 complete and 0 interrupted iterations
+download_once   [  14% ] 1000 VUs  00m05.7s/15m0s  0140/1000 shared iters
+
+running (00m06.7s), 0855/1000 VUs, 145 complete and 0 interrupted iterations
+download_once   [  14% ] 1000 VUs  00m06.7s/15m0s  0145/1000 shared iters
+
+running (00m07.7s), 0843/1000 VUs, 157 complete and 0 interrupted iterations
+download_once   [  16% ] 1000 VUs  00m07.7s/15m0s  0157/1000 shared iters
+
+running (00m08.7s), 0837/1000 VUs, 163 complete and 0 interrupted iterations
+download_once   [  16% ] 1000 VUs  00m08.7s/15m0s  0163/1000 shared iters
+
+running (00m09.7s), 0812/1000 VUs, 188 complete and 0 interrupted iterations
+download_once   [  19% ] 1000 VUs  00m09.7s/15m0s  0188/1000 shared iters
+
+running (00m10.7s), 0787/1000 VUs, 213 complete and 0 interrupted iterations
+download_once   [  21% ] 1000 VUs  00m10.7s/15m0s  0213/1000 shared iters
+
+running (00m11.8s), 0725/1000 VUs, 275 complete and 0 interrupted iterations
+download_once   [  28% ] 1000 VUs  00m11.8s/15m0s  0275/1000 shared iters
+
+running (00m12.7s), 0410/1000 VUs, 590 complete and 0 interrupted iterations
+download_once   [  59% ] 1000 VUs  00m12.7s/15m0s  0590/1000 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1000   73.944427/s
+    checks_succeeded...: 89.30% 893 out of 1000
+    checks_failed......: 10.70% 107 out of 1000
+
+    ✗ file download returned HTTP 200
+      ↳  89% — ✓ 893 / ✗ 107
+
+    HTTP
+    http_req_duration..............: avg=9.46s  min=381.08ms med=10.57s max=12.97s p(90)=12.01s p(95)=12.16s
+      { expected_response:true }...: avg=10.4s  min=724.49ms med=10.75s max=12.97s p(90)=12.04s p(95)=12.21s
+    http_req_failed................: 10.70% 107 out of 1000
+    http_reqs......................: 1000   73.944427/s
+
+    EXECUTION
+    iteration_duration.............: avg=10.31s min=1.04s    med=11.75s max=13.47s p(90)=12.75s p(95)=12.88s
+    iterations.....................: 1000   73.944427/s
+    vus............................: 385    min=0           max=1000
+    vus_max........................: 1000   min=721         max=1000
+
+    NETWORK
+    data_received..................: 4.5 GB 330 MB/s
+    data_sent......................: 87 kB  6.4 kB/s
+
+
+
+
+running (00m13.5s), 0000/1000 VUs, 1000 complete and 0 interrupted iterations
+download_once ✓ [ 100% ] 1000 VUs  00m13.5s/15m0s  1000/1000 shared iters
+
+=== Tahap 2: setelah tes Edge ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+b93fc2d641b6   week6-origin-1   0.00%     3.223MiB / 2.235GiB   0.14%     4.96kB / 5.01MB   1.63MB / 8.19kB   3
+3c930bddf8f4   week6-edge-1     0.00%     4.215MiB / 2.235GiB   0.18%     59.4MB / 5.25GB   983kB / 10MB      4
+
+=== Log HIT Edge ===
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT
+edge-1  | 192.168.56.102 "GET /test-5mb.bin HTTP/1.1" status=200 bytes=5000000 cache=HIT

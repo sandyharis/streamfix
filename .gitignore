@@ -1,0 +1,17 @@
+*.tar.gz
+*.zip
+*.env
+!.env.example
+.aws/
+.ssh/
+.docker/
+.config/
+.copilot/
+.kiro-server/
+.bash_history
+.lesshst
+.wget-hsts
+node_modules/
+__pycache__/
+.venv/
+*.tar.gz

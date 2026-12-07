@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1900" viewBox="0 0 1700 1900" role="img" aria-labelledby="title desc">
+  <title id="title">Flowchart Demonstrasi Studi Kasus Week 1 sampai 6</title>
+  <desc id="desc">Alur demonstrasi berurutan untuk layanan login, dashboard, dan pemutaran video.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#718198"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#18865b"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #17233b; }
+      .title { font-size: 34px; font-weight: 750; }
+      .subtitle { font-size: 17px; fill: #63728a; }
+      .row { fill: #fff; stroke: #dce4ef; stroke-width: 1.5; }
+      .week { font-size: 20px; font-weight: 750; }
+      .label { font-size: 15px; font-weight: 700; }
+      .body { font-size: 13px; fill: #52637a; }
+      .tiny { font-size: 12px; fill: #64748b; }
+      .step { fill: #f3f7fc; stroke: #cbd7e6; stroke-width: 1.2; }
+      .action { fill: #eaf2ff; stroke: #8db4ff; stroke-width: 1.2; }
+      .verify { fill: #e9f8f0; stroke: #84d1a5; stroke-width: 1.2; }
+      .warn { fill: #fff6e6; stroke: #edc46f; stroke-width: 1.2; }
+      .fail { fill: #fff0ef; stroke: #ef9b96; stroke-width: 1.2; }
+      .arrow { fill: none; stroke: #718198; stroke-width: 2; marker-end: url(#arrow); }
+      .arrowGreen { fill: none; stroke: #18865b; stroke-width: 2; marker-end: url(#arrowGreen); }
+    </style>
+  </defs>
+  <rect width="1700" height="1900" fill="#f5f8fc"/>
+  <text class="title" x="64" y="66">Flowchart Demonstrasi Week 1–6</text>
+  <text class="subtitle" x="64" y="101">Fitur aplikasi: login · dashboard · play video | setiap tahap: simulasi → observasi → verifikasi</text>
+
+  <rect x="750" y="128" width="200" height="54" rx="27" fill="#17233b"/>
+  <text x="850" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">MULAI DEMO</text>
+  <path class="arrow" d="M850 182 V203"/>
+
+  <!-- Week 1 -->
+  <g>
+    <rect class="row" x="70" y="211" width="1560" height="218" rx="18"/>
+    <circle cx="112" cy="250" r="23" fill="#3478f6"/>
+    <text x="112" y="257" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">1</text>
+    <text class="week" x="151" y="257">Disaster Recovery · Docker Swarm</text>
+    <rect class="step" x="118" y="284" width="380" height="101" rx="12"/>
+    <text class="label" x="140" y="314">Beri beban</text>
+    <text class="body" x="140" y="340">Deploy service ke 3 node; jalankan</text>
+    <text class="body" x="140" y="361">load test 500 VU ke IP Manager.</text>
+    <path class="arrow" d="M498 335 H557"/>
+    <rect class="action" x="565" y="284" width="490" height="101" rx="12"/>
+    <text class="label" x="587" y="314">Simulasikan kegagalan</text>
+    <text class="body" x="587" y="340">Saat uji berlangsung, putuskan Node 2.</text>
+    <text class="body" x="587" y="361">Swarm mendeteksi node tidak tersedia.</text>
+    <path class="arrow" d="M1055 335 H1114"/>
+    <rect class="verify" x="1122" y="284" width="440" height="101" rx="12"/>
+    <text class="label" x="1144" y="314">Verifikasi</text>
+    <text class="body" x="1144" y="340">Cek docker service ps; replica dibuat</text>
+    <text class="body" x="1144" y="361">ulang di Node 1/3 dan beban tetap dilayani.</text>
+  </g>
+  <path class="arrow" d="M850 429 V451"/>
+
+  <!-- Week 2 -->
+  <g>
+    <rect class="row" x="70" y="459" width="1560" height="218" rx="18"/>
+    <circle cx="112" cy="498" r="23" fill="#3478f6"/>
+    <text x="112" y="505" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">2</text>
+    <text class="week" x="151" y="505">Auto Scaling · skala replika saat beban naik</text>
+    <rect class="step" x="118" y="532" width="380" height="101" rx="12"/>
+    <text class="label" x="140" y="562">Mulai dari satu replica</text>
+    <text class="body" x="140" y="588">web=1; naikkan beban dari 1 hingga</text>
+    <text class="body" x="140" y="609">1.000 VU sambil amati response time.</text>
+    <path class="arrow" d="M498 583 H557"/>
+    <rect class="fail" x="565" y="532" width="490" height="101" rx="12"/>
+    <text class="label" x="587" y="562">Tandai kondisi kewalahan</text>
+    <text class="body" x="587" y="588">Custom autoscaler membaca metrik CPU/latency</text>
+    <text class="body" x="587" y="609">lalu meminta Swarm menaikkan replica otomatis.</text>
+    <path class="arrow" d="M1055 583 H1114"/>
+    <rect class="verify" x="1122" y="532" width="440" height="101" rx="12"/>
+    <text class="label" x="1144" y="562">Verifikasi</text>
+    <text class="body" x="1144" y="588">Pastikan replica bertambah otomatis; ukur</text>
+    <text class="body" x="1144" y="609">response time saat 1.000 VU dipertahankan.</text>
+  </g>
+  <path class="arrow" d="M850 677 V699"/>
+
+  <!-- Week 3 -->
+  <g>
+    <rect class="row" x="70" y="707" width="1560" height="218" rx="18"/>
+    <circle cx="112" cy="746" r="23" fill="#3478f6"/>
+    <text x="112" y="753" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">3</text>
+    <text class="week" x="151" y="753">Resource Isolation · limit container</text>
+    <rect class="step" x="118" y="780" width="380" height="101" rx="12"/>
+    <text class="label" x="140" y="810">Atur resource</text>
+    <text class="body" x="140" y="836">Jalankan app + DB via Compose; set</text>
+    <text class="body" x="140" y="857">contoh limit CPU 0,5 dan memori 256 MiB.</text>
+    <path class="arrow" d="M498 831 H557"/>
+    <rect class="action" x="565" y="780" width="490" height="101" rx="12"/>
+    <text class="label" x="587" y="810">Tekan layanan</text>
+    <text class="body" x="587" y="836">Jalankan docker stats, lalu kirim beban</text>
+    <text class="body" x="587" y="857">berat sebesar 1.000 VU ke aplikasi.</text>
+    <path class="arrow" d="M1055 831 H1114"/>
+    <rect class="verify" x="1122" y="780" width="440" height="101" rx="12"/>
+    <text class="label" x="1144" y="810">Verifikasi</text>
+    <text class="body" x="1144" y="836">Pemakaian container tertahan sesuai limit;</text>
+    <text class="body" x="1144" y="857">host tetap dapat digunakan.</text>
+  </g>
+  <path class="arrow" d="M850 925 V947"/>
+
+  <!-- Week 4 -->
+  <g>
+    <rect class="row" x="70" y="955" width="1560" height="218" rx="18"/>
+    <circle cx="112" cy="994" r="23" fill="#3478f6"/>
+    <text x="112" y="1001" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">4</text>
+    <text class="week" x="151" y="1001">Microservices · partial failure</text>
+    <rect class="step" x="118" y="1028" width="380" height="101" rx="12"/>
+    <text class="label" x="140" y="1058">Siapkan layanan terpisah</text>
+    <text class="body" x="140" y="1084">Pisahkan API login/dashboard dari layanan</text>
+    <text class="body" x="140" y="1105">Origin video pada network internal.</text>
+    <path class="arrow" d="M498 1079 H557"/>
+    <rect class="action" x="565" y="1028" width="490" height="101" rx="12"/>
+    <text class="label" x="587" y="1058">Buat partial failure</text>
+    <text class="body" x="587" y="1084">Bypass cache pada video; hentikan Origin</text>
+    <text class="body" x="587" y="1105">untuk simulasi partial failure.</text>
+    <path class="arrow" d="M1055 1079 H1114"/>
+    <rect class="verify" x="1122" y="1028" width="440" height="101" rx="12"/>
+    <text class="label" x="1144" y="1058">Verifikasi graceful degradation</text>
+    <text class="body" x="1144" y="1084">Login/dashboard tetap hidup; player memberi</text>
+    <text class="body" x="1144" y="1105">pesan gangguan / tombol coba lagi.</text>
+  </g>
+  <path class="arrow" d="M850 1173 V1195"/>
+
+  <!-- Week 5 -->
+  <g>
+    <rect class="row" x="70" y="1203" width="1560" height="218" rx="18"/>
+    <circle cx="112" cy="1242" r="23" fill="#3478f6"/>
+    <text x="112" y="1249" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">5</text>
+    <text class="week" x="151" y="1249">Caching · bandingkan bypass DB dengan Redis</text>
+    <rect class="step" x="118" y="1276" width="380" height="101" rx="12"/>
+    <text class="label" x="140" y="1306">Tahap A · bypass cache</text>
+    <text class="body" x="140" y="1332">Kirim 1.000 VU untuk data yang sama;</text>
+    <text class="body" x="140" y="1353">aplikasi membaca langsung dari database.</text>
+    <path class="arrow" d="M498 1327 H557"/>
+    <rect class="action" x="565" y="1276" width="490" height="101" rx="12"/>
+    <text class="label" x="587" y="1306">Tahap B · aktifkan Redis</text>
+    <text class="body" x="587" y="1332">Alihkan pembacaan ke cache; ulangi beban</text>
+    <text class="body" x="587" y="1353">yang sama dan ukur hit/miss serta CPU DB.</text>
+    <path class="arrow" d="M1055 1327 H1114"/>
+    <rect class="verify" x="1122" y="1276" width="440" height="101" rx="12"/>
+    <text class="label" x="1144" y="1306">Verifikasi perbandingan</text>
+    <text class="body" x="1144" y="1332">Cache hit dilayani dari RAM; beban DB</text>
+    <text class="body" x="1144" y="1353">turun dibanding tahap bypass.</text>
+  </g>
+  <path class="arrow" d="M850 1421 V1443"/>
+
+  <!-- Week 6 -->
+  <g>
+    <rect class="row" x="70" y="1451" width="1560" height="218" rx="18"/>
+    <circle cx="112" cy="1490" r="23" fill="#3478f6"/>
+    <text x="112" y="1497" text-anchor="middle" font-size="18" font-weight="750" fill="#fff">6</text>
+    <text class="week" x="151" y="1497">CDN Lokal · Edge Nginx Proxy Cache</text>
+    <rect class="step" x="118" y="1524" width="380" height="101" rx="12"/>
+    <text class="label" x="140" y="1554">Tahap A · direct Origin</text>
+    <text class="body" x="140" y="1580">Jalankan 1.000 VU ke Origin :8082</text>
+    <text class="body" x="140" y="1601">untuk mengunduh file statis.</text>
+    <path class="arrow" d="M498 1575 H557"/>
+    <rect class="action" x="565" y="1524" width="490" height="101" rx="12"/>
+    <text class="label" x="587" y="1554">Tahap B · lewat Edge</text>
+    <text class="body" x="587" y="1580">Ulangi 1.000 VU via Edge :8083; cek</text>
+    <text class="body" x="587" y="1601">header X-Cache-Status dan log cache=HIT.</text>
+    <path class="arrowGreen" d="M1055 1575 H1114"/>
+    <rect class="verify" x="1122" y="1524" width="440" height="101" rx="12"/>
+    <text class="label" x="1144" y="1554">Verifikasi hasil</text>
+    <text class="body" x="1144" y="1580">Edge mengirim file dari cache; kenaikan</text>
+    <text class="body" x="1144" y="1601">Network I/O Origin jauh lebih kecil.</text>
+  </g>
+  <path class="arrowGreen" d="M850 1669 V1700"/>
+  <rect x="735" y="1708" width="230" height="56" rx="28" fill="#18865b"/>
+  <text x="850" y="1743" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">SELESAI</text>
+  <text class="tiny" x="70" y="1825">Hasil terukur seperti response time, CPU, dan I/O mengikuti eksperimen aktual; diagram merangkum alur demo yang direncanakan.</text>
+</svg>

@@ -1,0 +1,61 @@
+# Week 3 — Resource Limit & Isolation (standalone, tanpa Swarm)
+# Membuktikan Docker membatasi CPU dan RAM container
+# Deploy: docker compose -f streamfix/docker-compose.week3.yml up -d
+# Pantau: docker stats --no-stream
+
+services:
+
+  # ── Web · Nginx · resource limit 0.5 CPU / 256 MiB ──────────────────
+  web:
+    image: nginx:alpine
+    container_name: streamfix_week3_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./videos:/usr/share/nginx/html/videos:ro
+      - ./images:/usr/share/nginx/html/images:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - week3_network
+
+  # ── Database · PostgreSQL 15 · resource limit 0.5 CPU / 256 MiB ─────
+  db:
+    image: postgres:15-alpine
+    container_name: streamfix_week3_db
+    environment:
+      POSTGRES_USER: streamfix_user
+      POSTGRES_PASSWORD: streamfix_pass
+      POSTGRES_DB: streamfix_db
+    volumes:
+      - pg_week3_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U streamfix_user -d streamfix_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - week3_network
+
+volumes:
+  pg_week3_data:
+
+networks:
+  week3_network:
+    name: streamfix_week3_network
+    driver: bridge

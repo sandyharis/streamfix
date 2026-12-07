@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamFix | Watch Everywhere</title>
+
+<style>
+:root {
+    --red: #e50914;
+    --bg: #080b12;
+    --card: #171c28;
+    --text: #fff;
+    --muted: #a5adbd;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 70px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,11,18,.96);
+}
+
+.logo {
+    color: var(--red);
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+.search {
+    background: #222938;
+    color: white;
+    border: 1px solid #41495a;
+    border-radius: 7px;
+    padding: 10px 14px;
+    width: 190px;
+    outline: none;
+}
+
+.hero {
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    padding: 55px 7%;
+    background:
+      linear-gradient(90deg, #080b12 5%, rgba(8,11,18,.8) 45%, transparent),
+      linear-gradient(0deg, #080b12, transparent 45%),
+      url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600")
+      center/cover;
+}
+
+.hero-content { max-width: 560px; }
+
+.tag {
+    color: #ff444c;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d0d4df;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    border: none;
+    border-radius: 5px;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.btn-play { background: white; color: black; }
+.btn-list { background: #414858; color: white; }
+.btn:hover { opacity: .8; transform: scale(1.03); }
+
+main { padding: 25px 5% 60px; }
+
+footer {
+    padding: 35px 5%;
+    text-align: center;
+    background: #0d111b;
+    border-top: 1px solid #252c3a;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 22px 0 17px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    background: #202736;
+    color: white;
+    border: 1px solid #394255;
+    padding: 9px 17px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filter.active, .filter:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.movie {
+    background: var(--card);
+    border-radius: 9px;
+    overflow: hidden;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.movie:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px #0009;
+}
+
+.poster {
+    height: 145px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.poster::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #0006;
+    font-size: 30px;
+    opacity: 0;
+    transition: .2s;
+}
+
+.movie:hover .poster::after { opacity: 1; }
+
+.movie-info { padding: 13px; }
+
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.movie-info p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.movie-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.play-small, .fav {
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: white;
+    font-size: 19px;
+}
+
+.fav.selected { color: var(--red); }
+
+.empty {
+    color: var(--muted);
+    padding: 25px 0;
+    grid-column: 1/-1;
+}
+/* VIDEO PLAYER */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000e;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show { display: flex; }
+
+.player-box {
+    width: min(900px, 100%);
+    background: #111722;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.player-top {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close {
+    color: white;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    background: black;
+}
+
+.player-caption {
+    padding: 15px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    nav { padding: 0 4%; }
+    .logo { font-size: 21px; }
+    .nav-links { gap: 10px; }
+    .nav-links a { display: none; }
+    .search { width: 135px; }
+    .hero { min-height: 420px; padding: 35px 6%; }
+    .catalog { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .poster { height: 120px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">STREAMFIX</div>
+    <div class="nav-links">
+        <a onclick="showCategory('Semua')">Home</a>
+        <a onclick="showCategory('Music')">Music</a>
+        <a onclick="showFavorites()">My List</a>
+        <input class="search" id="search"
+          placeholder="Cari film..."
+          oninput="renderMovies()">
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="tag">STREAMFIX ORIGINAL</div>
+        <h1>WATCH<br>EVERYWHERE.</h1>
+        <p>
+            Nikmati pengalaman streaming hiburan digital.
+            Temukan berbagai tayangan menarik kapan saja
+            dan di mana saja bersama StreamFix.
+        </p>
+        <button class="btn btn-play"
+          onclick="playMovie(0)">▶ Play Now</button>
+        <button class="btn btn-list"
+          onclick="addFavorite(0)">＋ My List</button>
+    </div>
+</section>
+
+<main>
+    <h2 class="section-title" id="catalogTitle">Explore Music</h2>
+
+    <div class="filters">
+        <button class="filter active"
+          onclick="showCategory('Semua',this)">Semua</button>
+        <button class="filter"
+          onclick="showCategory('Music',this)">Music</button>
+    </div>
+
+    <div class="catalog" id="catalog"></div>
+</main>
+
+<div class="modal" id="playerModal"
+  onclick="if(event.target===this)closePlayer()">
+    <div class="player-box">
+        <div class="player-top">
+            <h3 id="playerTitle">Now Playing</h3>
+            <button class="close" onclick="closePlayer()">×</button>
+        </div>
+
+        <video id="videoPlayer" controls playsinline
+          controlsList="nodownload">
+            Browser kamu tidak mendukung video HTML5.
+        </video>
+
+        <div class="player-caption">
+            STREAMFIX PLAYER · Enjoy your entertainment
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="logo">STREAMFIX</div>
+    <p style="margin-top:12px">
+      Cloud Streaming Platform · Powered by Docker Swarm
+    </p>
+    <p style="margin-top:8px">
+      © 2026 StreamFix. Academic Project.
+      <br>
+      Developed by <strong>Haris Sandy Setiawan</strong> |
+      Information Systems – UIN Sunan Ampel Surabaya
+    </p>
+</footer>
+
+<script>
+
+const movies = [
+ {
+  title:"Aku Ada Untukmu",
+  category:"Music",
+  year:"2024",
+  rating:"9.0",
+  poster:"/images/aku-ada-untukmu.png",
+  video:"/videos/perunggu.mp4"
+ },
+ {
+  title:"Gemilang",
+  category:"Music",
+  year:"2006",
+  rating:"7.8",
+  poster:"/images/gemilang.png",
+  video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+ },
+ {
+  title:"Ini abadi",
+  category:"Music",
+  year:"2013",
+  rating:"8.2",
+  poster:"/images/ini_abadi.png",
+  video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+ },
+ {
+  title:"33x",
+  category:"Music",
+  year:"2013",
+  rating:"7.9",
+  poster:"/images/33x.png",
+  video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+ },
+ {
+  title:"Kalibata, 2012",
+  category:"Music",
+  year:"2013",
+  rating:"8.1",
+  poster:"/images/kalibata-2012.png",
+  video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+ },
+ {
+  title:"Biang Lara",
+  category:"Music",
+  year:"2013",
+  rating:"7.7",
+  poster:"/images/biang-lara.png",
+  video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+ }
+];
+
+let category = "Semua";
+let favorites = JSON.parse(localStorage.getItem("streamfix_favorites") || "[]");
+let favoriteOnly = false;
+
+function renderMovies() {
+ const query = document.getElementById("search").value.toLowerCase();
+ const catalog = document.getElementById("catalog");
+
+ const filtered = movies.map((m,i)=>({...m,id:i})).filter(m=>{
+  return (category==="Semua" || m.category===category) &&
+   (!favoriteOnly || favorites.includes(m.id)) &&
+   (m.title.toLowerCase().includes(query) ||
+    m.category.toLowerCase().includes(query));
+ });
+
+ catalog.innerHTML = filtered.length ? filtered.map(m=>`
+  <article class="movie">
+   <div class="poster" style="background-image:url('${m.poster}')"
+    onclick="playMovie(${m.id})"></div>
+   <div class="movie-info">
+    <h3>${m.title}</h3>
+    <p>${m.category} · ${m.year} · ★ ${m.rating}</p>
+    <div class="movie-actions">
+     <button class="play-small" onclick="playMovie(${m.id})">▶ Play</button>
+     <button class="fav ${favorites.includes(m.id)?"selected":""}"
+       onclick="addFavorite(${m.id})">
+       ${favorites.includes(m.id)?"♥":"♡"}
+     </button>
+    </div>
+   </div>
+  </article>
+ `).join("") : '<p class="empty">Film tidak ditemukan.</p>';
+}
+
+function playMovie(id) {
+ const movie = movies[id];
+ const video = document.getElementById("videoPlayer");
+
+ document.getElementById("playerTitle").textContent = movie.title;
+ document.getElementById("playerModal").classList.add("show");
+
+ video.src = movie.video;
+ video.load();
+
+ video.play().catch(()=>{
+   alert("Video belum dapat diputar. Periksa koneksi internet atau coba tekan tombol Play pada player.");
+ });
+}
+
+function closePlayer() {
+ const video = document.getElementById("videoPlayer");
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ document.getElementById("playerModal").classList.remove("show");
+}
+
+function addFavorite(id) {
+ if(favorites.includes(id)) {
+  favorites = favorites.filter(x=>x!==id);
+ } else {
+  favorites.push(id);
+ }
+
+ localStorage.setItem("streamfix_favorites",JSON.stringify(favorites));
+ renderMovies();
+}
+
+function showCategory(value,button) {
+ category = value;
+ favoriteOnly = false;
+
+ document.getElementById("catalogTitle").textContent =
+   value==="Semua" ? "Explore Music" : value+" Music";
+
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+
+ renderMovies();
+}
+
+function showFavorites() {
+ favoriteOnly = true;
+ category = "Semua";
+ document.getElementById("catalogTitle").textContent = "My List";
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ renderMovies();
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") closePlayer();
+});
+
+renderMovies();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>StreamFix | Musik untukmu</title>
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #080808;
+    --surface: #181818;
+    --surface-raised: #252525;
+    --line: #363636;
+    --text: #fff;
+    --muted: #b3b3b3;
+    --accent: #e50914;
+    --danger: #ff7777;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+.brand-mark {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border-radius: 5px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 18px;
+}
+.muted { color: var(--muted); }
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 750;
+    transition: transform .18s ease, filter .18s ease;
+}
+.button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.button.secondary {
+    border-color: var(--line);
+    background: var(--surface-raised);
+    color: var(--text);
+}
+.button.quiet {
+    min-height: 36px;
+    padding: 6px 10px;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--muted);
+}
+.button.danger { color: var(--danger); }
+.icon-button {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--muted);
+}
+
+.auth-screen {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 28px 18px;
+    background:
+        radial-gradient(ellipse at 18% 18%, #e509141c, transparent 37%),
+        radial-gradient(ellipse at 90% 80%, #e509140f, transparent 34%),
+        var(--bg);
+}
+.auth-shell { width: min(440px, 100%); }
+.auth-intro { margin: 34px 0 24px; }
+.auth-intro h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(32px, 8vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+.auth-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #191a21ee;
+    box-shadow: 0 24px 80px #0005;
+}
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 11px;
+    background: var(--bg);
+}
+.auth-tab {
+    min-height: 39px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+}
+.auth-tab.active { background: var(--surface-raised); color: var(--text); }
+.form-fields { display: grid; gap: 15px; margin-top: 21px; }
+.field { display: grid; gap: 7px; color: #dedde3; font-size: 13px; font-weight: 650; }
+.field input, .search-input, .playlist-input {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #111218;
+    color: var(--text);
+}
+.field input::placeholder, .search-input::placeholder, .playlist-input::placeholder { color: #777783; }
+.auth-submit { width: 100%; margin-top: 21px; }
+.form-message { min-height: 22px; margin: 10px 0 0; color: var(--danger); font-size: 13px; }
+.auth-note { margin: 17px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+.app-header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px max(5vw, 20px);
+    border-bottom: 1px solid #ffffff0d;
+    background: #080808ed;
+    backdrop-filter: blur(16px);
+}
+.header-left, .header-right { display: flex; align-items: center; gap: 14px; }
+.header-right { margin-left: auto; }
+.nav-button {
+    min-height: 37px;
+    padding: 6px 11px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 650;
+}
+.nav-button.active, .nav-button:hover { background: var(--surface-raised); color: var(--text); }
+.user-chip {
+    max-width: 180px;
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.search-wrap { position: relative; width: min(270px, 26vw); }
+.search-wrap::before {
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    color: var(--muted);
+    content: "⌕";
+    font-size: 21px;
+    pointer-events: none;
+}
+.search-input { min-height: 39px; padding: 7px 12px 7px 35px; }
+.page { width: min(1500px, 100%); margin: 0 auto; padding: 20px max(4vw, 20px) 60px; }
+.hero {
+    position: relative;
+    display: flex;
+    min-height: clamp(360px, 54vw, 590px);
+    align-items: flex-end;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(24px, 5vw, 64px);
+    border-radius: 9px;
+    background: #181818;
+}
+.hero-art {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    overflow: hidden;
+}
+.hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: .9;
+    transform: scale(1.01);
+    transition: opacity .35s ease, transform 2s ease;
+}
+.hero-art img.is-changing { opacity: .2; }
+.hero:hover .hero-art img { transform: scale(1.06) translateX(-2%); }
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(0deg, #080808 0%, #080808d9 12%, transparent 62%),
+        linear-gradient(90deg, #080808e8 0%, #080808a6 36%, #0808081c 76%);
+    content: "";
+    pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; max-width: 650px; padding: 30px 0 26px; }
+.hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #f1f1f1;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+.hero-kicker::before {
+    width: 5px;
+    height: 18px;
+    background: var(--accent);
+    content: "";
+}
+.hero h1 {
+    max-width: 760px;
+    margin: 13px 0 8px;
+    font-size: clamp(36px, 7vw, 76px);
+    line-height: .98;
+    letter-spacing: -2.5px;
+    text-shadow: 0 3px 24px #000b;
+}
+.hero-meta { margin: 0; color: #e5e5e5; font-size: 15px; font-weight: 650; text-shadow: 0 2px 12px #000; }
+.hero-indicators { position: absolute; z-index: 2; right: 24px; bottom: 24px; display: flex; gap: 5px; }
+.hero-indicators span { width: 17px; height: 3px; border-radius: 2px; background: #ffffff70; transition: width .25s ease, background .25s ease; }
+.hero-indicators span.active { width: 32px; background: var(--accent); }
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 25px;
+    margin-top: 35px;
+}
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.section-heading h2, .panel h2 { margin: 0; font-size: 21px; letter-spacing: -.4px; }
+.section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.genre-select {
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+}
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 15px;
+}
+.song-card {
+    overflow: hidden;
+    border: 1px solid #ffffff0c;
+    border-radius: 13px;
+    background: var(--surface);
+    transition: border-color .2s ease, transform .2s ease;
+}
+.song-card:hover { transform: translateY(-3px); border-color: #e5091466; }
+.poster-wrap { position: relative; aspect-ratio: 1.25; overflow: hidden; background: var(--surface-raised); }
+.poster { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.song-card:hover .poster { transform: scale(1.04); }
+.song-body { padding: 12px; }
+.song-title {
+    overflow: hidden;
+    margin: 0;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.song-meta { margin: 5px 0 12px; color: var(--muted); font-size: 11px; }
+.song-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.song-actions .button { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+.song-actions .icon-button { width: 34px; height: 34px; flex: 0 0 auto; }
+.icon-button.liked { border-color: #ff777766; color: var(--danger); }
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+.side-column { display: grid; gap: 15px; }
+.panel { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.panel-heading h2 { font-size: 17px; }
+.playlist-create { display: flex; gap: 8px; }
+.playlist-create .playlist-input { min-width: 0; min-height: 39px; }
+.playlist-create .button { min-height: 39px; padding: 7px 11px; }
+.playlist-list { display: grid; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
+.playlist-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--surface-raised);
+    color: var(--text);
+    text-align: left;
+}
+.playlist-item:hover, .playlist-item.active { border-color: #e5091466; }
+.playlist-item small { display: block; color: var(--muted); font-size: 11px; }
+.playlist-detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.playlist-detail-title { margin: 0; font-size: 15px; }
+.playlist-detail-list { display: grid; gap: 8px; margin-top: 11px; }
+.playlist-song {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.playlist-song button { flex: 0 0 auto; }
+.toast {
+    position: fixed;
+    z-index: 20;
+    right: 20px;
+    bottom: 20px;
+    max-width: min(390px, calc(100vw - 40px));
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-raised);
+    box-shadow: 0 10px 40px #0007;
+}
+.toast.error { border-color: #ff777766; }
+.modal {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #050507e8;
+}
+.player-box { width: min(900px, 100%); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.player-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 17px; }
+.player-top h2 { margin: 0; font-size: 16px; }
+.player-box video { display: block; width: 100%; max-height: 72vh; background: #000; }
+.player-caption { min-height: 40px; margin: 0; padding: 10px 17px; color: var(--muted); font-size: 12px; }
+footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; text-align: center; }
+
+@media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .side-column { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+    .app-header { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+    .header-left { gap: 6px; }
+    .header-right { gap: 8px; }
+    .header-left .brand { font-size: 16px; }
+    .header-left .brand-mark { width: 28px; height: 28px; }
+    .header-left .nav-button { padding: 5px 8px; font-size: 12px; }
+    .user-chip { display: none; }
+    .search-wrap { order: 3; width: 100%; }
+    .page { padding: 17px 15px 40px; }
+    .hero { min-height: 340px; padding: 18px; border-radius: 7px; }
+    .hero-content { padding-bottom: 30px; }
+    .hero h1 { font-size: clamp(36px, 11vw, 52px); letter-spacing: -1.5px; }
+    .hero-meta { font-size: 13px; }
+    .hero-indicators { right: 16px; bottom: 16px; }
+    .content-grid { gap: 22px; margin-top: 27px; }
+    .side-column { grid-template-columns: 1fr; }
+    .song-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .song-body { padding: 10px; }
+    .song-actions .button { padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<section class="auth-screen" id="authScreen">
+    <div class="auth-shell">
+        <a class="brand" href="/" aria-label="StreamFix">
+            <span class="brand-mark">♫</span> STREAMFIX
+        </a>
+        <div class="auth-intro">
+            <p class="eyebrow">Ruang musikmu</p>
+            <h1>Temukan lagu yang terasa seperti kamu.</h1>
+            <p class="muted">Masuk atau buat akun untuk menyimpan favorit dan playlist pribadimu.</p>
+        </div>
+        <div class="auth-card">
+            <div class="auth-tabs" role="tablist" aria-label="Autentikasi">
+                <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true" data-mode="login">Masuk</button>
+                <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" data-mode="register">Buat akun</button>
+            </div>
+            <form id="authForm">
+                <div class="form-fields">
+                    <label class="field" id="nameField" hidden>
+                        Nama
+                        <input id="nameInput" name="name" autocomplete="name" maxlength="80" placeholder="Nama kamu">
+                    </label>
+                    <label class="field">
+                        Email
+                        <input id="emailInput" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="nama@email.com">
+                    </label>
+                    <label class="field">
+                        Kata sandi
+                        <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required placeholder="8–72 byte">
+                    </label>
+                </div>
+                <button class="button auth-submit" id="authSubmit" type="submit">Masuk ke StreamFix</button>
+                <p class="form-message" id="authMessage" aria-live="polite"></p>
+            </form>
+            <p class="auth-note">Data akun, favorit, dan playlist disimpan di akunmu.</p>
+        </div>
+    </div>
+</section>
+
+<section id="dashboard" hidden>
+    <header class="app-header">
+        <div class="header-left">
+            <a class="brand" href="/" aria-label="StreamFix beranda">
+                <span class="brand-mark">♫</span> STREAMFIX
+            </a>
+            <button class="nav-button active" id="allSongsButton" type="button">Jelajahi</button>
+            <button class="nav-button" id="favoritesButton" type="button">Favorit</button>
+        </div>
+        <div class="header-right">
+            <label class="search-wrap">
+                <span class="sr-only" hidden>Cari lagu</span>
+                <input class="search-input" id="searchInput" type="search" placeholder="Cari lagu atau genre..." aria-label="Cari lagu atau genre">
+            </label>
+            <span class="user-chip" id="userName"></span>
+            <button class="button quiet" id="logoutButton" type="button">Keluar</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero" id="featuredHero" aria-labelledby="heroTitle">
+            <div class="hero-art" aria-hidden="true">
+                <img id="heroImage" src="/images/aku-ada-untukmu.png" alt="">
+            </div>
+            <div class="hero-content">
+                <p class="hero-kicker">STREAMFIX ORIGINAL</p>
+                <h1 id="heroTitle">Pilihan musik untukmu</h1>
+                <p class="hero-meta" id="heroMeta">Jelajahi koleksi StreamFix</p>
+            </div>
+            <div class="hero-indicators" id="heroIndicators" aria-hidden="true"></div>
+        </section>
+
+        <div class="content-grid">
+            <section aria-labelledby="catalogTitle">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="catalogTitle">Jelajahi musik</h2>
+                        <p id="catalogSubtitle">Temukan lagu untuk playlist berikutnya.</p>
+                    </div>
+                    <label>
+                        <span class="sr-only" hidden>Filter genre</span>
+                        <select class="genre-select" id="genreFilter" aria-label="Filter genre">
+                            <option value="">Semua genre</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="song-grid" id="songGrid" aria-live="polite"></div>
+            </section>
+
+            <aside class="side-column" aria-label="Perpustakaan musik pribadi">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Playlist-ku</h2>
+                        <span class="muted" id="playlistCount">0</span>
+                    </div>
+                    <form class="playlist-create" id="playlistForm">
+                        <input class="playlist-input" id="playlistName" name="name" maxlength="80" required placeholder="Nama playlist" aria-label="Nama playlist">
+                        <button class="button" type="submit" aria-label="Buat playlist">+</button>
+                    </form>
+                    <ul class="playlist-list" id="playlistList"></ul>
+                    <div class="playlist-detail" id="playlistDetail" hidden>
+                        <div class="panel-heading">
+                            <h3 class="playlist-detail-title" id="playlistDetailTitle"></h3>
+                            <button class="button quiet danger" id="deletePlaylistButton" type="button">Hapus</button>
+                        </div>
+                        <p class="muted" id="playlistDetailDescription"></p>
+                        <div class="playlist-detail-list" id="playlistSongs"></div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Koleksi pribadi</h2>
+                    </div>
+                    <p class="muted" id="librarySummary" style="margin:0;font-size:13px">Favorit dan playlist hanya terlihat oleh akunmu.</p>
+                </section>
+            </aside>
+        </div>
+    </main>
+    <footer>StreamFix · Musik pilihan, koleksi milikmu.</footer>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" hidden>
+    <div class="player-box">
+        <div class="player-top">
+            <h2 id="playerTitle">Sedang diputar</h2>
+            <button class="icon-button" id="closePlayerButton" type="button" aria-label="Tutup pemutar">×</button>
+        </div>
+        <video id="videoPlayer" controls playsinline></video>
+        <p class="player-caption" id="playerCaption">StreamFix Player</p>
+    </div>
+</div>
+
+<script>
+const state = {
+    authMode: 'login',
+    user: null,
+    songs: [],
+    favorites: [],
+    playlists: [],
+    selectedPlaylist: null,
+    playlistSongs: [],
+    favoriteOnly: false,
+    heroIndex: 0,
+    heroTimer: null
+};
+
+const authScreen = document.getElementById('authScreen');
+const dashboard = document.getElementById('dashboard');
+const authForm = document.getElementById('authForm');
+const authMessage = document.getElementById('authMessage');
+const songGrid = document.getElementById('songGrid');
+const playlistList = document.getElementById('playlistList');
+const playlistDetail = document.getElementById('playlistDetail');
+const playerModal = document.getElementById('playerModal');
+const videoPlayer = document.getElementById('videoPlayer');
+let toastTimer;
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: 'same-origin',
+        ...options,
+        headers: {
+            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+            ...options.headers
+        }
+    });
+    if (response.status === 204) return null;
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(result.error?.message || 'Permintaan gagal. Coba lagi.');
+    }
+    return result;
+}
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
+function showToast(message, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.toggle('error', isError);
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3500);
+}
+
+function setAuthMode(mode) {
+    state.authMode = mode;
+    const isRegister = mode === 'register';
+    document.getElementById('nameField').hidden = !isRegister;
+    document.getElementById('nameInput').required = isRegister;
+    document.getElementById('passwordInput').autocomplete = isRegister ? 'new-password' : 'current-password';
+    document.getElementById('authSubmit').textContent = isRegister ? 'Buat akun & mulai dengarkan' : 'Masuk ke StreamFix';
+    document.getElementById('loginTab').classList.toggle('active', !isRegister);
+    document.getElementById('registerTab').classList.toggle('active', isRegister);
+    document.getElementById('loginTab').setAttribute('aria-selected', String(!isRegister));
+    document.getElementById('registerTab').setAttribute('aria-selected', String(isRegister));
+    authMessage.textContent = '';
+}
+
+async function loadDashboard(user) {
+    const [catalog, dashboardData] = await Promise.all([
+        api('/api/catalog?limit=100'),
+        api('/api/me/dashboard')
+    ]);
+    state.user = dashboardData.user || user;
+    state.songs = catalog.items;
+    state.favorites = dashboardData.favorites;
+    state.playlists = dashboardData.playlists;
+    state.favoriteOnly = false;
+    state.selectedPlaylist = null;
+    state.playlistSongs = [];
+    authScreen.hidden = true;
+    dashboard.hidden = false;
+    document.getElementById('userName').textContent = state.user.name;
+    renderGenres();
+    renderDashboard();
+    setHeroSong(0);
+    startHeroRotation();
+}
+
+function setHeroSong(index) {
+    if (state.songs.length === 0) return;
+
+    state.heroIndex = index % state.songs.length;
+    const song = state.songs[state.heroIndex];
+    const heroImage = document.getElementById('heroImage');
+    const nextImage = new Image();
+    nextImage.onload = () => {
+        if (state.songs[state.heroIndex]?.id !== song.id) return;
+        heroImage.classList.add('is-changing');
+        window.setTimeout(() => {
+            if (state.songs[state.heroIndex]?.id !== song.id) return;
+            heroImage.src = nextImage.src;
+            heroImage.classList.remove('is-changing');
+        }, 180);
+    };
+    nextImage.onerror = () => heroImage.classList.remove('is-changing');
+    nextImage.src = song.posterUrl;
+
+    document.getElementById('heroTitle').textContent = song.title;
+    document.getElementById('heroMeta').textContent =
+        `${song.genre} · ${song.year} · ★ ${song.rating}`;
+    document.querySelectorAll('#heroIndicators span').forEach((indicator, indicatorIndex) => {
+        indicator.classList.toggle('active', indicatorIndex === state.heroIndex);
+    });
+}
+
+function startHeroRotation() {
+    stopHeroRotation();
+    if (state.songs.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    state.heroTimer = window.setInterval(() => {
+        setHeroSong((state.heroIndex + 1) % state.songs.length);
+    }, 2000);
+}
+
+function stopHeroRotation() {
+    if (state.heroTimer !== null) {
+        window.clearInterval(state.heroTimer);
+        state.heroTimer = null;
+    }
+}
+
+function renderGenres() {
+    const select = document.getElementById('genreFilter');
+    const selected = select.value;
+    const genres = [...new Set(state.songs.map(song => song.genre))].sort();
+    select.innerHTML = '<option value="">Semua genre</option>' +
+        genres.map(genre => `<option value="${escapeHtml(genre)}">${escapeHtml(genre)}</option>`).join('');
+    select.value = genres.includes(selected) ? selected : '';
+}
+
+function renderDashboard() {
+    document.getElementById('allSongsButton').classList.toggle('active', !state.favoriteOnly);
+    document.getElementById('favoritesButton').classList.toggle('active', state.favoriteOnly);
+    document.getElementById('catalogTitle').textContent = state.favoriteOnly ? 'Lagu favorit' : 'Jelajahi musik';
+    document.getElementById('catalogSubtitle').textContent = state.favoriteOnly
+        ? `${state.favorites.length} lagu tersimpan di koleksimu.`
+        : 'Tambahkan lagu ke favorit atau playlist pribadimu.';
+    document.getElementById('playlistCount').textContent = state.playlists.length;
+    document.getElementById('librarySummary').textContent =
+        `${state.favorites.length} lagu favorit · ${state.playlists.length} playlist`;
+    document.getElementById('heroIndicators').innerHTML = state.songs
+        .map((_, index) => `<span class="${index === state.heroIndex ? 'active' : ''}"></span>`)
+        .join('');
+    renderSongs();
+    renderPlaylists();
+    renderPlaylistDetail();
+}
+
+function renderSongs() {
+    const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('id');
+    const genre = document.getElementById('genreFilter').value;
+    const visibleSongs = state.songs.filter(song => {
+        const matchesQuery = `${song.title} ${song.genre}`.toLocaleLowerCase('id').includes(query);
+        const matchesGenre = !genre || song.genre === genre;
+        const matchesFavorite = !state.favoriteOnly || state.favorites.some(favorite => favorite.id === song.id);
+        return matchesQuery && matchesGenre && matchesFavorite;
+    });
+
+    if (visibleSongs.length === 0) {
+        songGrid.innerHTML = `<p class="empty-state">${state.favoriteOnly
+            ? 'Belum ada lagu favorit yang cocok. Tekan ♡ pada lagu untuk menyimpannya.'
+            : 'Lagu tidak ditemukan. Coba kata kunci lain.'}</p>`;
+        return;
+    }
+
+    songGrid.innerHTML = visibleSongs.map(song => {
+        const isFavorite = state.favorites.some(favorite => favorite.id === song.id);
+        return `
+            <article class="song-card">
+                <div class="poster-wrap">
+                    <img class="poster" src="${escapeHtml(song.posterUrl)}" alt="Sampul ${escapeHtml(song.title)}" loading="lazy">
+                </div>
+                <div class="song-body">
+                    <h3 class="song-title" title="${escapeHtml(song.title)}">${escapeHtml(song.title)}</h3>
+                    <p class="song-meta">${escapeHtml(song.genre)} · ${escapeHtml(song.year)} · ★ ${escapeHtml(song.rating)}</p>
+                    <div class="song-actions">
+                        <button class="button secondary" type="button" data-action="play" data-song-id="${song.id}">▶ Putar</button>
+                        <button class="button quiet" type="button" data-action="add-playlist" data-song-id="${song.id}" aria-label="Tambah ${escapeHtml(song.title)} ke playlist">＋ Playlist</button>
+                        <button class="icon-button ${isFavorite ? 'liked' : ''}" type="button" data-action="favorite" data-song-id="${song.id}" aria-label="${isFavorite ? 'Hapus dari' : 'Tambah ke'} favorit" aria-pressed="${isFavorite}">${isFavorite ? '♥' : '♡'}</button>
+                    </div>
+                </div>
+            </article>`;
+    }).join('');
+}
+
+function renderPlaylists() {
+    if (state.playlists.length === 0) {
+        playlistList.innerHTML = '<li class="muted" style="font-size:13px">Belum ada playlist. Buat playlist pertamamu di atas.</li>';
+        return;
+    }
+    playlistList.innerHTML = state.playlists.map(playlist => `
+        <li>
+            <button class="playlist-item ${state.selectedPlaylist?.id === playlist.id ? 'active' : ''}" type="button" data-action="open-playlist" data-playlist-id="${playlist.id}">
+                <span>${escapeHtml(playlist.name)}<small>${playlist.song_count} lagu</small></span>
+                <span aria-hidden="true">›</span>
+            </button>
+        </li>`).join('');
+}
+
+function renderPlaylistDetail() {
+    if (!state.selectedPlaylist) {
+        playlistDetail.hidden = true;
+        return;
+    }
+    playlistDetail.hidden = false;
+    document.getElementById('playlistDetailTitle').textContent = state.selectedPlaylist.name;
+    document.getElementById('playlistDetailDescription').textContent =
+        state.selectedPlaylist.description || 'Pilih ＋ Playlist pada lagu untuk menambahkannya.';
+    const list = document.getElementById('playlistSongs');
+    if (state.playlistSongs.length === 0) {
+        list.innerHTML = '<p class="muted" style="font-size:12px">Playlist ini masih kosong.</p>';
+        return;
+    }
+    list.innerHTML = state.playlistSongs.map(song => `
+        <div class="playlist-song">
+            <span>${escapeHtml(song.title)}<br><small>${escapeHtml(song.genre)}</small></span>
+            <button class="button quiet danger" type="button" data-action="remove-song" data-song-id="${song.id}" aria-label="Hapus ${escapeHtml(song.title)} dari playlist">×</button>
+        </div>`).join('');
+}
+
+async function refreshDashboard() {
+    const data = await api('/api/me/dashboard');
+    state.user = data.user;
+    state.favorites = data.favorites;
+    state.playlists = data.playlists;
+    if (state.selectedPlaylist) {
+        const current = state.playlists.find(item => item.id === state.selectedPlaylist.id);
+        if (current) {
+            const detail = await api(`/api/me/playlists/${current.id}`);
+            state.selectedPlaylist = detail.playlist;
+            state.playlistSongs = detail.songs;
+        } else {
+            state.selectedPlaylist = null;
+            state.playlistSongs = [];
+        }
+    }
+    renderDashboard();
+}
+
+async function openPlaylist(playlistId) {
+    const result = await api(`/api/me/playlists/${playlistId}`);
+    state.selectedPlaylist = result.playlist;
+    state.playlistSongs = result.songs;
+    renderPlaylists();
+    renderPlaylistDetail();
+}
+
+async function toggleFavorite(songId) {
+    const isFavorite = state.favorites.some(song => song.id === songId);
+    await api(`/api/me/favorites/${songId}`, { method: isFavorite ? 'DELETE' : 'PUT' });
+    await refreshDashboard();
+    showToast(isFavorite ? 'Lagu dihapus dari favorit.' : 'Lagu ditambahkan ke favorit.');
+}
+
+async function addSongToPlaylist(songId) {
+    if (!state.selectedPlaylist) {
+        showToast('Pilih atau buat playlist terlebih dahulu.', true);
+        return;
+    }
+    await api(`/api/me/playlists/${state.selectedPlaylist.id}/songs/${songId}`, { method: 'PUT' });
+    await refreshDashboard();
+    showToast('Lagu ditambahkan ke playlist.');
+}
+
+function playSong(song) {
+    document.getElementById('playerTitle').textContent = song.title;
+    document.getElementById('playerCaption').textContent = `${song.genre} · StreamFix Player`;
+    playerModal.hidden = false;
+    videoPlayer.src = song.videoUrl;
+    videoPlayer.load();
+    videoPlayer.play().catch(() => {
+        document.getElementById('playerCaption').textContent = 'Tekan tombol putar pada pemutar untuk memulai lagu.';
+    });
+}
+
+function closePlayer() {
+    videoPlayer.pause();
+    videoPlayer.removeAttribute('src');
+    videoPlayer.load();
+    playerModal.hidden = true;
+}
+
+document.querySelectorAll('.auth-tab').forEach(button => {
+    button.addEventListener('click', () => setAuthMode(button.dataset.mode));
+});
+
+authForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    authMessage.textContent = '';
+    const body = {
+        email: document.getElementById('emailInput').value,
+        password: document.getElementById('passwordInput').value
+    };
+    if (state.authMode === 'register') {
+        body.name = document.getElementById('nameInput').value;
+    }
+
+    const submitButton = document.getElementById('authSubmit');
+    submitButton.disabled = true;
+    try {
+        const result = await api(`/api/auth/${state.authMode}`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+        await loadDashboard(result.user);
+    } catch (error) {
+        authMessage.textContent = error.message;
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
+document.getElementById('allSongsButton').addEventListener('click', () => {
+    state.favoriteOnly = false;
+    renderDashboard();
+});
+document.getElementById('favoritesButton').addEventListener('click', () => {
+    state.favoriteOnly = true;
+    renderDashboard();
+});
+document.getElementById('searchInput').addEventListener('input', renderSongs);
+document.getElementById('genreFilter').addEventListener('change', renderSongs);
+
+songGrid.addEventListener('click', async event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const song = state.songs.find(item => item.id === Number(button.dataset.songId));
+    if (!song) return;
+
+    try {
+        if (button.dataset.action === 'play') playSong(song);
+        if (button.dataset.action === 'favorite') await toggleFavorite(song.id);
+        if (button.dataset.action === 'add-playlist') await addSongToPlaylist(song.id);
+    } catch (error) {
+        showToast(error.message, true);
+    }
+});
+
+playlistList.addEventListener('click', async event => {
+    const button = event.target.closest('button[data-action="open-playlist"]');
+    if (!button) return;
+    try {
+        await openPlaylist(Number(button.dataset.playlistId));
+    } catch (error) {
+        showToast(error.message, true);
+    }
+});
+
+document.getElementById('playlistForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const nameInput = document.getElementById('playlistName');
+    try {
+        const result = await api('/api/me/playlists', {
+            method: 'POST',
+            body: JSON.stringify({ name: nameInput.value })
+        });
+        nameInput.value = '';
+        await refreshDashboard();
+        await openPlaylist(result.playlist.id);
+        showToast('Playlist berhasil dibuat.');
+    } catch (error) {
+        showToast(error.message, true);
+    }
+});
+
+document.getElementById('playlistSongs').addEventListener('click', async event => {
+    const button = event.target.closest('button[data-action="remove-song"]');
+    if (!button || !state.selectedPlaylist) return;
+    try {
+        await api(`/api/me/playlists/${state.selectedPlaylist.id}/songs/${button.dataset.songId}`, { method: 'DELETE' });
+        await refreshDashboard();
+        showToast('Lagu dihapus dari playlist.');
+    } catch (error) {
+        showToast(error.message, true);
+    }
+});
+
+document.getElementById('deletePlaylistButton').addEventListener('click', async () => {
+    if (!state.selectedPlaylist) return;
+    try {
+        await api(`/api/me/playlists/${state.selectedPlaylist.id}`, { method: 'DELETE' });
+        state.selectedPlaylist = null;
+        state.playlistSongs = [];
+        await refreshDashboard();
+        showToast('Playlist berhasil dihapus.');
+    } catch (error) {
+        showToast(error.message, true);
+    }
+});
+
+document.getElementById('logoutButton').addEventListener('click', async () => {
+    try {
+        await api('/api/auth/logout', { method: 'POST' });
+        stopHeroRotation();
+        state.user = null;
+        state.songs = [];
+        state.favorites = [];
+        state.playlists = [];
+        dashboard.hidden = true;
+        authScreen.hidden = false;
+        authForm.reset();
+        setAuthMode('login');
+    } catch (error) {
+        showToast(error.message, true);
+    }
+});
+
+document.getElementById('closePlayerButton').addEventListener('click', closePlayer);
+playerModal.addEventListener('click', event => {
+    if (event.target === playerModal) closePlayer();
+});
+videoPlayer.addEventListener('error', () => {
+    document.getElementById('playerCaption').textContent = 'Video tidak dapat diputar saat ini. Silakan coba lagi.';
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !playerModal.hidden) closePlayer();
+});
+
+async function initialize() {
+    try {
+        const result = await api('/api/auth/me');
+        await loadDashboard(result.user);
+    } catch (error) {
+        authScreen.hidden = false;
+        dashboard.hidden = true;
+        if (!error.message.includes('masuk') && !error.message.includes('Sesi')) {
+            authMessage.textContent = error.message;
+        }
+    }
+}
+
+initialize();
+</script>
+</body>
+</html>

@@ -1,0 +1,1485 @@
+2026-11-24T08:49:33+00:00
+Origin: HTTP 200, bytes=35848342, waktu=0.702017s
+HTTP/1.1 200 OK
+Content-Length: 35848342
+X-Cache-Status: MISS
+HTTP/1.1 200 OK
+Content-Length: 35848342
+X-Cache-Status: HIT
+
+=== Tahap 1: sebelum Origin ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+6fc4850bad2b   week6-origin-1   0.00%     3.414MiB / 2.235GiB   0.15%     90.6kB / 71.8MB   475kB / 24.6kB    3
+da5fd3cfc19c   week6-edge-1     0.00%     5.453MiB / 2.235GiB   0.24%     36MB / 71.9MB     8.19kB / 71.7MB   5
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 30m30s max duration (incl. graceful stop):
+              * download_once: 1000 iterations shared among 1000 VUs (maxDuration: 30m0s, gracefulStop: 30s)
+
+
+Init            [  43% ] 0427/1000 VUs initialized
+download_once   [   0% ]
+
+Init            [  80% ] 0798/1000 VUs initialized
+download_once   [   0% ]
+
+running (00m00.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m00.5s/30m0s  0000/1000 shared iters
+
+running (00m01.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m01.5s/30m0s  0000/1000 shared iters
+
+running (00m02.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m02.5s/30m0s  0000/1000 shared iters
+
+running (00m03.2s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m03.2s/30m0s  0000/1000 shared iters
+
+running (00m03.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m03.5s/30m0s  0000/1000 shared iters
+
+running (00m04.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m04.5s/30m0s  0000/1000 shared iters
+
+running (00m05.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m05.6s/30m0s  0000/1000 shared iters
+
+running (00m06.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m06.5s/30m0s  0000/1000 shared iters
+
+running (00m07.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m07.6s/30m0s  0000/1000 shared iters
+
+running (00m08.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m08.6s/30m0s  0000/1000 shared iters
+
+running (00m09.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m09.5s/30m0s  0000/1000 shared iters
+
+running (00m10.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m10.5s/30m0s  0000/1000 shared iters
+
+running (00m11.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m11.6s/30m0s  0000/1000 shared iters
+
+running (00m12.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m12.5s/30m0s  0000/1000 shared iters
+
+running (00m13.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m13.5s/30m0s  0000/1000 shared iters
+
+running (00m14.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m14.6s/30m0s  0000/1000 shared iters
+
+running (00m15.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m15.5s/30m0s  0000/1000 shared iters
+
+running (00m16.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m16.5s/30m0s  0000/1000 shared iters
+
+running (00m17.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m17.5s/30m0s  0000/1000 shared iters
+
+running (00m18.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m18.5s/30m0s  0000/1000 shared iters
+
+running (00m19.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m19.5s/30m0s  0000/1000 shared iters
+
+running (00m20.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m20.5s/30m0s  0000/1000 shared iters
+
+running (00m21.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m21.5s/30m0s  0000/1000 shared iters
+
+running (00m22.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m22.5s/30m0s  0000/1000 shared iters
+
+running (00m23.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m23.5s/30m0s  0000/1000 shared iters
+
+running (00m24.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m24.5s/30m0s  0000/1000 shared iters
+
+running (00m25.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m25.6s/30m0s  0000/1000 shared iters
+
+running (00m26.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m26.5s/30m0s  0000/1000 shared iters
+
+running (00m27.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m27.5s/30m0s  0000/1000 shared iters
+
+running (00m28.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m28.6s/30m0s  0000/1000 shared iters
+
+running (00m29.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m29.5s/30m0s  0000/1000 shared iters
+
+running (00m30.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m30.5s/30m0s  0000/1000 shared iters
+
+running (00m31.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m31.5s/30m0s  0000/1000 shared iters
+
+running (00m32.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m32.5s/30m0s  0000/1000 shared iters
+
+running (00m33.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m33.5s/30m0s  0000/1000 shared iters
+
+running (00m34.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m34.6s/30m0s  0000/1000 shared iters
+
+running (00m35.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m35.5s/30m0s  0000/1000 shared iters
+
+running (00m36.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m36.6s/30m0s  0000/1000 shared iters
+
+running (00m37.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m37.6s/30m0s  0000/1000 shared iters
+
+running (00m38.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m38.5s/30m0s  0000/1000 shared iters
+
+running (00m39.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m39.5s/30m0s  0000/1000 shared iters
+
+running (00m40.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m40.5s/30m0s  0000/1000 shared iters
+
+running (00m41.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m41.5s/30m0s  0000/1000 shared iters
+
+running (00m42.6s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m42.6s/30m0s  0000/1000 shared iters
+
+running (00m43.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m43.5s/30m0s  0000/1000 shared iters
+
+running (00m44.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m44.5s/30m0s  0000/1000 shared iters
+
+running (00m45.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m45.5s/30m0s  0000/1000 shared iters
+
+running (00m46.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m46.5s/30m0s  0000/1000 shared iters
+
+running (00m47.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m47.5s/30m0s  0000/1000 shared iters
+
+running (00m48.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m48.5s/30m0s  0000/1000 shared iters
+
+running (00m49.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m49.5s/30m0s  0000/1000 shared iters
+
+running (00m50.5s), 0999/1000 VUs, 1 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m50.5s/30m0s  0001/1000 shared iters
+
+running (00m51.6s), 0998/1000 VUs, 2 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m51.6s/30m0s  0002/1000 shared iters
+
+running (00m52.5s), 0998/1000 VUs, 2 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m52.5s/30m0s  0003/1000 shared iters
+
+running (00m53.6s), 0996/1000 VUs, 4 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m53.6s/30m0s  0004/1000 shared iters
+
+running (00m54.5s), 0995/1000 VUs, 5 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m54.5s/30m0s  0005/1000 shared iters
+
+running (00m55.5s), 0993/1000 VUs, 7 complete and 0 interrupted iterations
+download_once   [   1% ] 1000 VUs  00m55.6s/30m0s  0007/1000 shared iters
+
+running (00m56.6s), 0988/1000 VUs, 12 complete and 0 interrupted iterations
+download_once   [   1% ] 1000 VUs  00m56.6s/30m0s  0012/1000 shared iters
+
+running (00m57.6s), 0984/1000 VUs, 16 complete and 0 interrupted iterations
+download_once   [   2% ] 1000 VUs  00m57.6s/30m0s  0016/1000 shared iters
+
+running (00m58.5s), 0976/1000 VUs, 25 complete and 0 interrupted iterations
+download_once   [   2% ] 1000 VUs  00m58.5s/30m0s  0025/1000 shared iters
+
+running (00m59.5s), 0974/1000 VUs, 26 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m59.5s/30m0s  0026/1000 shared iters
+
+running (01m00.5s), 0947/1000 VUs, 53 complete and 0 interrupted iterations
+download_once   [   5% ] 1000 VUs  01m00.5s/30m0s  0053/1000 shared iters
+
+running (01m01.5s), 0821/1000 VUs, 179 complete and 0 interrupted iterations
+download_once   [  18% ] 1000 VUs  01m01.5s/30m0s  0179/1000 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1000   16.081055/s
+    checks_succeeded...: 3.50%  35 out of 1000
+    checks_failed......: 96.50% 965 out of 1000
+
+    ✗ file download returned HTTP 200
+      ↳  3% — ✓ 35 / ✗ 965
+
+    HTTP
+    http_req_duration..............: avg=59.21s min=48.39s med=59.37s max=1m0s   p(90)=59.73s p(95)=59.79s
+      { expected_response:true }...: avg=55.56s min=48.39s med=55.54s max=59.66s p(90)=58.99s p(95)=59.26s
+    http_req_failed................: 96.50% 965 out of 1000
+    http_reqs......................: 1000   16.081055/s
+
+    EXECUTION
+    iteration_duration.............: avg=1m0s   min=49.59s med=1m0s   max=1m2s   p(90)=1m1s   p(95)=1m1s  
+    iterations.....................: 1000   16.081055/s
+    vus............................: 822    min=0           max=1000
+    vus_max........................: 1000   min=429         max=1000
+
+    NETWORK
+    data_received..................: 27 GB  437 MB/s
+    data_sent......................: 94 kB  1.5 kB/s
+
+
+
+
+running (01m02.2s), 0000/1000 VUs, 1000 complete and 0 interrupted iterations
+download_once ✓ [ 100% ] 1000 VUs  01m02.2s/30m0s  1000/1000 shared iters
+
+=== Tahap 1: sesudah Origin ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
+6fc4850bad2b   week6-origin-1   0.00%     3.461MiB / 2.235GiB   0.15%     393MB / 32.9GB   868kB / 24.6kB    3
+da5fd3cfc19c   week6-edge-1     0.00%     4.984MiB / 2.235GiB   0.22%     36MB / 71.9MB    8.19kB / 71.7MB   4
+Origin siap: HTTP 200, bytes=35848342
+HTTP/1.1 200 OK
+Content-Length: 35848342
+X-Cache-Status: HIT
+
+=== Tahap 2: sebelum Edge ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+6fc4850bad2b   week6-origin-1   0.00%     5.652MiB / 2.235GiB   0.25%     24.8kB / 35.9MB   5.1MB / 0B        3
+da5fd3cfc19c   week6-edge-1     0.02%     4.984MiB / 2.235GiB   0.22%     36MB / 108MB      1.55MB / 71.7MB   4
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 30m30s max duration (incl. graceful stop):
+              * download_once: 1000 iterations shared among 1000 VUs (maxDuration: 30m0s, gracefulStop: 30s)
+
+
+Init            [  60% ] 0601/1000 VUs initialized
+download_once   [   0% ]
+
+running (00m00.5s), 1000/1000 VUs, 0 complete and 0 interrupted iterations
+download_once   [   0% ] 1000 VUs  00m00.5s/30m0s  0000/1000 shared iters
+
+running (00m01.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m01.5s/30m0s  0027/1000 shared iters
+
+running (00m02.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m02.5s/30m0s  0027/1000 shared iters
+
+running (00m03.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m03.5s/30m0s  0027/1000 shared iters
+
+running (00m04.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m04.5s/30m0s  0027/1000 shared iters
+
+running (00m05.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m05.5s/30m0s  0027/1000 shared iters
+
+running (00m06.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m06.5s/30m0s  0027/1000 shared iters
+
+running (00m07.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m07.5s/30m0s  0027/1000 shared iters
+
+running (00m08.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m08.5s/30m0s  0027/1000 shared iters
+
+running (00m09.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m09.5s/30m0s  0027/1000 shared iters
+
+running (00m10.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m10.5s/30m0s  0027/1000 shared iters
+
+running (00m11.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m11.5s/30m0s  0027/1000 shared iters
+
+running (00m12.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m12.5s/30m0s  0027/1000 shared iters
+
+running (00m13.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m13.5s/30m0s  0027/1000 shared iters
+
+running (00m14.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m14.5s/30m0s  0027/1000 shared iters
+
+running (00m15.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m15.5s/30m0s  0027/1000 shared iters
+
+running (00m16.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m16.5s/30m0s  0027/1000 shared iters
+
+running (00m17.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m17.5s/30m0s  0027/1000 shared iters
+
+running (00m18.6s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m18.6s/30m0s  0027/1000 shared iters
+
+running (00m19.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m19.5s/30m0s  0027/1000 shared iters
+
+running (00m20.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m20.5s/30m0s  0027/1000 shared iters
+
+running (00m21.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m21.5s/30m0s  0027/1000 shared iters
+
+running (00m22.6s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m22.6s/30m0s  0027/1000 shared iters
+
+running (00m23.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m23.5s/30m0s  0027/1000 shared iters
+
+running (00m24.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m24.5s/30m0s  0027/1000 shared iters
+
+running (00m25.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m25.5s/30m0s  0027/1000 shared iters
+
+running (00m26.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m26.5s/30m0s  0027/1000 shared iters
+
+running (00m27.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m27.5s/30m0s  0027/1000 shared iters
+
+running (00m28.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m28.5s/30m0s  0027/1000 shared iters
+
+running (00m29.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m29.5s/30m0s  0027/1000 shared iters
+
+running (00m30.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m30.5s/30m0s  0027/1000 shared iters
+
+running (00m31.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m31.5s/30m0s  0027/1000 shared iters
+
+running (00m32.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m32.5s/30m0s  0027/1000 shared iters
+
+running (00m33.6s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m33.6s/30m0s  0027/1000 shared iters
+
+running (00m34.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m34.5s/30m0s  0027/1000 shared iters
+
+running (00m35.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m35.5s/30m0s  0027/1000 shared iters
+
+running (00m36.6s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m36.6s/30m0s  0027/1000 shared iters
+
+running (00m37.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m37.5s/30m0s  0027/1000 shared iters
+
+running (00m38.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m38.5s/30m0s  0027/1000 shared iters
+
+running (00m39.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m39.5s/30m0s  0027/1000 shared iters
+
+running (00m40.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m40.5s/30m0s  0027/1000 shared iters
+
+running (00m41.4s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m41.4s/30m0s  0027/1000 shared iters
+
+running (00m41.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m41.5s/30m0s  0027/1000 shared iters
+
+running (00m42.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m42.5s/30m0s  0027/1000 shared iters
+
+running (00m43.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m43.5s/30m0s  0027/1000 shared iters
+
+running (00m44.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m44.5s/30m0s  0027/1000 shared iters
+
+running (00m45.5s), 0973/1000 VUs, 27 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m45.5s/30m0s  0027/1000 shared iters
+
+running (00m46.5s), 0972/1000 VUs, 28 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m46.5s/30m0s  0028/1000 shared iters
+
+running (00m47.5s), 0971/1000 VUs, 29 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m47.5s/30m0s  0029/1000 shared iters
+
+running (00m48.5s), 0971/1000 VUs, 29 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m48.5s/30m0s  0029/1000 shared iters
+
+running (00m49.6s), 0971/1000 VUs, 29 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m49.6s/30m0s  0029/1000 shared iters
+
+running (00m50.5s), 0971/1000 VUs, 29 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m50.5s/30m0s  0029/1000 shared iters
+
+running (00m51.5s), 0971/1000 VUs, 29 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m51.5s/30m0s  0029/1000 shared iters
+
+running (00m52.6s), 0971/1000 VUs, 29 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m52.8s/30m0s  0029/1000 shared iters
+
+running (00m53.5s), 0970/1000 VUs, 30 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m53.5s/30m0s  0030/1000 shared iters
+
+running (00m54.6s), 0970/1000 VUs, 30 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m54.6s/30m0s  0030/1000 shared iters
+
+running (00m55.5s), 0970/1000 VUs, 30 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m55.5s/30m0s  0030/1000 shared iters
+
+running (00m56.5s), 0969/1000 VUs, 31 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m56.5s/30m0s  0031/1000 shared iters
+
+running (00m57.5s), 0969/1000 VUs, 31 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m57.5s/30m0s  0031/1000 shared iters
+
+running (00m58.5s), 0969/1000 VUs, 31 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m58.5s/30m0s  0031/1000 shared iters
+
+running (00m59.5s), 0966/1000 VUs, 34 complete and 0 interrupted iterations
+download_once   [   3% ] 1000 VUs  00m59.5s/30m0s  0034/1000 shared iters
+
+running (01m00.7s), 0834/1000 VUs, 166 complete and 0 interrupted iterations
+download_once   [  17% ] 1000 VUs  01m00.7s/30m0s  0166/1000 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1000   16.310154/s
+    checks_succeeded...: 0.80%  8 out of 1000
+    checks_failed......: 99.20% 992 out of 1000
+
+    ✗ file download returned HTTP 200
+      ↳  0% — ✓ 8 / ✗ 992
+
+    HTTP
+    http_req_duration..............: avg=58.09s min=64.54ms med=59.74s max=1m0s   p(90)=59.97s p(95)=1m0s  
+      { expected_response:true }...: avg=54.26s min=44.75s  med=56.81s max=59.26s p(90)=58.78s p(95)=59.02s
+    http_req_failed................: 99.20% 992 out of 1000
+    http_reqs......................: 1000   16.310154/s
+
+    EXECUTION
+    iteration_duration.............: avg=59s    min=293.4ms med=1m0s   max=1m1s   p(90)=1m1s   p(95)=1m1s  
+    iterations.....................: 1000   16.310154/s
+    vus............................: 891    min=0           max=1000
+    vus_max........................: 1000   min=569         max=1000
+
+    NETWORK
+    data_received..................: 27 GB  435 MB/s
+    data_sent......................: 94 kB  1.5 kB/s
+
+
+
+
+running (01m01.3s), 0000/1000 VUs, 1000 complete and 0 interrupted iterations
+download_once ✓ [ 100% ] 1000 VUs  01m01.3s/30m0s  1000/1000 shared iters
+
+=== Tahap 2: sesudah Edge ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+6fc4850bad2b   week6-origin-1   0.00%     5.656MiB / 2.235GiB   0.25%     24.9kB / 35.9MB   5.1MB / 8.19kB    3
+da5fd3cfc19c   week6-edge-1     0.00%     5.016MiB / 2.235GiB   0.22%     429MB / 32.6GB    1.55MB / 71.7MB   4
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28325153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27796425 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33048713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26008977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25402769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28225817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26913153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24685969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27608025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27912825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30840017 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26459537 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27207609 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26234209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25939345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27385233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29150609 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28853249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27416009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27023289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26548273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29688785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31753673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25263505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25813393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24067473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27438185 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25247121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26488209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26549649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27311505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26058129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29304201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26992017 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28710281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25230737 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25062801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27086225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25155265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25981241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30137745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27250473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29592977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24892873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23865233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26197393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25772577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27628065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29196801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28709889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25300369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26951057 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26447249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25659217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24620433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28444497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26865041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24214929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26430865 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28669953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27381137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25005457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24207145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29793681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28879977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26425961 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24694921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27815721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24850657 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29875305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27450769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25503177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25370001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27237777 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25255313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26619281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24653201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28466577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23684249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25964321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24087657 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27386705 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26505993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26242401 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30739857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26779025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26167969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31473041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24632721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26423745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26312081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23993745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25035529 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29019537 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=22643921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24628625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25766209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25104849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26910097 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27364161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28159377 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23649681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25159521 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25210121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25804177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27843521 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26742161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28603393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26688105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26324369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26378721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27221393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26254209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25013121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25062801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26865041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26842105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26929321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25593025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30649745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24821137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26594705 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26193297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23985553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25854233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26465441 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28056977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28099537 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27482561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25407017 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26952993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26683569 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26894505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23440137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24796561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24616337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26945457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28922633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27065633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27090321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26454169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25730449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24051089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29646225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24202641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28517129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26472241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29390897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26047937 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=21597033 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27785841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26164561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25701777 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26135953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25611617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26422673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25664913 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26447249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28298641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26127761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27632393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26288905 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27135377 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28036073 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26428169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30163689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25741489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27033305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24508593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27453617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25828753 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28925329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26656145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25116049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25789609 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27409809 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27443977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26041745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26113665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26951985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24796561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27201649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28650897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27233081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25582993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24243601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25550225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26087449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26988065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29298065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26311649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27499921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24255889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26508689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25872673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26877329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25886505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27245969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25865977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26320273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27251497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27439593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26953281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25082073 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26619281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26877329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26008977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29314449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27188625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29171089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25308561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32447889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27659665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32238993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25243025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25177489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28503441 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27827601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25075089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25558417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27207609 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28753297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25669009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30612881 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33705361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25329041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35151249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25382289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28872081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25243025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27753873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26181009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27311505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28548497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25644433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30334353 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27194121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28048785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33004945 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29932945 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28392849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27979153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25390481 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25284185 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26402193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28487257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26758545 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26189201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30084497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27286929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27557265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27159953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28745305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26574225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26627473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27315601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24427921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29089169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24231513 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28283281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30166121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28023713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26682329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25361809 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32692945 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27682249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28241913 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27152089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31211513 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26395401 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25288081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25690913 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32639649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24082777 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25604873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27441081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27476169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32750993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28040593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28357385 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25463665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27726601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26380465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26248193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28581921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29497273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27725201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33870849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26838721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24880585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27194369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24554897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27470001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25432841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30513497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29661361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25622705 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31553713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26737521 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24539665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27962769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25812369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26281417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25044921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28560785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26758545 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27628049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30036745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27532641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29771457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26090897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32689009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25357169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29674601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23311361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27692433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25918865 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25480593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26852209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27401073 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29555569 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29495577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26504049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25600529 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28730825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27134833 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28404593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27567313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28317129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24716577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30227857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28753297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29746345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31568649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26738065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29170793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26555145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26594409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26111329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26048689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27860073 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33082769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29703121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25462337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26275745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25236233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28982673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26612985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25165201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27114897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24997265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31354257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25455265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28997313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25608473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27282897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24433417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29406457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26432761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25894489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24620513 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27196481 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27368801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31372745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27530697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29940841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25775505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26561185 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28125361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25894289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25540785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30128553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27950433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27426145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25850633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26222417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28687465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28897105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28963345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28428225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27385233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26806433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26471825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29377289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23950089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29596697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24372681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25949641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29255113 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26925729 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29088169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27797433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26720433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27057553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29748625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29293513 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26903225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27577769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26030609 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27573273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29797969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28692761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28442201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27293129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29201417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28419193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30321617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26895561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27819409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25779601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25742737 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29771457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27737769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24656753 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32057489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26857297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28845057 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24395353 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25890145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24929529 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28315225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25766681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33749537 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27231193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28036785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28796033 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26807697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26504593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27316505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27770417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33860449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28634281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27724825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26887417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28643449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28534065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26227177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23976113 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30329761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32008617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25516601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32440145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25865817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27444681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27440337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26822793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26863169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26811993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26472025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24812945 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25820761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29478289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25636241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27153161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25533089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26826185 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25406865 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27278737 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27403225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28577577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26918289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28568681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26160977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26216873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31653633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27947769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26355145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25965321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25823161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27752377 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24790889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26022337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27891641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28453041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25886545 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25487209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27449273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28134801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26492305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26385809 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29282129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24606649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26656145 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27762385 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26529369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27112697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27773105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26095193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27053457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24739217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24460689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29482505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27694377 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27905545 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26564785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29293105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26877529 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28325561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25488785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24281313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27540177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28204433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28708401 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29373841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31271753 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25758121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26837937 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27259305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26206737 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25106857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30809689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28666905 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28843409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25966273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25159777 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30672329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24791217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25834953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26880177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33330633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27331985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25774257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27316049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29339065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29414857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28640601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25558625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26308889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28630417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29846929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27651473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26795409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25714065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27035113 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27928505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29488585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28690073 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29904785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25643185 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32209617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28576873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25140625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25496977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28679769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27864665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31563353 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28979649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28221017 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27792393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31879289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28220817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30715281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29257057 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28253585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29964713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29440177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25979305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25222993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24231313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29119489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26743233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29974977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28877833 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28445097 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28130409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28126609 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24551001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25292177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29198249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32807337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28670129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29646225 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26979929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30067737 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25447825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25603673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29818257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28120793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29427641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27438481 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25738641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29628593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32771673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27323913 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27032977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26598385 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24937137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29956521 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29066409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28483825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25677201 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25476497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25711369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27209105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30244441 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27610465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28247097 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26664337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27215641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28069465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28828593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27684689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28025553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26376329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26260233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30385153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26326473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29883497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26550801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29833393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29390489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26855561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27626849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26447697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26066321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27441081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28691857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28224385 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27590033 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27827601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26702601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28863889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28008489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27876417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25681745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26065489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24727129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26168721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27860369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26955769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26222129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29179553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26058129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27532889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25226641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25641985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26094993 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28359329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25091473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30093761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29411009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25948897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29612705 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27352465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27098513 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28737361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27570953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28985729 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27454865 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27915721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33719049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26779025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27182289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27786345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26100409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26191097 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27373561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24880585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25341329 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25275793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25965817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26482537 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29594089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30449041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24743313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27512209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25181585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28536209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24900777 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24550801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31825745 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31972753 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27605169 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25535945 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26717585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29746177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26615057 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27012497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28884369 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25643889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25574801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25419153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28491153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27118489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27842449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27729297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24513937 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31090129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25737849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25746833 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27609761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27131281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29057641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28413793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30473617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26107281 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27647377 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27846585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29898929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30271625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27418001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28360081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28736913 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29171089 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29710017 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26603097 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27166569 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28963265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26140049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27532689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25979761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27250065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25059113 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27153081 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28401041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27463057 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26635665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27626897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27528593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26516881 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26832273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27418001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26690769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27426193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27356833 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27221305 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25251217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25832849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25738641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29740433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26443153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27049361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25688697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25722257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27209105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35593617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25332553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30068977 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28322673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25945793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27750393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26414681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27699585 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27737489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24911249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=34912849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25955641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29015601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27003265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26766857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32833985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27348241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24725433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27775217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31219209 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24714841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26555849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31948177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27626897 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28560449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25673105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27532689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27634545 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27474513 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26647953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25386385 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25843849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25689489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29756817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27467273 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25468465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27369297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27642241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31132697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25591633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32832161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25091473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29068689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25795985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26450969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26025361 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29359505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24758161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24959817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25992593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26908769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29298065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26754449 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32603537 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28582337 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26337769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26885521 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28454289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23129489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26213777 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26868593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26148241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29532193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30870929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=23342481 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30779705 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29820905 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26377321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30741817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28662849 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28805985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26536033 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31514001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28708241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25775505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27987345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27249937 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28211625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26906001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25427345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27394289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26561937 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25370001 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27942289 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25107857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26023233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27610465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25783697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24419729 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27303313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25609177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24780177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27815313 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25906577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28545649 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28917137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28882633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30961041 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24599953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=24374673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25386385 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29367697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26398257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26737065 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26774345 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29866905 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26848153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25963129 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28753321 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28490569 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30118913 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27045673 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26494905 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27116009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28994417 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28925489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27192881 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27363713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26033257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27381049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29828801 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26047409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25134785 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32259473 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29203857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30358929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28159377 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26029457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26135953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33595817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31227505 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28920177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25227729 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31552657 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26401049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33077657 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28042177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27250617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30532889 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31049561 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31629873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28368497 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27746193 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28085217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27406921 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29891553 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31502105 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30164153 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29147937 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29810409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26482257 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28873617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28169769 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28415161 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30387601 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26115761 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28552633 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30925137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29556409 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27998809 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27899857 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28250401 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=25443681 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27843985 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30540241 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33779137 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30900641 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31281625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33072577 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30426617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29202121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27280881 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32001793 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27831697 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32992833 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30710489 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30355009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33014841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29100809 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32978969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31788969 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28942953 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29361393 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30273049 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=26426721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33395593 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35248825 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27380929 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30547121 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33833425 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32818097 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32133945 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28469817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30654689 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31363177 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32186625 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32855353 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32101713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=28129425 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32175617 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31646353 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33706265 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32130025 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=34883713 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32135433 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33856569 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31178217 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29442297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31927721 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30911233 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31979873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35848342 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32448009 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30717729 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27784465 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29320737 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29775657 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=29326249 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=27824665 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=33858817 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=30058873 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=34142457 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=31292841 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=35335297 cache=HIT
+edge-1  | 192.168.56.102 "GET /aku-ada-untukmu.mp4 HTTP/1.1" status=200 bytes=32465657 cache=HIT

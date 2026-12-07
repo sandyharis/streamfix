@@ -1,0 +1,5 @@
+
+=== Tahap 1: sesudah Origin ===
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
+26fd264432d6   week6-origin-1   0.00%     3.523MiB / 2.235GiB   0.15%     341MB / 29.6GB   79.3MB / 24.6kB   3
+59306cf8a597   week6-edge-1     0.00%     6.02MiB / 2.235GiB    0.26%     36MB / 215MB     3.72MB / 71.7MB   4

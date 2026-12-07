@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1530" viewBox="0 0 2000 1530" role="img" aria-labelledby="title desc">
+  <title id="title">Arsitektur Gabungan StreamFix untuk Week 1 sampai 6</title>
+  <desc id="desc">Rancangan gabungan aplikasi login, dashboard, dan pemutaran video menggunakan Docker Swarm, Node.js Alpine, PostgreSQL, Redis opsional, serta Nginx Edge Cache.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#62748a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3478f6"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#18865b"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #17233b; }
+      .title { font-size: 35px; font-weight: 760; }
+      .subtitle { font-size: 16px; fill: #63728a; }
+      .section { font-size: 13px; font-weight: 750; letter-spacing: 1.1px; fill: #64748b; }
+      .heading { font-size: 18px; font-weight: 750; }
+      .label { font-size: 15px; font-weight: 700; }
+      .body { font-size: 13px; fill: #52637a; }
+      .small { font-size: 12px; fill: #52637a; }
+      .tiny { font-size: 11px; fill: #64748b; }
+      .cluster { fill: #f9fbfe; stroke: #91a5bd; stroke-width: 2; stroke-dasharray: 9 6; }
+      .panel { fill: #fff; stroke: #dce4ef; stroke-width: 1.4; }
+      .blue { fill: #eaf2ff; stroke: #8db4ff; stroke-width: 1.4; }
+      .green { fill: #e9f8f0; stroke: #84d1a5; stroke-width: 1.4; }
+      .amber { fill: #fff6e6; stroke: #edc46f; stroke-width: 1.4; }
+      .violet { fill: #f2edff; stroke: #b7a2ef; stroke-width: 1.4; }
+      .arrow { fill: none; stroke: #62748a; stroke-width: 2; marker-end: url(#arrow); }
+      .arrowBlue { fill: none; stroke: #3478f6; stroke-width: 2.2; marker-end: url(#arrowBlue); }
+      .arrowGreen { fill: none; stroke: #18865b; stroke-width: 2.2; marker-end: url(#arrowGreen); }
+      .dash { stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+  <rect width="2000" height="1530" fill="#f5f8fc"/>
+  <text class="title" x="58" y="61">Arsitektur Gabungan StreamFix · Week 1–6</text>
+  <text class="subtitle" x="60" y="94">Login · Dashboard · Play Video | Rancangan integrasi presentasi berdasarkan stack proyek dan eksperimen minggu 1–6.</text>
+  <rect x="60" y="112" width="1880" height="42" rx="10" fill="#fff6e6" stroke="#edc46f"/>
+  <text class="small" x="82" y="138">Catatan: ini target arsitektur gabungan; eksperimen Week 1–6 tidak berarti seluruh komponen sudah berjalan bersamaan di satu deployment.</text>
+
+  <!-- Swarm application plane -->
+  <rect class="cluster" x="300" y="178" width="1640" height="808" rx="22"/>
+  <text class="section" x="332" y="211">DOCKER SWARM · OVERLAY NETWORK · REPLICA FRONTEND/API DIJADWALKAN KE NODE TERSEDIA</text>
+
+  <!-- User/load source -->
+  <rect class="panel" x="48" y="445" width="218" height="150" rx="16"/>
+  <text class="heading" x="157" y="479" text-anchor="middle">Browser / k6</text>
+  <text class="body" x="157" y="510" text-anchor="middle">login · dashboard</text>
+  <text class="body" x="157" y="532" text-anchor="middle">play video</text>
+  <text class="small" x="157" y="565" text-anchor="middle">uji beban 500–1.000 VU</text>
+  <path class="arrowBlue" d="M266 520 H348"/>
+
+  <!-- Edge -->
+  <rect class="green" x="355" y="420" width="270" height="200" rx="16"/>
+  <text class="heading" x="490" y="454" text-anchor="middle">Edge / Reverse Proxy</text>
+  <text class="label" x="490" y="482" text-anchor="middle">Nginx Alpine</text>
+  <text class="body" x="490" y="514" text-anchor="middle">/ → frontend</text>
+  <text class="body" x="490" y="536" text-anchor="middle">/api/* → backend</text>
+  <text class="body" x="490" y="558" text-anchor="middle">/videos/* → cache → origin</text>
+  <text class="tiny" x="490" y="591" text-anchor="middle">Week 6 demo: Edge :8083</text>
+
+  <!-- Frontend -->
+  <rect class="blue" x="710" y="260" width="315" height="152" rx="16"/>
+  <text class="heading" x="867" y="294" text-anchor="middle">Web Frontend</text>
+  <text class="label" x="867" y="322" text-anchor="middle">Node.js 18 Alpine · Express</text>
+  <text class="body" x="867" y="351" text-anchor="middle">UI login, dashboard, video player</text>
+  <text class="small" x="867" y="377" text-anchor="middle">stateless · dapat direplikasi</text>
+
+  <!-- Backend -->
+  <rect class="blue" x="710" y="478" width="315" height="190" rx="16"/>
+  <text class="heading" x="867" y="512" text-anchor="middle">Backend API</text>
+  <text class="label" x="867" y="540" text-anchor="middle">Node.js 18 Alpine · Express</text>
+  <text class="body" x="867" y="570" text-anchor="middle">auth/login + data dashboard</text>
+  <text class="body" x="867" y="592" text-anchor="middle">bcrypt password · HttpOnly JWT cookie</text>
+  <text class="small" x="867" y="626" text-anchor="middle">replica stateless · resource limits</text>
+  <text class="tiny" x="867" y="648" text-anchor="middle">Cache bypass untuk API personal/auth</text>
+
+  <!-- Video origin -->
+  <rect class="amber" x="1115" y="253" width="270" height="157" rx="16"/>
+  <text class="heading" x="1250" y="287" text-anchor="middle">Video Origin</text>
+  <text class="label" x="1250" y="315" text-anchor="middle">Nginx Alpine</text>
+  <text class="body" x="1250" y="344" text-anchor="middle">file MP4 statis</text>
+  <text class="small" x="1250" y="370" text-anchor="middle">Week 6 demo: Origin :8082</text>
+  <text class="tiny" x="1250" y="392" text-anchor="middle">service terpisah untuk partial failure</text>
+
+  <!-- Data stores -->
+  <rect class="violet" x="1115" y="482" width="270" height="143" rx="16"/>
+  <text class="heading" x="1250" y="516" text-anchor="middle">Database aplikasi</text>
+  <text class="label" x="1250" y="545" text-anchor="middle">PostgreSQL</text>
+  <text class="body" x="1250" y="574" text-anchor="middle">akun + data dashboard</text>
+  <text class="tiny" x="1250" y="603" text-anchor="middle">persistent volume + backup</text>
+  <rect class="violet" x="1115" y="677" width="270" height="112" rx="16"/>
+  <text class="heading" x="1250" y="711" text-anchor="middle">Redis · opsional</text>
+  <text class="body" x="1250" y="740" text-anchor="middle">cache metadata stream</text>
+  <text class="tiny" x="1250" y="765" text-anchor="middle">bukan penyimpanan akun utama</text>
+
+  <!-- Storage volumes -->
+  <rect class="panel" x="1480" y="253" width="405" height="157" rx="16"/>
+  <text class="heading" x="1682" y="287" text-anchor="middle">Video storage</text>
+  <text class="body" x="1682" y="319" text-anchor="middle">volume / bind mount read-only</text>
+  <text class="body" x="1682" y="343" text-anchor="middle">MP4 + poster untuk Origin</text>
+  <text class="tiny" x="1682" y="378" text-anchor="middle">gunakan storage bersama jika Origin direplikasi</text>
+  <rect class="panel" x="1480" y="482" width="405" height="143" rx="16"/>
+  <text class="heading" x="1682" y="516" text-anchor="middle">PostgreSQL data volume</text>
+  <text class="body" x="1682" y="546" text-anchor="middle">persistent, backup terjadwal</text>
+  <text class="tiny" x="1682" y="580" text-anchor="middle">volume lokal tidak otomatis ikut pindah node</text>
+  <text class="tiny" x="1682" y="600" text-anchor="middle">untuk recovery node: shared storage / restore</text>
+  <rect class="panel" x="1480" y="677" width="405" height="112" rx="16"/>
+  <text class="heading" x="1682" y="711" text-anchor="middle">Aturan cache</text>
+  <text class="body" x="1682" y="740" text-anchor="middle">Cache hanya video / aset publik</text>
+  <text class="tiny" x="1682" y="765" text-anchor="middle">bypass /api/auth dan dashboard personal</text>
+
+  <!-- Edge cache volume -->
+  <rect class="panel" x="355" y="677" width="270" height="112" rx="16"/>
+  <text class="heading" x="490" y="711" text-anchor="middle">Edge cache volume</text>
+  <text class="body" x="490" y="740" text-anchor="middle">Nginx proxy_cache</text>
+  <text class="tiny" x="490" y="765" text-anchor="middle">HIT dilayani dari Edge</text>
+
+  <!-- Application routing -->
+  <path class="arrow" d="M625 458 H667 V337 H702"/>
+  <text class="tiny" x="652" y="444">/</text>
+  <path class="arrow" d="M625 520 H700"/>
+  <text class="tiny" x="658" y="507">/api/*</text>
+  <path class="arrowGreen" d="M625 574 H660 V230 H1100 V245"/>
+  <text class="tiny" x="1008" y="225">MISS video → Origin</text>
+  <path class="arrow" d="M867 412 V470"/>
+  <text class="tiny" x="878" y="449">request API</text>
+  <path class="arrow" d="M1025 555 H1107"/>
+  <text class="tiny" x="1045" y="544">data</text>
+  <path class="arrow" d="M1025 630 H1068 V733 H1107"/>
+  <text class="tiny" x="1032" y="716">cache metadata</text>
+  <path class="arrow" d="M1385 331 H1472"/>
+  <path class="arrow" d="M1385 553 H1472"/>
+  <path class="arrowGreen" d="M490 620 V677"/>
+
+  <!-- Swarm placement -->
+  <text class="section" x="332" y="828">PENEMPATAN TASK · NODE FAILURE MENGAKTIFKAN RESCHEDULING REPLICA STATELESS</text>
+  <rect class="panel" x="345" y="848" width="470" height="105" rx="13"/>
+  <text class="label" x="580" y="880" text-anchor="middle">Node 1 · Manager</text>
+  <text class="small" x="580" y="906" text-anchor="middle">control plane + task frontend/API</text>
+  <text class="tiny" x="580" y="932" text-anchor="middle">monitor service &amp; jumlah replica</text>
+  <rect class="panel" x="850" y="848" width="470" height="105" rx="13"/>
+  <text class="label" x="1085" y="880" text-anchor="middle">Node 2 · Worker</text>
+  <text class="small" x="1085" y="906" text-anchor="middle">task frontend/API · Edge/Origin sesuai placement</text>
+  <text class="tiny" x="1085" y="932" text-anchor="middle">jika gagal, task stateless dijadwalkan ulang</text>
+  <rect class="panel" x="1355" y="848" width="530" height="105" rx="13"/>
+  <text class="label" x="1620" y="880" text-anchor="middle">Node 3 · Worker</text>
+  <text class="small" x="1620" y="906" text-anchor="middle">task frontend/API · kapasitas pengganti</text>
+  <text class="tiny" x="1620" y="932" text-anchor="middle">DB tetap perlu storage persisten yang sesuai</text>
+
+  <!-- Autoscaling and observability -->
+  <text class="section" x="60" y="1032">AUTOSCALING WEEK 2 · SWARM TIDAK PUNYA AUTOSCALING CPU NATIVE</text>
+  <rect class="blue" x="60" y="1054" width="420" height="130" rx="16"/>
+  <text class="heading" x="270" y="1090" text-anchor="middle">Prometheus + cAdvisor</text>
+  <text class="body" x="270" y="1120" text-anchor="middle">kumpulkan CPU / RAM / metrik task</text>
+  <text class="small" x="270" y="1150" text-anchor="middle">tambah metrik latency dari aplikasi bila ada</text>
+  <path class="arrowBlue" d="M480 1119 H545"/>
+  <rect class="amber" x="553" y="1054" width="440" height="130" rx="16"/>
+  <text class="heading" x="773" y="1090" text-anchor="middle">Custom autoscaler</text>
+  <text class="body" x="773" y="1120" text-anchor="middle">threshold + cooldown + min/max replica</text>
+  <text class="small" x="773" y="1150" text-anchor="middle">scale out/in otomatis, bukan perintah manual</text>
+  <path class="arrowBlue" d="M993 1119 H1058"/>
+  <rect class="green" x="1066" y="1054" width="420" height="130" rx="16"/>
+  <text class="heading" x="1276" y="1090" text-anchor="middle">Docker Swarm Manager API</text>
+  <text class="body" x="1276" y="1120" text-anchor="middle">ubah desired replicas untuk service web/API</text>
+  <text class="small" x="1276" y="1150" text-anchor="middle">batasi akses socket/API ke controller tepercaya</text>
+  <rect class="panel" x="1558" y="1054" width="327" height="130" rx="16"/>
+  <text class="heading" x="1721" y="1090" text-anchor="middle">Uji &amp; pantau</text>
+  <text class="body" x="1721" y="1120" text-anchor="middle">k6 · 500/1.000 VU</text>
+  <text class="small" x="1721" y="1150" text-anchor="middle">Grafana opsional untuk visualisasi</text>
+  <path class="arrow" d="M815 953 V1008 H270 V1046"/>
+  <text class="tiny" x="422" y="1002">metrik dari node/container</text>
+  <path class="arrowGreen" d="M1276 1054 V1009 H580 V953"/>
+  <text class="tiny" x="876" y="1002">scale service</text>
+
+  <!-- Stack and week mapping -->
+  <rect class="panel" x="60" y="1210" width="1825" height="172" rx="18"/>
+  <text class="section" x="88" y="1242">STACK YANG DIREKOMENDASIKAN / TERKONFIRMASI</text>
+  <text class="body" x="88" y="1273"><tspan font-weight="700">Aplikasi:</tspan> Node.js 18 Alpine + Express untuk frontend/API · <tspan font-weight="700">Edge &amp; Origin:</tspan> Nginx Alpine · <tspan font-weight="700">DB utama aplikasi:</tspan> PostgreSQL + persistent volume.</text>
+  <text class="body" x="88" y="1301"><tspan font-weight="700">Cache:</tspan> Redis opsional untuk metadata stream · <tspan font-weight="700">Orkestrasi:</tspan> Docker Swarm · <tspan font-weight="700">Uji:</tspan> k6 · <tspan font-weight="700">Autoscaling:</tspan> Prometheus/cAdvisor + custom controller.</text>
+  <text class="small" x="88" y="1331">Week 3 adalah eksperimen resource-limit terpisah: Compose memakai MySQL 8.0.40; jangan campur dengan PostgreSQL sebagai DB aplikasi gabungan.</text>
+  <text class="tiny" x="88" y="1357">Kebijakan cache: hanya video/aset publik. Jangan cache respons login, cookie, atau dashboard personal. Data akun memerlukan backup; satu instance DB bukan HA.</text>
+
+  <text class="tiny" x="60" y="1432">Pemetaan minggu: W1 reschedule node · W2 autoscaling metrik · W3 CPU/RAM limit · W4 isolasi Origin (purge cache untuk memaksa MISS) · W5 Redis · W6 Edge HIT/MISS.</text>
+</svg>

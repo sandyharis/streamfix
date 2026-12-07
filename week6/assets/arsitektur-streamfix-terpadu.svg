@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2800" viewBox="0 0 3200 2800" role="img" aria-labelledby="title desc">
+  <title id="title">Arsitektur StreamFix On-Premise</title>
+  <desc id="desc">Satu lingkup arsitektur StreamFix lokal. Node 1 Manager berada di atas Node Worker 2 dan 3. PostgreSQL menjadi database utama, dengan Redis cache, autoscaling, resource limits, graceful degradation, dan CDN lokal.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#4a5568"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#1f4e79"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#548235"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#c0504d"/>
+    </marker>
+    <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#8064a2"/>
+    </marker>
+    <style>
+      text { font-family: Arial, "Segoe UI", sans-serif; fill: #1f2937; }
+      .title { font-size: 42px; font-weight: 700; }
+      .subtitle { font-size: 21px; fill: #4b5563; }
+      .section { font-size: 18px; font-weight: 700; letter-spacing: 1px; fill: #374151; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .body { font-size: 17px; fill: #374151; }
+      .small { font-size: 15px; fill: #4b5563; }
+      .tiny { font-size: 13px; fill: #4b5563; }
+      .canvas { fill: #ffffff; }
+      .scope { fill: #f7f9fc; stroke: #667085; stroke-width: 2; stroke-dasharray: 10 7; }
+      .manager { fill: #dae8fc; stroke: #6c8ebf; stroke-width: 2; }
+      .worker { fill: #ffffff; stroke: #6c8ebf; stroke-width: 2; }
+      .blue { fill: #dae8fc; stroke: #6c8ebf; stroke-width: 1.6; }
+      .green { fill: #d5e8d4; stroke: #82b366; stroke-width: 1.6; }
+      .amber { fill: #fff2cc; stroke: #d6b656; stroke-width: 1.6; }
+      .violet { fill: #e1d5e7; stroke: #9673a6; stroke-width: 1.6; }
+      .red { fill: #f8cecc; stroke: #b85450; stroke-width: 1.6; }
+      .panel { fill: #ffffff; stroke: #aab4c0; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #1f4e79; stroke-width: 3; marker-end: url(#arrowBlue); }
+      .data { fill: none; stroke: #4a5568; stroke-width: 2.5; marker-end: url(#arrow); }
+      .healthy { fill: none; stroke: #548235; stroke-width: 2.6; marker-end: url(#arrowGreen); }
+      .failure { fill: none; stroke: #c0504d; stroke-width: 2.6; marker-end: url(#arrowRed); }
+      .control { fill: none; stroke: #8064a2; stroke-width: 2.5; stroke-dasharray: 9 6; marker-end: url(#arrowViolet); }
+      .tag { fill: #ffffff; stroke: #667085; stroke-width: 1; }
+      .tagText { font-size: 13px; font-weight: 700; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect class="canvas" width="3200" height="2800"/>
+  <text class="title" x="80" y="72">STREAMFIX · ARSITEKTUR ON-PREMISE</text>
+  <text class="subtitle" x="82" y="112">Satu lingkup · alur request dan data · Docker Swarm · Node 1 Manager di atas kedua Worker</text>
+
+  <rect class="panel" x="80" y="135" width="3040" height="62" rx="8"/>
+  <path class="flow" d="M110 166 H175"/>
+  <text class="small" x="190" y="172">traffic / load test</text>
+  <path class="healthy" d="M410 166 H475"/>
+  <text class="small" x="490" y="172">respons / cache hit</text>
+  <path class="failure" d="M700 166 H765"/>
+  <text class="small" x="780" y="172">failure simulation</text>
+  <path class="control" d="M1010 166 H1075"/>
+  <text class="small" x="1090" y="172">Swarm control / scaling</text>
+  <text class="small" x="2140" y="172">W1–W6 ditandai pada service yang digunakan.</text>
+
+  <rect class="blue" x="1050" y="220" width="1100" height="115" rx="12"/>
+  <text class="heading" x="1600" y="263" text-anchor="middle">Browser + k6 / JMeter</text>
+  <text class="body" x="1600" y="296" text-anchor="middle">login · katalog · playlist · favorit · playback · 1–1.000 VU</text>
+  <text class="small" x="1600" y="322" text-anchor="middle">Target: app :8080 · media Origin :8082 · media Edge :8083</text>
+
+  <rect class="scope" x="80" y="365" width="3040" height="2320" rx="18"/>
+  <text class="section" x="115" y="405">DOCKER SWARM CLUSTER · LAN LOKAL · OVERLAY NETWORK streamfix-net</text>
+
+  <rect class="manager" x="350" y="430" width="2500" height="1280" rx="18"/>
+  <text class="heading" x="1600" y="472" text-anchor="middle">NODE 1 · MANAGER</text>
+  <text class="body" x="1600" y="503" text-anchor="middle">192.168.56.102 · 2 vCPU · RAM 2 GB · storage virtual 20 GB</text>
+  <text class="small" x="1600" y="528" text-anchor="middle">Docker Swarm control plane · routing mesh</text>
+
+  <rect class="green" x="480" y="550" width="330" height="145" rx="10"/>
+  <rect class="tag" x="495" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="516" y="579" text-anchor="middle">W1</text>
+  <rect class="tag" x="545" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="566" y="579" text-anchor="middle">W2</text>
+  <text class="label" x="645" y="610" text-anchor="middle">Swarm Ingress</text>
+  <text class="body" x="645" y="642" text-anchor="middle">host :8080 → Nginx :80</text>
+  <text class="small" x="645" y="673" text-anchor="middle">Load balancing · routing mesh</text>
+
+  <rect class="blue" x="900" y="550" width="420" height="145" rx="10"/>
+  <rect class="tag" x="915" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="936" y="579" text-anchor="middle">W1</text>
+  <rect class="tag" x="965" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="986" y="579" text-anchor="middle">W2</text>
+  <rect class="tag" x="1015" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1036" y="579" text-anchor="middle">W3</text>
+  <rect class="tag" x="1065" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1086" y="579" text-anchor="middle">W4</text>
+  <text class="label" x="1110" y="610" text-anchor="middle">Frontend · Nginx</text>
+  <text class="body" x="1110" y="642" text-anchor="middle">3 replicas · Swarm spreads across N2/N3</text>
+  <text class="small" x="1110" y="673" text-anchor="middle">W3 Compose: 0,5 CPU · 256 MiB</text>
+
+  <rect class="blue" x="1410" y="550" width="460" height="145" rx="10"/>
+  <rect class="tag" x="1425" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1446" y="579" text-anchor="middle">W2</text>
+  <rect class="tag" x="1475" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1496" y="579" text-anchor="middle">W4</text>
+  <rect class="tag" x="1525" y="562" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1546" y="579" text-anchor="middle">W5</text>
+  <text class="label" x="1640" y="610" text-anchor="middle">Backend · Express / Node.js</text>
+  <text class="body" x="1640" y="642" text-anchor="middle">2 replicas · internal :3001</text>
+  <text class="small" x="1640" y="673" text-anchor="middle">JWT cookie · mount media /app/videos</text>
+
+  <rect class="violet" x="1980" y="475" width="650" height="140" rx="10"/>
+  <rect class="tag" x="2000" y="488" width="42" height="23" rx="5"/>
+  <text class="tagText" x="2021" y="505" text-anchor="middle">W3/W5</text>
+  <text class="label" x="2305" y="520" text-anchor="middle">PostgreSQL 15 · database utama</text>
+  <text class="body" x="2305" y="552" text-anchor="middle">internal :5432 · persistent volume</text>
+  <text class="small" x="2305" y="584" text-anchor="middle">W3 Compose: 0,5 CPU · 256 MiB</text>
+
+  <rect class="violet" x="1980" y="645" width="650" height="145" rx="10"/>
+  <rect class="tag" x="2000" y="658" width="42" height="23" rx="5"/>
+  <text class="tagText" x="2021" y="675" text-anchor="middle">W5</text>
+  <text class="label" x="2305" y="690" text-anchor="middle">Redis</text>
+  <text class="body" x="2305" y="722" text-anchor="middle">internal :6379 · metadata stream</text>
+  <text class="small" x="2305" y="754" text-anchor="middle">TTL 60 s · HIT / MISS</text>
+
+  <rect class="amber" x="480" y="740" width="840" height="90" rx="10"/>
+  <rect class="tag" x="495" y="752" width="42" height="23" rx="5"/>
+  <text class="tagText" x="516" y="769" text-anchor="middle">W4</text>
+  <text class="body" x="900" y="775" text-anchor="middle">Backend mati → Frontend/Nginx tetap hidup; katalog tetap tampil</text>
+  <text class="small" x="900" y="808" text-anchor="middle">API / playback menampilkan peringatan · graceful degradation</text>
+
+  <rect class="panel" x="1410" y="850" width="410" height="120" rx="10"/>
+  <rect class="tag" x="1425" y="863" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1446" y="880" text-anchor="middle">W2</text>
+  <text class="label" x="1615" y="900" text-anchor="middle">Metrics · docker stats</text>
+  <text class="small" x="1615" y="932" text-anchor="middle">CPU / response time · FE + API</text>
+
+  <rect class="amber" x="1880" y="820" width="430" height="180" rx="10"/>
+  <rect class="tag" x="1895" y="832" width="42" height="23" rx="5"/>
+  <text class="tagText" x="1916" y="849" text-anchor="middle">W2</text>
+  <text class="label" x="2095" y="858" text-anchor="middle">Autoscaler · CPU Frontend</text>
+  <text class="small" x="2095" y="887" text-anchor="middle">CPU &gt;70% · 2 cek → replicas +1</text>
+  <text class="small" x="2095" y="915" text-anchor="middle">CPU &lt;30% · 5 cek → replicas −1</text>
+  <text class="tiny" x="2095" y="944" text-anchor="middle">cooldown 60 detik setiap aksi</text>
+  <text class="tiny" x="2095" y="973" text-anchor="middle">minimum 1 · maksimum 10 replica</text>
+
+  <rect class="green" x="2370" y="850" width="260" height="140" rx="10"/>
+  <text class="label" x="2500" y="880" text-anchor="middle">Swarm scale service</text>
+  <text class="small" x="2500" y="910" text-anchor="middle">Frontend Nginx replicas</text>
+  <text class="small" x="2500" y="940" text-anchor="middle">min 1 · max 10</text>
+  <text class="tiny" x="2500" y="968" text-anchor="middle">Ingress LB → all replicas</text>
+
+  <rect class="scope" x="450" y="1010" width="2170" height="640" rx="14"/>
+  <text class="section" x="480" y="1048">MEDIA DELIVERY · FILE LOKAL · NGINX ORIGIN + EDGE CACHE</text>
+
+  <rect class="panel" x="520" y="1190" width="280" height="130" rx="10"/>
+  <rect class="tag" x="535" y="1202" width="42" height="23" rx="5"/>
+  <text class="tagText" x="556" y="1219" text-anchor="middle">W6</text>
+  <text class="label" x="660" y="1245" text-anchor="middle">Load test endpoint</text>
+  <text class="body" x="660" y="1277" text-anchor="middle">k6 :8082 / :8083</text>
+  <text class="small" x="660" y="1305" text-anchor="middle">Origin / Edge</text>
+
+  <rect class="amber" x="1050" y="1120" width="300" height="140" rx="10"/>
+  <text class="label" x="1200" y="1160" text-anchor="middle">Origin · Nginx</text>
+  <text class="body" x="1200" y="1192" text-anchor="middle">host :8082 → container :80</text>
+  <text class="small" x="1200" y="1224" text-anchor="middle">/home/haris/week6/files</text>
+  <rect class="tag" x="1065" y="1235" width="42" height="20" rx="5"/>
+  <text class="tagText" x="1086" y="1250" text-anchor="middle">W6</text>
+
+  <rect class="blue" x="1050" y="1370" width="300" height="140" rx="10"/>
+  <text class="label" x="1200" y="1410" text-anchor="middle">Edge · Nginx</text>
+  <text class="body" x="1200" y="1442" text-anchor="middle">host :8083 → container :80</text>
+  <text class="small" x="1200" y="1474" text-anchor="middle">proxy_cache · cache volume</text>
+
+  <rect class="green" x="1600" y="1120" width="330" height="140" rx="10"/>
+  <text class="label" x="1765" y="1160" text-anchor="middle">Origin response</text>
+  <text class="body" x="1765" y="1192" text-anchor="middle">file lokal → load tester</text>
+  <text class="small" x="1765" y="1224" text-anchor="middle">direct :8082</text>
+
+  <rect class="green" x="1600" y="1370" width="330" height="140" rx="10"/>
+  <text class="label" x="1765" y="1410" text-anchor="middle">Edge response</text>
+  <text class="body" x="1765" y="1442" text-anchor="middle">HIT → file ke VU</text>
+  <text class="small" x="1765" y="1474" text-anchor="middle">X-Cache-Status: HIT</text>
+
+  <rect class="panel" x="2050" y="1110" width="500" height="420" rx="10"/>
+  <text class="label" x="2300" y="1150" text-anchor="middle">Lokasi file video &amp; cache</text>
+  <text class="body" x="2080" y="1190">StreamFix: /home/haris/backend/videos</text>
+  <text class="small" x="2080" y="1220">bind mount backend → /app/videos</text>
+  <text class="body" x="2080" y="1260">CDN demo: /home/haris/week6/files</text>
+  <text class="small" x="2080" y="1290">Origin mount → /usr/share/nginx/html</text>
+  <text class="body" x="2080" y="1330">Edge cache: Docker volume edge-cache</text>
+  <text class="small" x="2080" y="1360">mount → /var/cache/nginx</text>
+  <text class="tiny" x="2080" y="1410">Bukti: docker stats · Origin / Edge NET I/O</text>
+  <text class="tiny" x="2080" y="1440">access log · cache HIT / MISS</text>
+
+  <rect class="worker" x="250" y="1840" width="1200" height="500" rx="16"/>
+  <text class="heading" x="850" y="1884" text-anchor="middle">NODE 2 · WORKER</text>
+  <text class="body" x="850" y="1917" text-anchor="middle">192.168.56.105 · 2 vCPU · RAM 1 GB · storage virtual 20 GB</text>
+  <rect class="blue" x="380" y="1970" width="490" height="145" rx="10"/>
+  <rect class="tag" x="395" y="1983" width="42" height="23" rx="5"/>
+  <text class="tagText" x="416" y="2000" text-anchor="middle">W1/W2</text>
+  <text class="label" x="625" y="2020" text-anchor="middle">Frontend replica · Nginx</text>
+  <text class="body" x="625" y="2052" text-anchor="middle">traffic dari routing mesh :8080</text>
+  <text class="small" x="625" y="2084" text-anchor="middle">/api → backend:3001 overlay</text>
+  <text class="small" x="380" y="2180">Replica frontend · service discovery</text>
+  <text class="tiny" x="380" y="2220">Swarm scheduler menempatkan task pada node yang tersedia.</text>
+
+  <rect class="worker" x="1750" y="1840" width="1200" height="500" rx="16"/>
+  <text class="heading" x="2350" y="1884" text-anchor="middle">NODE 3 · WORKER</text>
+  <text class="body" x="2350" y="1917" text-anchor="middle">192.168.56.106 · 2 vCPU · RAM 1 GB · storage virtual 20 GB</text>
+  <rect class="blue" x="2050" y="1970" width="490" height="145" rx="10"/>
+  <rect class="tag" x="2065" y="1983" width="42" height="23" rx="5"/>
+  <text class="tagText" x="2086" y="2000" text-anchor="middle">W1/W2</text>
+  <text class="label" x="2295" y="2020" text-anchor="middle">Frontend replica · Nginx</text>
+  <text class="body" x="2295" y="2052" text-anchor="middle">traffic dari routing mesh :8080</text>
+  <text class="small" x="2295" y="2084" text-anchor="middle">/api → backend:3001 overlay</text>
+  <text class="small" x="2050" y="2180">Replica frontend · service discovery</text>
+  <text class="tiny" x="2050" y="2220">Swarm scheduler menempatkan task pada node yang tersedia.</text>
+
+  <path class="flow" d="M1050 277 H640 V540"/>
+  <path class="flow" d="M2150 277 H2890 V1090 H660 V1180"/>
+  <text class="small" x="660" y="520">k6 / JMeter → Frontend :8080</text>
+  <path class="flow" d="M810 622 H890"/>
+  <path class="flow" d="M1320 622 H1400"/>
+  <path class="data" d="M1870 590 H1930 V545 H1970"/>
+  <text class="tiny" x="1880" y="570">PostgreSQL query</text>
+  <path class="data" d="M1870 665 H1940 V720 H1970"/>
+  <text class="tiny" x="1880" y="690">Redis GET / SET</text>
+  <path class="data" d="M1640 695 V840"/>
+  <path class="control" d="M1820 910 H1870"/>
+  <path class="control" d="M2310 910 H2360"/>
+
+  <path class="flow" d="M800 1255 H900 V1190 H1040"/>
+  <path class="flow" d="M800 1290 H950 V1440 H1040"/>
+  <path class="failure" d="M1100 1370 V1260"/>
+  <text class="tiny" x="1110" y="1330">MISS</text>
+  <path class="healthy" d="M1300 1260 V1360"/>
+  <text class="tiny" x="1310" y="1320">cache fill</text>
+  <path class="healthy" d="M1350 1440 H1590"/>
+  <path class="healthy" d="M1350 1190 H1590"/>
+
+  <path class="control" d="M800 1710 V1830"/>
+  <path class="control" d="M2300 1710 V1830"/>
+  <text class="small" x="1550" y="1775" text-anchor="middle">Swarm scheduler menyebar replica ke Node 2 &amp; 3 · heartbeat / failover</text>
+
+  <path class="flow" d="M480 620 H170 V2040 H370"/>
+  <path class="flow" d="M810 620 V415 H3010 V2040 H2545"/>
+  <text class="small" x="190" y="2020">routing mesh</text>
+  <text class="small" x="2730" y="2020">routing mesh</text>
+  <path class="data" d="M380 2090 V2140 H120 V840 H1360 V622 H1400"/>
+  <path class="data" d="M2540 2090 V2140 H3080 V815 H1885 V622 H1880"/>
+  <rect class="red" x="250" y="2350" width="2700" height="45" rx="8"/>
+  <text class="small" x="1600" y="2379" text-anchor="middle">Simulasi: Node 2 gagal → Swarm mendeteksi failure → replica dijadwalkan ulang pada node eligible yang tersedia (contoh: Node 3)</text>
+  <rect class="panel" x="250" y="2410" width="2700" height="190" rx="12"/>
+  <text class="section" x="285" y="2450">PORT MAP</text>
+  <text class="body" x="285" y="2490">:8080 aplikasi · :3001 Express API · :5432 PostgreSQL utama · :6379 Redis internal</text>
+  <text class="body" x="285" y="2530">:8082 Origin · :8083 Edge · Swarm LAN: 2377/TCP · 7946/TCP+UDP · 4789/UDP</text>
+  <text class="small" x="285" y="2575">Semua file media, database, cache, dan container berjalan di lingkungan lokal.</text>
+
+  <rect class="amber" x="250" y="2630" width="2700" height="75" rx="10"/>
+  <text class="label" x="285" y="2662">HOST LAPTOP + VIRTUAL MACHINE</text>
+  <text class="small" x="820" y="2662">Intel Core i5-12450H · RAM 8 GB · 3 node VM · N1: 2 GB RAM · N2/N3: 1 GB RAM · storage virtual 20 GB/node · 2 vCPU/node</text>
+  <text class="tiny" x="820" y="2688">Alokasi RAM VM: 4 GB total; sisa memori host untuk OS, hypervisor, Docker, dan kebutuhan sistem.</text>
+</svg>

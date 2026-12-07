@@ -1,0 +1,115 @@
+# Week 5 standalone cache and shard-router test (no physical replication).
+services:
+  backend:
+    image: streamfix-playback:1.3
+    ports:
+      - "3001:3001"
+    environment:
+      DB_USER: streamfix_user
+      DB_PASSWORD: streamfix_pass
+      SHARD_DB_NAME: streamfix_db
+      AUTH_DB_NAME: streamfix_auth
+      SHARD1_HOST: db_shard1
+      SHARD2_HOST: db_shard2
+      SHARD3_HOST: db_shard3
+      AUTH_DB_HOST: db_auth
+      DB_POOL_MAX: 3
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: week5-local-test-secret-min-32-chars-ok
+      COOKIE_SECURE: "false"
+      NODE_ENV: production
+    depends_on:
+      db_shard1:
+        condition: service_healthy
+      db_shard2:
+        condition: service_healthy
+      db_shard3:
+        condition: service_healthy
+      db_auth:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - week5_net
+    mem_limit: 192m
+    cpus: 0.30
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "48mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    ports:
+      - "6379:6379"
+    networks:
+      - week5_net
+    mem_limit: 64m
+    cpus: 0.10
+    restart: unless-stopped
+
+  db_shard1:
+    image: postgres:15-alpine
+    environment: &pg_environment
+      POSTGRES_USER: streamfix_user
+      POSTGRES_PASSWORD: streamfix_pass
+      POSTGRES_DB: streamfix_db
+    volumes:
+      - pg_shard1_week5_v3:/var/lib/postgresql/data
+    healthcheck: &pg_healthcheck
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - week5_net
+    mem_limit: 192m
+    cpus: 0.25
+    restart: unless-stopped
+
+  db_shard2:
+    image: postgres:15-alpine
+    environment: *pg_environment
+    volumes:
+      - pg_shard2_week5_v3:/var/lib/postgresql/data
+    healthcheck: *pg_healthcheck
+    networks:
+      - week5_net
+    mem_limit: 192m
+    cpus: 0.25
+    restart: unless-stopped
+
+  db_shard3:
+    image: postgres:15-alpine
+    environment: *pg_environment
+    volumes:
+      - pg_shard3_week5_v3:/var/lib/postgresql/data
+    healthcheck: *pg_healthcheck
+    networks:
+      - week5_net
+    mem_limit: 192m
+    cpus: 0.25
+    restart: unless-stopped
+
+  db_auth:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: streamfix_user
+      POSTGRES_PASSWORD: streamfix_pass
+      POSTGRES_DB: streamfix_auth
+    volumes:
+      - pg_auth_week5_v3:/var/lib/postgresql/data
+    healthcheck: *pg_healthcheck
+    networks:
+      - week5_net
+    mem_limit: 192m
+    cpus: 0.25
+    restart: unless-stopped
+
+volumes:
+  pg_shard1_week5_v3:
+  pg_shard2_week5_v3:
+  pg_shard3_week5_v3:
+  pg_auth_week5_v3:
+
+networks:
+  week5_net:
+    driver: bridge
