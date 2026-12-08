@@ -39,7 +39,7 @@ x-postgres-primary: &postgres-primary
         memory: 128M
     placement:
       constraints:
-        - node.hostname == node1
+        - node.hostname == docker-desktop
     restart_policy:
       condition: on-failure
       delay: 5s
@@ -68,7 +68,7 @@ x-postgres-standby: &postgres-standby
         memory: 64M
     placement:
       constraints:
-        - node.hostname == node2
+        - node.hostname == docker-desktop
     restart_policy:
       condition: on-failure
       delay: 5s
@@ -109,7 +109,7 @@ services:
           memory: 32M
       placement:
         constraints:
-          - node.hostname == node1
+          - node.hostname == docker-desktop
       restart_policy:
         condition: on-failure
         delay: 5s
@@ -137,6 +137,8 @@ services:
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET min 32 chars}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CDN_EDGE_PUBLIC_URL: ${CDN_EDGE_PUBLIC_URL:-/videos}
+      CDN_EDGE_INTERNAL_URL: ${CDN_EDGE_INTERNAL_URL:-http://media_edge:80}
       NODE_ENV: production
     deploy:
       replicas: 1
@@ -149,7 +151,7 @@ services:
           memory: 128M
       placement:
         constraints:
-          - node.hostname == node1
+          - node.hostname == docker-desktop
       restart_policy:
         condition: on-failure
         delay: 5s
@@ -170,7 +172,7 @@ services:
           memory: 48M
       placement:
         constraints:
-          - node.hostname == node1
+          - node.hostname == docker-desktop
       restart_policy:
         condition: on-failure
 
@@ -185,7 +187,7 @@ services:
       - source: media_origin_nginx
         target: /etc/nginx/conf.d/default.conf
     volumes:
-      - /home/haris/week6/files:/usr/share/nginx/html:ro
+      - ./week6/files:/usr/share/nginx/html:ro
     networks:
       streamfix-net:
         aliases:
@@ -198,7 +200,7 @@ services:
           memory: 64M
       placement:
         constraints:
-          - node.hostname == node1
+          - node.hostname == docker-desktop
       restart_policy:
         condition: on-failure
 
@@ -224,7 +226,7 @@ services:
           memory: 64M
       placement:
         constraints:
-          - node.hostname == node1
+          - node.hostname == docker-desktop
       restart_policy:
         condition: on-failure
 
@@ -326,12 +328,16 @@ volumes:
 
 configs:
   streamfix_html:
+    name: streamfix_html_v2
     file: ./frontend/streamfix.html
   streamfix_nginx:
+    name: streamfix_nginx_v2
     file: ./frontend/nginx.conf
   media_origin_nginx:
+    name: streamfix_media_origin_nginx_v2
     file: ./week6/origin/nginx.conf
   media_edge_nginx:
+    name: streamfix_media_edge_nginx_v2
     file: ./week6/edge/nginx.conf
   postgres_config:
     file: ./postgres/postgresql.conf

@@ -14,6 +14,22 @@ const SESSION_DURATION_MS = 12 * 60 * 60 * 1000;
 const JWT_ISSUER = 'streamfix';
 const JWT_SECRET = process.env.JWT_SECRET;
 const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
+const USER_CACHE_TTL = 12 * 60 * 60; // 12 jam, dalam detik (sama dengan durasi JWT)
+const STREAM_CACHE_TTL = 60 * 60;
+
+// CDN_EDGE_PUBLIC_URL : URL yang dikirim ke browser untuk load video (contoh: http://localhost:8083)
+// CDN_EDGE_INTERNAL_URL: URL internal Docker untuk ping/cek status Edge (contoh: http://media_edge:80)
+// Jika tidak diset, backend serve video langsung (tanpa CDN)
+const CDN_EDGE_PUBLIC_URL = (
+    process.env.CDN_EDGE_PUBLIC_URL ||
+    process.env.CDN_EDGE_URL
+)
+    ?.trim()
+    .replace(/\/+$/, '') || null;
+const CDN_EDGE_INTERNAL_URL = process.env.CDN_EDGE_INTERNAL_URL
+    ? process.env.CDN_EDGE_INTERNAL_URL.replace(/\/$/, '')
+    : CDN_EDGE_PUBLIC_URL; // fallback ke public jika tidak diset
+const CDN_ACTIVE = CDN_EDGE_PUBLIC_URL !== null;
 
 if (!JWT_SECRET || Buffer.byteLength(JWT_SECRET) < 32) {
     throw new Error('JWT_SECRET must be set to at least 32 characters.');
@@ -124,23 +140,63 @@ function createSession(res, user) {
     });
 }
 
-function requireAuth(req, res, next) {
+function userCacheKey(userId) {
+    return `user:${userId}`;
+}
+
+async function requireAuth(req, res, next) {
     const token = req.cookies[SESSION_COOKIE];
     if (!token) {
         return sendError(res, 401, 'UNAUTHENTICATED', 'Silakan masuk terlebih dahulu.');
     }
 
+    let userId;
     try {
         const payload = jwt.verify(token, JWT_SECRET, { issuer: JWT_ISSUER });
-        const userId = parseId(payload.sub);
+        userId = parseId(payload.sub);
         if (!userId) {
             return sendError(res, 401, 'UNAUTHENTICATED', 'Sesi tidak valid.');
         }
-
-        req.userId = userId;
-        return next();
     } catch {
         return sendError(res, 401, 'UNAUTHENTICATED', 'Sesi tidak valid atau sudah berakhir.');
+    }
+
+    // Coba ambil data user dari Redis cache
+    if (redisClient.isReady) {
+        try {
+            const cached = await redisClient.get(userCacheKey(userId));
+            if (cached) {
+                req.userId = userId;
+                req.user = JSON.parse(cached);
+                return next();
+            }
+        } catch (error) {
+            console.error('Redis user cache read failed:', error.message);
+        }
+    }
+
+    // Cache miss — ambil dari PostgreSQL lalu simpan ke Redis
+    try {
+        const result = await pool.query(
+            'SELECT id, display_name, email FROM users WHERE id = $1',
+            [userId]
+        );
+        if (!result.rows[0]) {
+            return sendError(res, 401, 'UNAUTHENTICATED', 'Sesi tidak valid.');
+        }
+        const user = publicUser(result.rows[0]);
+        if (redisClient.isReady) {
+            try {
+                await redisClient.setEx(userCacheKey(userId), USER_CACHE_TTL, JSON.stringify(user));
+            } catch (error) {
+                console.error('Redis user cache write failed:', error.message);
+            }
+        }
+        req.userId = userId;
+        req.user = user;
+        return next();
+    } catch (error) {
+        return next(error);
     }
 }
 
@@ -158,6 +214,19 @@ function parseSong(row) {
         posterUrl: row.poster_path,
         videoUrl: row.video_url
     };
+}
+
+// Jika CDN aktif dan video adalah path lokal (/videos/...),
+// ganti videoUrl ke URL publik CDN Edge agar browser bisa akses.
+// Video eksternal (http/https) dibiarkan apa adanya.
+function resolveVideoUrl(videoUrl) {
+    if (!CDN_EDGE_PUBLIC_URL) return videoUrl;
+    if (videoUrl.startsWith('http://') || videoUrl.startsWith('https://')) return videoUrl;
+    if (CDN_EDGE_PUBLIC_URL.startsWith('/')) {
+        if (videoUrl.startsWith(`${CDN_EDGE_PUBLIC_URL}/`)) return videoUrl;
+        return `${CDN_EDGE_PUBLIC_URL}${videoUrl.startsWith('/') ? '' : '/'}${videoUrl}`;
+    }
+    return `${CDN_EDGE_PUBLIC_URL}${videoUrl}`;
 }
 
 async function getSongsByIds(songIds, { requireAll = false } = {}) {
@@ -311,6 +380,14 @@ app.post('/api/auth/register', asyncRoute(async (req, res) => {
         );
         const user = publicUser(result.rows[0]);
         createSession(res, user);
+        // Simpan data user ke Redis cache setelah register
+        if (redisClient.isReady) {
+            try {
+                await redisClient.setEx(userCacheKey(user.id), USER_CACHE_TTL, JSON.stringify(user));
+            } catch (error) {
+                console.error('Redis user cache write failed on register:', error.message);
+            }
+        }
         return res.status(201).json({ user });
     } catch (error) {
         if (error.code === '23505') {
@@ -342,10 +419,26 @@ app.post('/api/auth/login', asyncRoute(async (req, res) => {
 
     const safeUser = publicUser(user);
     createSession(res, safeUser);
+    // Simpan data user ke Redis cache setelah login
+    if (redisClient.isReady) {
+        try {
+            await redisClient.setEx(userCacheKey(safeUser.id), USER_CACHE_TTL, JSON.stringify(safeUser));
+        } catch (error) {
+            console.error('Redis user cache write failed on login:', error.message);
+        }
+    }
     return res.json({ user: safeUser });
 }));
 
-app.post('/api/auth/logout', (req, res) => {
+app.post('/api/auth/logout', requireAuth, asyncRoute(async (req, res) => {
+    // Hapus cache user dari Redis saat logout
+    if (redisClient.isReady) {
+        try {
+            await redisClient.del(userCacheKey(req.userId));
+        } catch (error) {
+            console.error('Redis user cache delete failed on logout:', error.message);
+        }
+    }
     res.clearCookie(SESSION_COOKIE, {
         httpOnly: true,
         secure: COOKIE_SECURE,
@@ -353,17 +446,11 @@ app.post('/api/auth/logout', (req, res) => {
         path: '/'
     });
     return res.status(204).end();
-});
+}));
 
 app.get('/api/auth/me', requireAuth, asyncRoute(async (req, res) => {
-    const result = await pool.query(
-        'SELECT id, display_name, email FROM users WHERE id = $1',
-        [req.userId]
-    );
-    if (!result.rows[0]) {
-        return sendError(res, 401, 'UNAUTHENTICATED', 'Sesi tidak valid.');
-    }
-    return res.json({ user: publicUser(result.rows[0]) });
+    // req.user sudah diisi oleh requireAuth (dari Redis cache atau PostgreSQL)
+    return res.json({ user: req.user });
 }));
 
 app.get('/api/me/dashboard', requireAuth, asyncRoute(async (req, res) => {
@@ -582,6 +669,44 @@ app.get('/api/stream/status', asyncRoute(async (req, res) => {
     });
 }));
 
+// --- CDN status: cek apakah CDN Edge aktif dan konfigurasinya ---
+app.get('/api/cdn/status', asyncRoute(async (req, res) => {
+    if (!CDN_ACTIVE) {
+        return res.json({
+            cdn: 'disabled',
+            message: 'CDN tidak diset. Backend serve video langsung.',
+            publicUrl: null,
+            internalUrl: null
+        });
+    }
+
+    // Ping Edge via URL internal Docker
+    try {
+        const http = require('http');
+        await new Promise((resolve, reject) => {
+            const pingReq = http.get(`${CDN_EDGE_INTERNAL_URL}/`, pingRes => {
+                pingRes.resume();
+                resolve();
+            });
+            pingReq.setTimeout(3000, () => reject(new Error('timeout')));
+            pingReq.on('error', reject);
+        });
+        return res.json({
+            cdn: 'active',
+            message: 'CDN Edge aktif. Video lokal diarahkan ke Edge CDN.',
+            publicUrl: CDN_EDGE_PUBLIC_URL,
+            internalUrl: CDN_EDGE_INTERNAL_URL
+        });
+    } catch {
+        return res.status(503).json({
+            cdn: 'unreachable',
+            message: 'CDN diset tapi Edge tidak dapat dijangkau.',
+            publicUrl: CDN_EDGE_PUBLIC_URL,
+            internalUrl: CDN_EDGE_INTERNAL_URL
+        });
+    }
+}));
+
 // --- Stream data: route to correct shard based on videoId ---
 app.get('/api/stream/data', asyncRoute(async (req, res) => {
     const videoId = parseId(typeof req.query.id === 'string' ? req.query.id : '1');
@@ -594,7 +719,10 @@ app.get('/api/stream/data', asyncRoute(async (req, res) => {
         try {
             const cachedData = await redisClient.get(cacheKey);
             if (cachedData) {
-                return res.json({ source: 'cache', data: JSON.parse(cachedData) });
+                const data = JSON.parse(cachedData);
+                // Terapkan CDN URL saat membaca dari cache juga
+                data.videoUrl = resolveVideoUrl(data.videoUrl);
+                return res.json({ source: 'cache', cdn: CDN_ACTIVE ? 'active' : 'disabled', data });
             }
         } catch (error) {
             console.error('Redis cache read failed:', error.message);
@@ -612,14 +740,20 @@ app.get('/api/stream/data', asyncRoute(async (req, res) => {
     }
 
     const data = parseSong(result.rows[0]);
+
+    // Simpan ke Redis dengan videoUrl asli (path lokal), bukan URL CDN
+    // agar saat CDN_EDGE_URL berubah, cache tidak perlu di-flush
     if (redisClient.isReady) {
         try {
-            await redisClient.setEx(cacheKey, 60, JSON.stringify(data));
+            await redisClient.setEx(cacheKey, STREAM_CACHE_TTL, JSON.stringify(data));
         } catch (error) {
             console.error('Redis cache write failed:', error.message);
         }
     }
-    return res.json({ source: 'database', data });
+
+    // Terapkan CDN URL setelah cache disimpan
+    data.videoUrl = resolveVideoUrl(data.videoUrl);
+    return res.json({ source: 'database', cdn: CDN_ACTIVE ? 'active' : 'disabled', data });
 }));
 
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Endpoint tidak ditemukan.'));
