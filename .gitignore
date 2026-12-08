@@ -15,3 +15,5 @@ node_modules/
 __pycache__/
 .venv/
 *.tar.gz
+
+.vscode/
