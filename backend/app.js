@@ -815,6 +815,88 @@ app.post('/api/demo/scale', requireAuth, asyncRoute(async (req, res) => {
     });
 }));
 
+// --- Demo UAS Soal 2: CDN Test (MISS → HIT) ---
+app.post('/api/demo/cdn', requireAuth, asyncRoute(async (req, res) => {
+    const http = require('http');
+    const videoPath = '/videos/aku-ada-untukmu.mp4';
+
+    // Fungsi request video ke Edge dan baca header
+    function fetchViaEdge() {
+        return new Promise((resolve, reject) => {
+            const reqOpt = http.get(`${CDN_EDGE_INTERNAL_URL}${videoPath}`, edgeRes => {
+                const cacheStatus = edgeRes.headers['x-cache-status'] || 'UNKNOWN';
+                edgeRes.resume(); // drain
+                resolve({ cacheStatus, status: edgeRes.statusCode });
+            });
+            reqOpt.setTimeout(5000, () => { reqOpt.destroy(); reject(new Error('timeout')); });
+            reqOpt.on('error', reject);
+        });
+    }
+
+    // Step 1: Flush cache Edge (proxy_cache PURGE tidak tersedia, jadi request URL unik untuk MISS)
+    const bustPath = `/videos/aku-ada-untukmu.mp4?bust=${Date.now()}`;
+
+    function fetchBust() {
+        return new Promise((resolve, reject) => {
+            const reqOpt = http.get(`${CDN_EDGE_INTERNAL_URL}${bustPath}`, edgeRes => {
+                const cacheStatus = edgeRes.headers['x-cache-status'] || 'UNKNOWN';
+                edgeRes.resume();
+                resolve({ cacheStatus, status: edgeRes.statusCode, path: bustPath });
+            });
+            reqOpt.setTimeout(5000, () => { reqOpt.destroy(); reject(new Error('timeout')); });
+            reqOpt.on('error', reject);
+        });
+    }
+
+    try {
+        // Request 1 dengan query unik → pasti MISS (cache key berbeda)
+        const miss = await fetchBust();
+        // Request 2 dengan path sama → harus HIT
+        const hit = await new Promise((resolve, reject) => {
+            const r = http.get(`${CDN_EDGE_INTERNAL_URL}${miss.path}`, edgeRes => {
+                const cacheStatus = edgeRes.headers['x-cache-status'] || 'UNKNOWN';
+                edgeRes.resume();
+                resolve({ cacheStatus, status: edgeRes.statusCode });
+            });
+            r.setTimeout(5000, () => { r.destroy(); reject(new Error('timeout')); });
+            r.on('error', reject);
+        });
+
+        return res.json({
+            cdn: 'active',
+            edgeUrl: CDN_EDGE_PUBLIC_URL,
+            originUrl: 'http://media_origin:80',
+            request1: { label: 'Request pertama (URL unik)', ...miss, expected: 'MISS' },
+            request2: { label: 'Request kedua (URL sama)', ...hit, expected: 'HIT' },
+            conclusion: hit.cacheStatus.toUpperCase().includes('HIT')
+                ? '✅ CDN bekerja — request kedua dilayani dari cache Edge, bukan dari Origin.'
+                : `⚠ Cache status: ${hit.cacheStatus} — cek konfigurasi proxy_cache di edge.`
+        });
+    } catch (err) {
+        return res.status(503).json({
+            error: { code: 'CDN_UNREACHABLE', message: `Edge CDN tidak dapat dijangkau: ${err.message}` }
+        });
+    }
+}));
+
+// --- Demo UAS Soal 2: CDN Status ringan (GET) ---
+app.get('/api/demo/cdn/status', asyncRoute(async (req, res) => {
+    if (!CDN_ACTIVE) {
+        return res.json({ cdn: 'disabled', message: 'CDN tidak aktif. Set CDN_EDGE_PUBLIC_URL di .env' });
+    }
+    const http = require('http');
+    try {
+        await new Promise((resolve, reject) => {
+            const r = http.get(`${CDN_EDGE_INTERNAL_URL}/`, r2 => { r2.resume(); resolve(); });
+            r.setTimeout(3000, () => { r.destroy(); reject(new Error('timeout')); });
+            r.on('error', reject);
+        });
+        return res.json({ cdn: 'active', publicUrl: CDN_EDGE_PUBLIC_URL, internalUrl: CDN_EDGE_INTERNAL_URL });
+    } catch {
+        return res.status(503).json({ cdn: 'unreachable', publicUrl: CDN_EDGE_PUBLIC_URL, internalUrl: CDN_EDGE_INTERNAL_URL });
+    }
+}));
+
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Endpoint tidak ditemukan.'));
 
 app.use((error, req, res, next) => {

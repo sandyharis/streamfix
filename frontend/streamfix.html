@@ -951,6 +951,201 @@ footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; text-align:
     </div>
 </div>
 
+<!-- ── Demo UAS Button (muncul setelah login) ── -->
+<button class="demo-fab" id="demoFab" hidden type="button" aria-label="Buka panel demo UAS">
+    <span class="fab-dot"></span>
+    🎓 Demo UAS
+</button>
+
+<!-- ── Demo UAS CDN Button ── -->
+<button class="demo-fab" id="cdnFab" hidden type="button" style="bottom:80px;border-color:#60a5fa55;color:#60a5fa;box-shadow:0 8px 32px #60a5fa1a" aria-label="Buka demo uji CDN">
+    <span class="fab-dot" style="background:#60a5fa;box-shadow:0 0 8px #60a5fa"></span>
+    🌐 Uji CDN
+</button>
+
+<!-- ── Demo UAS CDN Modal ── -->
+<div class="demo-modal" id="cdnModal" hidden role="dialog" aria-modal="true" aria-labelledby="cdnTitle">
+    <div class="demo-box">
+        <div class="demo-header">
+            <div class="demo-header-left">
+                <span class="demo-badge" style="background:#60a5fa20;border-color:#60a5fa40;color:#60a5fa">🌐 UAS Cloud</span>
+                <h2 class="demo-title" id="cdnTitle">Soal 2 — Uji CDN Edge</h2>
+            </div>
+            <button class="demo-close" id="cdnClose" type="button" aria-label="Tutup demo CDN">×</button>
+        </div>
+        <div class="demo-body">
+
+            <!-- Status CDN -->
+            <div class="demo-card">
+                <p class="demo-card-title" style="color:#60a5fa"><span>📡</span> Status CDN Edge</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat"><div class="demo-stat-label">CDN</div><div class="demo-stat-value" id="cdnStatus">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Public URL (Browser)</div><div class="demo-stat-value" id="cdnPublicUrl" style="font-size:11px">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Internal URL (Docker)</div><div class="demo-stat-value" id="cdnInternalUrl" style="font-size:11px">—</div></div>
+                </div>
+            </div>
+
+            <!-- Hasil Uji MISS / HIT -->
+            <div class="demo-card">
+                <p class="demo-card-title" style="color:#60a5fa"><span>🧪</span> Hasil Uji Cache (MISS → HIT)</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Request 1 (URL unik)</div>
+                        <div class="demo-stat-value warn" id="cdnReq1">—</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Request 2 (URL sama)</div>
+                        <div class="demo-stat-value ok" id="cdnReq2">—</div>
+                    </div>
+                </div>
+                <div class="demo-actions">
+                    <button class="demo-btn primary" id="cdnTestBtn" type="button" style="background:linear-gradient(135deg,#2f7de1,#1e5bb8)">▶ Jalankan Uji MISS → HIT</button>
+                </div>
+                <div class="demo-log" id="cdnLog" style="color:#60a5fa">Tekan tombol untuk memulai uji CDN...</div>
+                <div id="cdnConclusion" hidden style="margin-top:12px;padding:14px;border-radius:10px;background:#0a1410;border:1px solid #4ade8030;font-size:13px;line-height:1.7;color:var(--muted)"></div>
+            </div>
+
+            <!-- Alur Kerja CDN -->
+            <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
+                <p class="demo-card-title" style="color:#60a5fa"><span>🗺️</span> Alur Kerja CDN StreamFix</p>
+                <div style="font-family:ui-monospace,monospace;font-size:12px;line-height:2.2;color:var(--muted)">
+                    <div>🖥️ <strong style="color:var(--text)">Browser</strong> minta video</div>
+                    <div style="padding-left:20px;color:#60a5fa">↓</div>
+                    <div>🌐 <strong style="color:var(--text)">Edge CDN</strong> (localhost:8083) — cek cache</div>
+                    <div style="padding-left:20px;color:#facc15">├─ Cache KOSONG (MISS) → ambil dari Origin</div>
+                    <div style="padding-left:20px;color:#4ade80">└─ Cache ADA (HIT) → langsung kirim, Origin tidak disentuh</div>
+                    <div style="padding-left:20px;color:#60a5fa">↓</div>
+                    <div>🗄️ <strong style="color:var(--text)">Origin</strong> (media_origin) — sumber file video</div>
+                </div>
+            </div>
+
+            <!-- Penjelasan -->
+            <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
+                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Mengapa Request Kedua Lebih Cepat?</p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    CDN (Content Delivery Network) bekerja seperti <strong style="color:var(--text)">toko kelontong di dekat rumah</strong>. Alih-alih selalu pergi ke gudang pusat (Origin) setiap kali butuh barang, toko terdekat (Edge) menyimpan salinan barang yang sering diminta.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    <strong style="color:var(--text)">Request pertama = MISS.</strong> Edge belum punya file video di cache, jadi ia mengambil dari Origin, menyimpan salinannya, lalu meneruskan ke browser. Proses ini lebih lambat karena menempuh rute penuh.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    <strong style="color:var(--text)">Request kedua = HIT.</strong> Edge sudah punya salinan di cache (RAM/disk-nya sendiri). File dikirim langsung dari Edge tanpa menyentuh Origin sama sekali — lebih cepat dan mengurangi beban Origin.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0">
+                    Status ini bisa dilihat dari header <code style="color:#60a5fa;background:#ffffff0a;padding:2px 6px;border-radius:4px">X-Cache-Status</code> yang dikirim Edge di setiap response: <code style="color:#facc15">MISS</code> (ambil dari Origin) atau <code style="color:#4ade80">HIT</code> (dari cache Edge). Backend juga mengontrol CDN — video lokal otomatis dialihkan ke URL Edge via <code style="color:#60a5fa;background:#ffffff0a;padding:2px 6px;border-radius:4px">CDN_EDGE_PUBLIC_URL</code>.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ── Demo UAS Modal ── -->
+<div class="demo-modal" id="demoModal" hidden role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <div class="demo-box">
+        <div class="demo-header">
+            <div class="demo-header-left">
+                <span class="demo-badge">🎓 UAS Cloud</span>
+                <h2 class="demo-title" id="demoTitle">Soal 1 — Stateless Login & Scaling</h2>
+            </div>
+            <button class="demo-close" id="demoClose" type="button" aria-label="Tutup panel demo">×</button>
+        </div>
+        <div class="demo-body">
+            <div class="demo-card">
+                <p class="demo-card-title"><span>👤</span> Status Login Stateless</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat"><div class="demo-stat-label">User</div><div class="demo-stat-value accent" id="demoUserName">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Email</div><div class="demo-stat-value" id="demoUserEmail" style="font-size:12px">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">JWT Token</div><div class="demo-stat-value ok" id="demoTokenStatus">✓ Valid</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Auth Type</div><div class="demo-stat-value" style="color:#60a5fa">Stateless JWT</div></div>
+                </div>
+            </div>
+            <div class="demo-card">
+                <p class="demo-card-title"><span>🖥️</span> Container yang Melayani Request</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat"><div class="demo-stat-label">Served By (Hostname)</div><div class="demo-stat-value accent" id="demoServedBy">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Timestamp</div><div class="demo-stat-value" id="demoTimestamp" style="font-size:11px">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Status Request</div><div class="demo-stat-value" id="demoReqStatus">—</div></div>
+                </div>
+                <div class="demo-actions">
+                    <button class="demo-btn primary" id="demoPingBtn" type="button">🔄 Ping — Test Request Terproteksi</button>
+                </div>
+                <div class="demo-log" id="demoLog">Tekan Ping untuk memulai uji stateless...</div>
+            </div>
+            <div class="demo-card">
+                <p class="demo-card-title"><span>⚙️</span> Kontrol Replika Backend</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat"><div class="demo-stat-label">Replika Aktif</div><div class="demo-stat-value ok" id="demoReplicaCount">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Service</div><div class="demo-stat-value" style="font-size:11px">streamfix_backend</div></div>
+                </div>
+                <div class="demo-actions">
+                    <button class="demo-btn success" id="demoScale2" type="button">▲ Scale ke 2</button>
+                    <button class="demo-btn danger-btn" id="demoScale0" type="button">■ Scale ke 0</button>
+                </div>
+                <div class="demo-replica-list" id="demoReplicaList"><p style="color:var(--muted);font-size:12px">Tekan Ping untuk melihat daftar replica...</p></div>
+            </div>
+            <div class="demo-card">
+                <p class="demo-card-title"><span>📋</span> Panduan Demo ke Dosen</p>
+                <div class="demo-steps">
+                    <div class="demo-step active-step" id="demoStep1">
+                        <div class="demo-step-num">1</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Scale Backend ke 2 Replica</div>
+                            <div class="demo-step-desc">Tekan tombol <strong>▲ Scale ke 2</strong> di atas. Docker Swarm akan membuat 2 container backend yang identik. Tunggu ±15 detik hingga keduanya berstatus <em>running</em>, lalu tekan <strong>Ping</strong> untuk memverifikasi siapa yang membalas.</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep2">
+                        <div class="demo-step-num">2</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Sudah Login — Sesi Tersimpan di Browser</div>
+                            <div class="demo-step-desc">Kamu sudah login ✓. Token JWT tersimpan sebagai <em>httpOnly cookie</em> di browser — bukan di memori server. Artinya server bisa diganti, dimatikan, atau diperbanyak tanpa mempengaruhi sesi login sama sekali.</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep3">
+                        <div class="demo-step-num">3</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Matikan Semua Replica (Scale ke 0)</div>
+                            <div class="demo-step-desc">Tekan <strong>■ Scale ke 0</strong>. Semua container backend dimatikan total — tidak ada satupun yang jalan. Kalau autentikasi berbasis sesi server (<em>stateful</em>), ini akan menghapus semua sesi dan memaksa logout. Tunggu 5 detik.</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep4">
+                        <div class="demo-step-num">4</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Nyalakan Replica Baru (Scale ke 2 Lagi)</div>
+                            <div class="demo-step-desc">Tekan <strong>▲ Scale ke 2</strong> kembali. Docker Swarm membuat container <em>baru</em> — hostname/ID-nya berbeda dari container semula. Container baru ini tidak punya memori apapun dari container lama. Tunggu ±15 detik hingga siap.</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep5">
+                        <div class="demo-step-num">5</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Ping → Tidak Logout = STATELESS TERBUKTI ✅</div>
+                            <div class="demo-step-desc">Tekan <strong>Ping</strong>. Lihat <em>Served By</em> menunjukkan ID container baru yang berbeda — bukan container semula. Namun status JWT tetap <strong>✓ Valid</strong> dan data user tetap muncul. Ini membuktikan bahwa autentikasi benar-benar stateless.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-actions" style="margin-top:16px">
+                    <button class="demo-btn" id="demoResetSteps" type="button">↺ Reset Langkah</button>
+                </div>
+            </div>
+            <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
+                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Mengapa Tidak Logout Meski Server Diganti?</p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    Saat kamu login, server membuat <strong style="color:var(--text)">token JWT</strong> (JSON Web Token) dan mengirimnya ke browser sebagai cookie. Token ini berisi data identitasmu yang sudah <strong style="color:var(--text)">ditandatangani secara kriptografis</strong> menggunakan <code style="color:#60a5fa;background:#ffffff0a;padding:2px 6px;border-radius:4px">JWT_SECRET</code>.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    Kunci pentingnya: <strong style="color:var(--text)">server tidak menyimpan sesi apapun.</strong> Server hanya menyimpan <code style="color:#60a5fa;background:#ffffff0a;padding:2px 6px;border-radius:4px">JWT_SECRET</code> — sebuah string rahasia. Setiap kali ada request masuk, server cukup <em>memverifikasi tanda tangan token</em> menggunakan secret tersebut. Jika valid → request diterima. Sesederhana itu.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    Karena semua replica backend dikonfigurasi dengan <code style="color:#60a5fa;background:#ffffff0a;padding:2px 6px;border-radius:4px">JWT_SECRET</code> yang <strong style="color:var(--text)">persis sama</strong>, replica manapun bisa memverifikasi token yang dibuat oleh replica lain — bahkan oleh replica yang sudah dimatikan. Tidak ada "siapa yang membuat token" — yang penting tanda tangannya valid.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0">
+                    Inilah definisi <strong style="color:var(--text)">Stateless Authentication</strong>: state (identitas user) disimpan di <em>sisi client</em> (cookie browser), bukan di <em>sisi server</em>. Server bisa dimatikan, diganti, diperbanyak, atau dipindah ke mesin lain — sesi tetap valid selama secret-nya sama dan token belum expired.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 const state = {
     authMode: 'login',
@@ -1048,6 +1243,7 @@ async function loadDashboard(user) {
     startHeroRotation();
     // Tampilkan tombol Demo UAS
     document.getElementById('demoFab').hidden = false;
+    document.getElementById('cdnFab').hidden = false;
     document.getElementById('demoUserName').textContent = state.user?.name || '—';
     document.getElementById('demoUserEmail').textContent = state.user?.email || '—';
 }
@@ -1564,8 +1760,100 @@ document.getElementById('demoModal').addEventListener('click', e => {
 document.getElementById('demoPingBtn').addEventListener('click', demoPing);
 document.getElementById('demoScale2').addEventListener('click', () => demoScale('scale_2', 'Scale ke 2 replica'));
 document.getElementById('demoScale0').addEventListener('click', () => demoScale('scale_0', 'Scale ke 0 (matikan semua)'));
-document.getElementById('demoScale1').addEventListener('click', () => demoScale('scale_1', 'Scale ke 1 replica'));
-document.getElementById('demoScaleForce').addEventListener('click', () => demoScale('force_restart', 'Force restart'));
+
+// ── Demo UAS Soal 2: CDN Panel Logic ────────────────────────────────
+function showCdnPanel() {
+    document.getElementById('cdnModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    cdnLoadStatus();
+}
+
+function hideCdnPanel() {
+    document.getElementById('cdnModal').hidden = true;
+    document.body.style.overflow = '';
+}
+
+function cdnLog(msg, color = '#60a5fa') {
+    const el = document.getElementById('cdnLog');
+    const time = new Date().toLocaleTimeString('id-ID');
+    el.innerHTML += `\n[${time}] ${msg}`;
+    el.style.color = color;
+    el.scrollTop = el.scrollHeight;
+}
+
+async function cdnLoadStatus() {
+    try {
+        const s = await api('/api/demo/cdn/status');
+        document.getElementById('cdnStatus').textContent = s.cdn === 'active' ? '✓ Active' : '✗ ' + (s.cdn || 'unknown');
+        document.getElementById('cdnStatus').className = 'demo-stat-value ' + (s.cdn === 'active' ? 'ok' : 'err');
+        document.getElementById('cdnPublicUrl').textContent = s.publicUrl || '—';
+        document.getElementById('cdnInternalUrl').textContent = s.internalUrl || '—';
+        if (s.cdn === 'active') cdnLog('✓ CDN Edge aktif dan dapat dijangkau');
+        else cdnLog('✗ CDN tidak aktif: ' + (s.message || ''), '#ff7777');
+    } catch (err) {
+        document.getElementById('cdnStatus').textContent = '✗ Error';
+        document.getElementById('cdnStatus').className = 'demo-stat-value err';
+        cdnLog('✗ ' + err.message, '#ff7777');
+    }
+}
+
+async function cdnRunTest() {
+    const btn = document.getElementById('cdnTestBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="demo-spinner"></span> Menguji...';
+    document.getElementById('cdnConclusion').hidden = true;
+    document.getElementById('cdnReq1').textContent = '⟳';
+    document.getElementById('cdnReq2').textContent = '⟳';
+    cdnLog('Mengirim 2 request ke Edge CDN...');
+
+    try {
+        const r = await api('/api/demo/cdn', { method: 'POST', body: JSON.stringify({}) });
+
+        // Request 1
+        const r1 = r.request1;
+        const el1 = document.getElementById('cdnReq1');
+        el1.textContent = r1.cacheStatus.toUpperCase();
+        el1.className = 'demo-stat-value ' + (r1.cacheStatus.toUpperCase().includes('MISS') ? 'warn' : 'err');
+        cdnLog(`Request 1 (URL unik) → X-Cache-Status: ${r1.cacheStatus.toUpperCase()} (ekspektasi MISS)`, '#facc15');
+
+        // Request 2
+        const r2 = r.request2;
+        const el2 = document.getElementById('cdnReq2');
+        el2.textContent = r2.cacheStatus.toUpperCase();
+        el2.className = 'demo-stat-value ' + (r2.cacheStatus.toUpperCase().includes('HIT') ? 'ok' : 'err');
+        cdnLog(`Request 2 (URL sama)  → X-Cache-Status: ${r2.cacheStatus.toUpperCase()} (ekspektasi HIT)`, r2.cacheStatus.toUpperCase().includes('HIT') ? '#4ade80' : '#ff7777');
+
+        // Conclusion
+        const box = document.getElementById('cdnConclusion');
+        box.hidden = false;
+        if (r2.cacheStatus.toUpperCase().includes('HIT')) {
+            box.innerHTML = `<strong style="color:#4ade80">✅ CDN TERBUKTI BEKERJA</strong><br><br>
+            Request pertama <strong style="color:#facc15">MISS</strong> — Edge mengambil video dari Origin dan menyimpannya di cache.
+            Request kedua <strong style="color:#4ade80">HIT</strong> — video dilayani langsung dari cache Edge, Origin tidak disentuh.
+            Inilah cara kerja CDN: permintaan berulang dilayani dari titik terdekat, bukan dari sumber asli.`;
+        } else {
+            box.innerHTML = `<strong style="color:#facc15">⚠ Cache status request 2: ${r2.cacheStatus.toUpperCase()}</strong><br><br>
+            Bukan HIT. Kemungkinan cache belum terisi (coba jalankan ulang) atau konfigurasi proxy_cache perlu dicek.`;
+        }
+        cdnLog(r.conclusion);
+    } catch (err) {
+        document.getElementById('cdnReq1').textContent = '✗ Gagal';
+        document.getElementById('cdnReq1').className = 'demo-stat-value err';
+        document.getElementById('cdnReq2').textContent = '✗ Gagal';
+        document.getElementById('cdnReq2').className = 'demo-stat-value err';
+        cdnLog('✗ ' + err.message, '#ff7777');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '▶ Jalankan Uji MISS → HIT';
+    }
+}
+
+document.getElementById('cdnFab').addEventListener('click', showCdnPanel);
+document.getElementById('cdnClose').addEventListener('click', hideCdnPanel);
+document.getElementById('cdnModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) hideCdnPanel();
+});
+document.getElementById('cdnTestBtn').addEventListener('click', cdnRunTest);
 document.getElementById('demoResetSteps').addEventListener('click', () => {
     demoSetStep(1);
     document.getElementById('demoLog').innerHTML = 'Langkah direset. Tekan Ping untuk memulai ulang...';
@@ -1574,153 +1862,5 @@ document.getElementById('demoResetSteps').addEventListener('click', () => {
 
 // FAB demo sudah ditampilkan di dalam loadDashboard
 </script>
-
-<!-- ── Demo UAS Button (muncul setelah login) ── -->
-<button class="demo-fab" id="demoFab" hidden type="button" aria-label="Buka panel demo UAS">
-    <span class="fab-dot"></span>
-    🎓 Demo UAS
-</button>
-
-<!-- ── Demo UAS Modal ── -->
-<div class="demo-modal" id="demoModal" hidden role="dialog" aria-modal="true" aria-labelledby="demoTitle">
-    <div class="demo-box">
-        <div class="demo-header">
-            <div class="demo-header-left">
-                <span class="demo-badge">🎓 UAS Cloud</span>
-                <h2 class="demo-title" id="demoTitle">Soal 1 — Stateless Login & Scaling</h2>
-            </div>
-            <button class="demo-close" id="demoClose" type="button" aria-label="Tutup panel demo">×</button>
-        </div>
-        <div class="demo-body">
-
-            <!-- Kartu: Status Login -->
-            <div class="demo-card">
-                <p class="demo-card-title"><span>👤</span> Status Login Stateless</p>
-                <div class="demo-stat-row">
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">User</div>
-                        <div class="demo-stat-value accent" id="demoUserName">—</div>
-                    </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Email</div>
-                        <div class="demo-stat-value" id="demoUserEmail" style="font-size:12px">—</div>
-                    </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">JWT Token</div>
-                        <div class="demo-stat-value ok" id="demoTokenStatus">✓ Valid</div>
-                    </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Auth Type</div>
-                        <div class="demo-stat-value" style="color:#60a5fa">Stateless JWT</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Kartu: Container Responder -->
-            <div class="demo-card">
-                <p class="demo-card-title"><span>🖥️</span> Container yang Melayani Request</p>
-                <div class="demo-stat-row">
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Served By (Hostname)</div>
-                        <div class="demo-stat-value accent" id="demoServedBy">—</div>
-                    </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Timestamp</div>
-                        <div class="demo-stat-value" id="demoTimestamp" style="font-size:11px">—</div>
-                    </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Status Request</div>
-                        <div class="demo-stat-value" id="demoReqStatus">—</div>
-                    </div>
-                </div>
-                <div class="demo-actions">
-                    <button class="demo-btn primary" id="demoPingBtn" type="button">🔄 Ping — Test Request Terproteksi</button>
-                </div>
-                <div class="demo-log" id="demoLog">Tekan Ping untuk memulai uji stateless...</div>
-            </div>
-
-            <!-- Kartu: Replika Aktif -->
-            <div class="demo-card">
-                <p class="demo-card-title"><span>⚙️</span> Kontrol Replika Backend</p>
-                <div class="demo-stat-row">
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Replika Aktif</div>
-                        <div class="demo-stat-value ok" id="demoReplicaCount">—</div>
-                    </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Service</div>
-                        <div class="demo-stat-value" style="font-size:11px">streamfix_backend</div>
-                    </div>
-                </div>
-                <div class="demo-actions">
-                    <button class="demo-btn success" id="demoScale2" type="button">▲ Scale ke 2</button>
-                    <button class="demo-btn danger-btn" id="demoScale0" type="button">■ Scale ke 0</button>
-                    <button class="demo-btn" id="demoScale1" type="button">● Scale ke 1</button>
-                    <button class="demo-btn" id="demoScaleForce" type="button">⟳ Restart Paksa</button>
-                </div>
-                <div class="demo-replica-list" id="demoReplicaList">
-                    <p style="color:var(--muted);font-size:12px">Tekan Ping untuk melihat daftar replica...</p>
-                </div>
-            </div>
-
-            <!-- Kartu: Panduan Langkah Demo -->
-            <div class="demo-card">
-                <p class="demo-card-title"><span>📋</span> Panduan Demo ke Dosen</p>
-                <div class="demo-steps">
-                    <div class="demo-step active-step" id="demoStep1">
-                        <div class="demo-step-num">1</div>
-                        <div class="demo-step-content">
-                            <div class="demo-step-title">Scale ke 2 Replica</div>
-                            <div class="demo-step-desc">Tekan tombol "Scale ke 2" di atas → tunggu 15 detik → tekan Ping untuk verifikasi</div>
-                        </div>
-                    </div>
-                    <div class="demo-step" id="demoStep2">
-                        <div class="demo-step-num">2</div>
-                        <div class="demo-step-content">
-                            <div class="demo-step-title">Login ke Aplikasi</div>
-                            <div class="demo-step-desc">Sudah login ✓ — Token JWT tersimpan di cookie browser, bukan di server</div>
-                        </div>
-                    </div>
-                    <div class="demo-step" id="demoStep3">
-                        <div class="demo-step-num">3</div>
-                        <div class="demo-step-content">
-                            <div class="demo-step-title">Matikan Semua Replica (Scale ke 0)</div>
-                            <div class="demo-step-desc">Tekan "Scale ke 0" → semua container backend mati → tunggu 5 detik</div>
-                        </div>
-                    </div>
-                    <div class="demo-step" id="demoStep4">
-                        <div class="demo-step-num">4</div>
-                        <div class="demo-step-content">
-                            <div class="demo-step-title">Nyalakan Replica Baru (Scale ke 2)</div>
-                            <div class="demo-step-desc">Tekan "Scale ke 2" lagi → tunggu 15 detik → container baru muncul (ID berbeda)</div>
-                        </div>
-                    </div>
-                    <div class="demo-step" id="demoStep5">
-                        <div class="demo-step-num">5</div>
-                        <div class="demo-step-content">
-                            <div class="demo-step-title">Tekan Ping → Tidak Logout = STATELESS ✅</div>
-                            <div class="demo-step-desc">Tekan "Ping" → response berhasil dengan data user → "Served By" menunjukkan container BARU → sesi tetap valid karena JWT tidak disimpan di server</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="demo-actions" style="margin-top:16px">
-                    <button class="demo-btn" id="demoResetSteps" type="button">↺ Reset Langkah</button>
-                </div>
-            </div>
-
-            <!-- Kartu: Penjelasan Stateless -->
-            <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
-                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Mengapa Tidak Logout?</p>
-                <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0">
-                    Token JWT ditandatangani dengan <code style="color:#60a5fa;background:#ffffff0a;padding:1px 5px;border-radius:4px">JWT_SECRET</code> yang sama di semua replica.
-                    Cookie disimpan di browser — bukan di memori server. Saat replica baru menyala,
-                    ia bisa langsung verifikasi token lama karena secret-nya sama.
-                    Itulah definisi <strong style="color:var(--text)">Stateless Authentication</strong>.
-                </p>
-            </div>
-
-        </div>
-    </div>
-</div>
 </body>
 </html>
