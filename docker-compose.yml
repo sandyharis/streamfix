@@ -348,20 +348,21 @@ volumes:
 
 configs:
   streamfix_html:
-    name: streamfix_html_v2
+    name: streamfix_html_v4
     file: ./frontend/streamfix.html
   streamfix_nginx:
-    name: streamfix_nginx_v2
+    name: streamfix_nginx_v3
     file: ./frontend/nginx.conf
   media_origin_nginx:
-    name: streamfix_media_origin_nginx_v2
+    name: streamfix_media_origin_nginx_v3
     file: ./week6/origin/nginx.conf
   media_edge_nginx:
-    name: streamfix_media_edge_nginx_v2
+    name: streamfix_media_edge_nginx_v3
     file: ./week6/edge/nginx.conf
   postgres_config:
     file: ./postgres/postgresql.conf
   postgres_hba:
+    name: streamfix_stack_postgres_hba_v2
     file: ./postgres/pg_hba.conf
   postgres_primary_init:
     file: ./postgres/primary-replication.sh

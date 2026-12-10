@@ -1046,6 +1046,10 @@ async function loadDashboard(user) {
     renderDashboard();
     setHeroSong(0);
     startHeroRotation();
+    // Tampilkan tombol Demo UAS
+    document.getElementById('demoFab').hidden = false;
+    document.getElementById('demoUserName').textContent = state.user?.name || '—';
+    document.getElementById('demoUserEmail').textContent = state.user?.email || '—';
 }
 
 function setHeroSong(index) {
@@ -1568,16 +1572,7 @@ document.getElementById('demoResetSteps').addEventListener('click', () => {
     demoPingCount = 0;
 });
 
-// Tampilkan FAB saat dashboard muncul
-const _origLoadDashboard = loadDashboard;
-// Patch loadDashboard untuk show demo fab
-async function loadDashboard(user) {
-    await _origLoadDashboard(user);
-    document.getElementById('demoFab').hidden = false;
-    // Isi nama user di demo stat
-    document.getElementById('demoUserName').textContent = state.user?.name || '—';
-    document.getElementById('demoUserEmail').textContent = state.user?.email || '—';
-}
+// FAB demo sudah ditampilkan di dalam loadDashboard
 </script>
 
 <!-- ── Demo UAS Button (muncul setelah login) ── -->
