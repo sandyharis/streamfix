@@ -1,6 +1,6 @@
-#!/bin/bash
+﻿#!/bin/bash
 # ============================================================
-# FAILOVER SCRIPT — Jalankan di PC2 saat PC1 mati
+# FAILOVER SCRIPT â€” Jalankan di PC2 saat PC1 mati
 # ./demo/soal5-failover-pc2.sh
 # ============================================================
 
@@ -19,7 +19,7 @@ for service in db_auth_standby db_shard1_standby db_shard2_standby db_shard3_sta
     fi
 
     if [ -z "$CID" ]; then
-        echo "  ⚠️  Container $service tidak ditemukan, skip"
+        echo "  âš ï¸  Container $service tidak ditemukan, skip"
         continue
     fi
 
@@ -31,9 +31,9 @@ for service in db_auth_standby db_shard1_standby db_shard2_standby db_shard3_sta
     DB=$(echo $service | grep -q "auth" && echo "streamfix_auth" || echo "streamfix_db")
     RESULT=$(docker exec "$CID" psql -U streamfix_user -d $DB -Atc "SELECT pg_is_in_recovery();" 2>/dev/null)
     if [ "$RESULT" = "f" ]; then
-        echo "  ✅ $service → PRIMARY (pg_is_in_recovery = false)"
+        echo "  âœ… $service â†’ PRIMARY (pg_is_in_recovery = false)"
     else
-        echo "  ⚠️  $service masih standby atau belum siap"
+        echo "  âš ï¸  $service masih standby atau belum siap"
     fi
 done
 
@@ -60,6 +60,6 @@ for service in db_auth_standby db_shard1_standby db_shard2_standby db_shard3_sta
 done
 
 echo ""
-echo "✅ Failover selesai! Aplikasi PC2 sudah berjalan dengan data dari PC1."
+echo "âœ… Failover selesai! Aplikasi PC2 sudah berjalan dengan data dari PC1."
 echo "   Akses di: http://localhost:8080"
 echo ""

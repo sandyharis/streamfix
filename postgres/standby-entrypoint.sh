@@ -1,4 +1,4 @@
-#!/bin/sh
+﻿#!/bin/sh
 set -eu
 
 PGDATA="${PGDATA:-/var/lib/postgresql/data/pgdata}"
