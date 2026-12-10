@@ -137,7 +137,7 @@ services:
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET min 32 chars}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
-      CDN_EDGE_PUBLIC_URL: ${CDN_EDGE_PUBLIC_URL:-/videos}
+      CDN_EDGE_PUBLIC_URL: ${CDN_EDGE_PUBLIC_URL:-http://localhost:8083}
       CDN_EDGE_INTERNAL_URL: ${CDN_EDGE_INTERNAL_URL:-http://media_edge:80}
       NODE_ENV: production
     deploy:
@@ -232,6 +232,11 @@ services:
 
   db_shard1:
     <<: *postgres-primary
+    ports:
+      - target: 5432
+        published: 5433
+        protocol: tcp
+        mode: host
     environment:
       <<: *postgres-environment
       POSTGRES_DB: ${SHARD_DB_NAME:-streamfix_db}
@@ -241,6 +246,11 @@ services:
 
   db_shard2:
     <<: *postgres-primary
+    ports:
+      - target: 5432
+        published: 5434
+        protocol: tcp
+        mode: host
     environment:
       <<: *postgres-environment
       POSTGRES_DB: ${SHARD_DB_NAME:-streamfix_db}
@@ -250,6 +260,11 @@ services:
 
   db_shard3:
     <<: *postgres-primary
+    ports:
+      - target: 5432
+        published: 5435
+        protocol: tcp
+        mode: host
     environment:
       <<: *postgres-environment
       POSTGRES_DB: ${SHARD_DB_NAME:-streamfix_db}
@@ -259,6 +274,11 @@ services:
 
   db_auth:
     <<: *postgres-primary
+    ports:
+      - target: 5432
+        published: 5432
+        protocol: tcp
+        mode: host
     environment:
       <<: *postgres-environment
       POSTGRES_DB: ${AUTH_DB_NAME:-streamfix_auth}
