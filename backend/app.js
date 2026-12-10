@@ -815,62 +815,82 @@ app.post('/api/demo/scale', requireAuth, asyncRoute(async (req, res) => {
     });
 }));
 
-// --- Demo UAS Soal 2: CDN Test (MISS → HIT) ---
+// --- Demo UAS Soal 2: CDN Test (Flush → MISS → HIT, dengan pengukuran waktu) ---
 app.post('/api/demo/cdn', requireAuth, asyncRoute(async (req, res) => {
     const http = require('http');
+    const { exec } = require('child_process');
     const videoPath = '/videos/aku-ada-untukmu.mp4';
 
-    // Fungsi request video ke Edge dan baca header
-    function fetchViaEdge() {
+    // Helper: request video ke Edge, ukur durasi + total bytes + X-Cache-Status
+    function fetchViaEdge(path) {
         return new Promise((resolve, reject) => {
-            const reqOpt = http.get(`${CDN_EDGE_INTERNAL_URL}${videoPath}`, edgeRes => {
+            const start = Date.now();
+            let bytes = 0;
+            const r = http.get(`${CDN_EDGE_INTERNAL_URL}${path}`, edgeRes => {
                 const cacheStatus = edgeRes.headers['x-cache-status'] || 'UNKNOWN';
-                edgeRes.resume(); // drain
-                resolve({ cacheStatus, status: edgeRes.statusCode });
+                edgeRes.on('data', chunk => { bytes += chunk.length; });
+                edgeRes.on('end', () => resolve({
+                    cacheStatus: cacheStatus.toUpperCase(),
+                    status: edgeRes.statusCode,
+                    durationMs: Date.now() - start,
+                    bytes
+                }));
             });
-            reqOpt.setTimeout(5000, () => { reqOpt.destroy(); reject(new Error('timeout')); });
-            reqOpt.on('error', reject);
+            r.setTimeout(10000, () => { r.destroy(); reject(new Error('timeout')); });
+            r.on('error', reject);
         });
     }
 
-    // Step 1: Flush cache Edge (proxy_cache PURGE tidak tersedia, jadi request URL unik untuk MISS)
-    const bustPath = `/videos/aku-ada-untukmu.mp4?bust=${Date.now()}`;
-
-    function fetchBust() {
-        return new Promise((resolve, reject) => {
-            const reqOpt = http.get(`${CDN_EDGE_INTERNAL_URL}${bustPath}`, edgeRes => {
-                const cacheStatus = edgeRes.headers['x-cache-status'] || 'UNKNOWN';
-                edgeRes.resume();
-                resolve({ cacheStatus, status: edgeRes.statusCode, path: bustPath });
-            });
-            reqOpt.setTimeout(5000, () => { reqOpt.destroy(); reject(new Error('timeout')); });
-            reqOpt.on('error', reject);
+    // Helper: flush cache Edge via docker exec (backend punya docker.sock)
+    function flushEdgeCache() {
+        return new Promise(resolve => {
+            exec(
+                `docker ps --filter "name=streamfix_stack_media_edge" --format "{{.ID}}" | head -1`,
+                (err, cidOut) => {
+                    const cid = (cidOut || '').trim().split('\n')[0];
+                    if (err || !cid) return resolve({ ok: false, message: 'Edge container tidak ditemukan' });
+                    exec(
+                        `docker exec ${cid} sh -c "rm -rf /var/cache/nginx/cache/* 2>/dev/null; echo flushed"`,
+                        (err2, out2) => resolve({
+                            ok: !err2 && /flushed/.test(out2 || ''),
+                            message: err2 ? err2.message : 'Cache Edge dikosongkan'
+                        })
+                    );
+                }
+            );
         });
     }
 
     try {
-        // Request 1 dengan query unik → pasti MISS (cache key berbeda)
-        const miss = await fetchBust();
-        // Request 2 dengan path sama → harus HIT
-        const hit = await new Promise((resolve, reject) => {
-            const r = http.get(`${CDN_EDGE_INTERNAL_URL}${miss.path}`, edgeRes => {
-                const cacheStatus = edgeRes.headers['x-cache-status'] || 'UNKNOWN';
-                edgeRes.resume();
-                resolve({ cacheStatus, status: edgeRes.statusCode });
-            });
-            r.setTimeout(5000, () => { r.destroy(); reject(new Error('timeout')); });
-            r.on('error', reject);
-        });
+        // STEP 1: Flush cache Edge
+        const flush = await flushEdgeCache();
+
+        // STEP 2: Request pertama — harus MISS (cache kosong)
+        const miss = await fetchViaEdge(videoPath);
+
+        // STEP 3: Request kedua, URL PERSIS SAMA — harus HIT
+        const hit = await fetchViaEdge(videoPath);
+
+        const faster = hit.durationMs < miss.durationMs;
+        const speedup = miss.durationMs > 0
+            ? Math.round((1 - hit.durationMs / miss.durationMs) * 100)
+            : 0;
 
         return res.json({
             cdn: 'active',
             edgeUrl: CDN_EDGE_PUBLIC_URL,
-            originUrl: 'http://media_origin:80',
-            request1: { label: 'Request pertama (URL unik)', ...miss, expected: 'MISS' },
-            request2: { label: 'Request kedua (URL sama)', ...hit, expected: 'HIT' },
-            conclusion: hit.cacheStatus.toUpperCase().includes('HIT')
-                ? '✅ CDN bekerja — request kedua dilayani dari cache Edge, bukan dari Origin.'
-                : `⚠ Cache status: ${hit.cacheStatus} — cek konfigurasi proxy_cache di edge.`
+            steps: {
+                flush: { label: '1. Flush Cache Edge', ...flush },
+                miss: { label: '2. Request Pertama (cache kosong)', ...miss, expected: 'MISS' },
+                hit: { label: '3. Request Kedua (URL persis sama)', ...hit, expected: 'HIT' }
+            },
+            isMissOk: miss.cacheStatus.includes('MISS'),
+            isHitOk: hit.cacheStatus.includes('HIT'),
+            faster,
+            speedup,
+            conclusion: (miss.cacheStatus.includes('MISS') && hit.cacheStatus.includes('HIT'))
+                ? `✅ CDN BEKERJA: request pertama MISS (${miss.durationMs} ms, dari Origin), request kedua HIT (${hit.durationMs} ms, dari cache Edge${faster ? ` — ${speedup}% lebih cepat` : ''}).`
+                : `⚠ Hasil: req1=${miss.cacheStatus}, req2=${hit.cacheStatus}. Pastikan video sudah ada di Origin.`
         });
     } catch (err) {
         return res.status(503).json({

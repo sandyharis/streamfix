@@ -985,21 +985,39 @@ footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; text-align:
                 </div>
             </div>
 
-            <!-- Hasil Uji MISS / HIT -->
+            <!-- Hasil Uji: Flush → MISS → HIT -->
             <div class="demo-card">
-                <p class="demo-card-title" style="color:#60a5fa"><span>🧪</span> Hasil Uji Cache (MISS → HIT)</p>
-                <div class="demo-stat-row">
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Request 1 (URL unik)</div>
-                        <div class="demo-stat-value warn" id="cdnReq1">—</div>
+                <p class="demo-card-title" style="color:#60a5fa"><span>🧪</span> Skenario Uji CDN</p>
+                <p style="font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6">
+                    Cache Edge dikosongkan dulu, lalu video yang sama diminta <strong style="color:var(--text)">dua kali</strong>.
+                    Request pertama harus <code style="color:#facc15;background:#ffffff0a;padding:1px 5px;border-radius:4px">MISS</code> (dari Origin),
+                    request kedua harus <code style="color:#4ade80;background:#ffffff0a;padding:1px 5px;border-radius:4px">HIT</code> (dari cache Edge).
+                </p>
+                <div class="demo-steps">
+                    <div class="demo-step" id="cdnStep1">
+                        <div class="demo-step-num" style="background:#60a5fa30;color:#60a5fa">1</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Flush Cache Edge</div>
+                            <div class="demo-step-desc" id="cdnFlushResult">Belum dijalankan</div>
+                        </div>
                     </div>
-                    <div class="demo-stat">
-                        <div class="demo-stat-label">Request 2 (URL sama)</div>
-                        <div class="demo-stat-value ok" id="cdnReq2">—</div>
+                    <div class="demo-step" id="cdnStep2">
+                        <div class="demo-step-num">2</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Request Pertama → MISS (dari Origin)</div>
+                            <div class="demo-step-desc" id="cdnMissResult">Belum dijalankan</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="cdnStep3">
+                        <div class="demo-step-num">3</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Request Kedua → HIT (dari cache Edge)</div>
+                            <div class="demo-step-desc" id="cdnHitResult">Belum dijalankan</div>
+                        </div>
                     </div>
                 </div>
                 <div class="demo-actions">
-                    <button class="demo-btn primary" id="cdnTestBtn" type="button" style="background:linear-gradient(135deg,#2f7de1,#1e5bb8)">▶ Jalankan Uji MISS → HIT</button>
+                    <button class="demo-btn primary" id="cdnTestBtn" type="button" style="background:linear-gradient(135deg,#2f7de1,#1e5bb8)">▶ Jalankan Skenario Uji CDN</button>
                 </div>
                 <div class="demo-log" id="cdnLog" style="color:#60a5fa">Tekan tombol untuk memulai uji CDN...</div>
                 <div id="cdnConclusion" hidden style="margin-top:12px;padding:14px;border-radius:10px;background:#0a1410;border:1px solid #4ade8030;font-size:13px;line-height:1.7;color:var(--muted)"></div>
@@ -1802,49 +1820,57 @@ async function cdnRunTest() {
     btn.disabled = true;
     btn.innerHTML = '<span class="demo-spinner"></span> Menguji...';
     document.getElementById('cdnConclusion').hidden = true;
-    document.getElementById('cdnReq1').textContent = '⟳';
-    document.getElementById('cdnReq2').textContent = '⟳';
-    cdnLog('Mengirim 2 request ke Edge CDN...');
+    document.getElementById('cdnLog').innerHTML = 'Mengosongkan cache Edge...';
+
+    // Reset tampilan step
+    ['cdnStep1', 'cdnStep2', 'cdnStep3'].forEach(id => {
+        document.getElementById(id).classList.remove('done-step', 'active-step');
+    });
+    document.getElementById('cdnFlushResult').textContent = '⟳ Sedang mengosongkan...';
 
     try {
         const r = await api('/api/demo/cdn', { method: 'POST', body: JSON.stringify({}) });
+        const s = r.steps;
 
-        // Request 1
-        const r1 = r.request1;
-        const el1 = document.getElementById('cdnReq1');
-        el1.textContent = r1.cacheStatus.toUpperCase();
-        el1.className = 'demo-stat-value ' + (r1.cacheStatus.toUpperCase().includes('MISS') ? 'warn' : 'err');
-        cdnLog(`Request 1 (URL unik) → X-Cache-Status: ${r1.cacheStatus.toUpperCase()} (ekspektasi MISS)`, '#facc15');
+        // Step 1: Flush
+        document.getElementById('cdnStep1').classList.add('done-step');
+        document.getElementById('cdnFlushResult').textContent = s.flush.ok
+            ? '✓ Cache Edge dikosongkan (rm -rf /var/cache/nginx/cache/*)'
+            : '⚠ ' + s.flush.message;
+        cdnLog(s.flush.ok ? '✓ Cache Edge dikosongkan' : '⚠ ' + s.flush.message, '#facc15');
 
-        // Request 2
-        const r2 = r.request2;
-        const el2 = document.getElementById('cdnReq2');
-        el2.textContent = r2.cacheStatus.toUpperCase();
-        el2.className = 'demo-stat-value ' + (r2.cacheStatus.toUpperCase().includes('HIT') ? 'ok' : 'err');
-        cdnLog(`Request 2 (URL sama)  → X-Cache-Status: ${r2.cacheStatus.toUpperCase()} (ekspektasi HIT)`, r2.cacheStatus.toUpperCase().includes('HIT') ? '#4ade80' : '#ff7777');
+        // Step 2: MISS
+        document.getElementById('cdnStep2').classList.add(r.isMissOk ? 'done-step' : 'active-step');
+        document.getElementById('cdnMissResult').innerHTML =
+            `X-Cache-Status: <strong style="color:#facc15">${s.miss.cacheStatus}</strong> · ${s.miss.durationMs} ms · ${(s.miss.bytes / 1024).toFixed(0)} KB`;
+        cdnLog(`Request 1 → ${s.miss.cacheStatus} (${s.miss.durationMs} ms, ${(s.miss.bytes / 1024).toFixed(0)} KB)`, '#facc15');
+
+        // Step 3: HIT
+        document.getElementById('cdnStep3').classList.add(r.isHitOk ? 'done-step' : 'active-step');
+        document.getElementById('cdnHitResult').innerHTML =
+            `X-Cache-Status: <strong style="color:${r.isHitOk ? '#4ade80' : '#ff7777'}">${s.hit.cacheStatus}</strong> · ${s.hit.durationMs} ms · ${(s.hit.bytes / 1024).toFixed(0)} KB`;
+        cdnLog(`Request 2 → ${s.hit.cacheStatus} (${s.hit.durationMs} ms, ${(s.hit.bytes / 1024).toFixed(0)} KB)`, r.isHitOk ? '#4ade80' : '#ff7777');
 
         // Conclusion
         const box = document.getElementById('cdnConclusion');
         box.hidden = false;
-        if (r2.cacheStatus.toUpperCase().includes('HIT')) {
+        if (r.isMissOk && r.isHitOk) {
             box.innerHTML = `<strong style="color:#4ade80">✅ CDN TERBUKTI BEKERJA</strong><br><br>
-            Request pertama <strong style="color:#facc15">MISS</strong> — Edge mengambil video dari Origin dan menyimpannya di cache.
-            Request kedua <strong style="color:#4ade80">HIT</strong> — video dilayani langsung dari cache Edge, Origin tidak disentuh.
-            Inilah cara kerja CDN: permintaan berulang dilayani dari titik terdekat, bukan dari sumber asli.`;
+            <table style="width:100%;font-size:13px;border-collapse:collapse">
+                <tr style="color:var(--muted)"><td></td><td>Request 1</td><td>Request 2</td></tr>
+                <tr><td style="color:var(--muted)">Sumber</td><td style="color:#facc15">Origin (MISS)</td><td style="color:#4ade80">Cache Edge (HIT)</td></tr>
+                <tr><td style="color:var(--muted)">Waktu</td><td>${s.miss.durationMs} ms</td><td><strong style="color:#4ade80">${s.hit.durationMs} ms</strong></td></tr>
+            </table><br>
+            ${r.faster ? `Request kedua <strong style="color:#4ade80">${r.speedup}% lebih cepat</strong> — dilayani langsung dari cache Edge tanpa menyentuh Origin.` : `Request kedua dilayani dari cache Edge — Origin tidak disentuh.`}`;
         } else {
-            box.innerHTML = `<strong style="color:#facc15">⚠ Cache status request 2: ${r2.cacheStatus.toUpperCase()}</strong><br><br>
-            Bukan HIT. Kemungkinan cache belum terisi (coba jalankan ulang) atau konfigurasi proxy_cache perlu dicek.`;
+            box.innerHTML = `<strong style="color:#facc15">⚠ Hasil tidak sesuai ekspektasi</strong><br>req1=${s.miss.cacheStatus}, req2=${s.hit.cacheStatus}.<br>${r.conclusion}`;
         }
-        cdnLog(r.conclusion);
     } catch (err) {
-        document.getElementById('cdnReq1').textContent = '✗ Gagal';
-        document.getElementById('cdnReq1').className = 'demo-stat-value err';
-        document.getElementById('cdnReq2').textContent = '✗ Gagal';
-        document.getElementById('cdnReq2').className = 'demo-stat-value err';
+        document.getElementById('cdnFlushResult').textContent = '✗ Gagal: ' + err.message;
         cdnLog('✗ ' + err.message, '#ff7777');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '▶ Jalankan Uji MISS → HIT';
+        btn.innerHTML = '▶ Jalankan Skenario Uji CDN';
     }
 }
 
