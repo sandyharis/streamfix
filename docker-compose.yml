@@ -122,6 +122,8 @@ services:
         published: 3001
         protocol: tcp
         mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - streamfix-net
     environment:
@@ -348,7 +350,7 @@ volumes:
 
 configs:
   streamfix_html:
-    name: streamfix_html_v4
+    name: streamfix_html_v5
     file: ./frontend/streamfix.html
   streamfix_nginx:
     name: streamfix_nginx_v3
