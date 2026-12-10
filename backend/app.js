@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs/promises');
+const { exec } = require('child_process');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
@@ -917,6 +918,174 @@ app.get('/api/demo/cdn/status', asyncRoute(async (req, res) => {
     }
 }));
 
+// --- Demo UAS Soal 3: Load endpoint (dihajar load generator, counter di Redis) ---
+app.get('/api/demo/load', asyncRoute(async (req, res) => {
+    if (redisClient.isReady) {
+        try { await redisClient.incr('demo:load:count'); } catch {}
+    }
+    return res.json({ ok: true, t: Date.now() });
+}));
+
+// --- Demo UAS Soal 3: Autoscaler engine ---
+const AS_INTERVAL_MS = 5000;
+
+async function asGetConfig() {
+    const defaults = { running: 'off', min: '1', max: '5', up: '10', down: '2' };
+    if (!redisClient.isReady) return defaults;
+    try {
+        const keys = Object.keys(defaults);
+        const vals = await redisClient.mGet(keys.map(k => `demo:as:${k}`));
+        keys.forEach((k, i) => { if (vals[i] !== null) defaults[k] = vals[i]; });
+    } catch {}
+    return defaults;
+}
+
+async function asSetConfig(patch) {
+    if (!redisClient.isReady) return;
+    for (const [k, v] of Object.entries(patch)) {
+        if (v !== undefined && v !== null) {
+            await redisClient.set(`demo:as:${k}`, String(v));
+        }
+    }
+}
+
+async function asLogEvent(msg, type = 'info') {
+    if (!redisClient.isReady) return;
+    try {
+        await redisClient.lPush('demo:as:log', JSON.stringify({
+            time: new Date().toISOString(), type, msg
+        }));
+        await redisClient.lTrim('demo:as:log', 0, 49);
+    } catch {}
+}
+
+function asGetDesiredReplicas() {
+    return new Promise(resolve => {
+        exec('docker service ls --filter "name=streamfix_stack_backend" --format "{{.Replicas}}"',
+            (err, out) => {
+                const m = (out || '').trim().match(/^(\d+)\/(\d+)/);
+                resolve(err || !m ? 1 : Number(m[2])); // angka kanan = desired
+            });
+    });
+}
+
+function asScaleTo(n) {
+    return new Promise(resolve => {
+        exec(`docker service scale streamfix_stack_backend=${n}`,
+            { timeout: 15000 },
+            err => resolve(!err));
+    });
+}
+
+// Loop autoscaler — jalan di semua replica, tapi hanya LEADER (Redis lock) yang bertindak
+let asLastCount = null;
+setInterval(async () => {
+    if (!redisClient.isReady) return;
+    const os = require('os');
+    const cfg = await asGetConfig();
+
+    if (cfg.running !== 'on') { asLastCount = null; return; }
+
+    // Ambil lock leader (hanya satu replica yang boleh mengatur scale)
+    let isLeader = false;
+    try {
+        const got = await redisClient.set('demo:as:lock', os.hostname(), { EX: 8, NX: true });
+        isLeader = got === 'OK';
+    } catch { return; }
+    if (!isLeader) return;
+
+    // Hitung rate
+    const countStr = await redisClient.get('demo:load:count').catch(() => null);
+    const count = Number(countStr || 0);
+    if (asLastCount === null) {
+        asLastCount = count; // interval pertama: baseline saja
+        await redisClient.set('demo:as:rate', '0');
+        return;
+    }
+    const rate = (count - asLastCount) / (AS_INTERVAL_MS / 1000);
+    asLastCount = count;
+    await redisClient.set('demo:as:rate', rate.toFixed(1));
+
+    // Reset counter agar tidak overflow
+    if (count > 1000000) {
+        await redisClient.set('demo:load:count', '0');
+        asLastCount = 0;
+    }
+
+    const min = Number(cfg.min), max = Number(cfg.max);
+    const up = Number(cfg.up), down = Number(cfg.down);
+    const replicas = await asGetDesiredReplicas();
+
+    if (rate > up && replicas < max) {
+        const ok = await asScaleTo(replicas + 1);
+        await asLogEvent(
+            `🔺 SCALE UP: ${replicas} → ${replicas + 1} replica (beban ${rate.toFixed(1)} req/s > ${up})`,
+            'up'
+        );
+        if (ok) await asLogEvent(`   ✅ Sekarang ${replicas + 1} replica aktif`, 'up');
+    } else if (rate < down && replicas > min) {
+        // Grace: 2 siklus berturut-turut rate rendah baru scale down
+        const low = await redisClient.get('demo:as:low').catch(() => null);
+        if (low === '1') {
+            const ok = await asScaleTo(replicas - 1);
+            await asLogEvent(
+                `🔻 SCALE DOWN: ${replicas} → ${replicas - 1} replica (beban ${rate.toFixed(1)} req/s < ${down})`,
+                'down'
+            );
+            if (ok) await asLogEvent(`   ✅ Sekarang ${replicas - 1} replica aktif`, 'down');
+            await redisClient.set('demo:as:low', '0');
+        } else {
+            await redisClient.set('demo:as:low', '1');
+            await asLogEvent(`Beban rendah terdeteksi (${rate.toFixed(1)} req/s) — menunggu 1 siklus lagi untuk scale down`, 'wait');
+        }
+    } else {
+        await redisClient.set('demo:as:low', '0');
+    }
+}, AS_INTERVAL_MS);
+
+// --- Demo UAS Soal 3: kontrol & status autoscaler ---
+app.get('/api/demo/autoscale', asyncRoute(async (req, res) => {
+    const cfg = await asGetConfig();
+    const rate = await redisClient.get('demo:as:rate').catch(() => '0');
+    const count = await redisClient.get('demo:load:count').catch(() => '0');
+    const replicas = await asGetDesiredReplicas();
+    let events = [];
+    try {
+        const raw = await redisClient.lRange('demo:as:log', 0, 19);
+        events = raw.map(e => JSON.parse(e));
+    } catch {}
+    return res.json({
+        running: cfg.running === 'on',
+        min: Number(cfg.min), max: Number(cfg.max),
+        upThreshold: Number(cfg.up), downThreshold: Number(cfg.down),
+        rate: Number(rate || 0),
+        totalRequests: Number(count || 0),
+        replicas,
+        events
+    });
+}));
+
+app.post('/api/demo/autoscale', requireAuth, asyncRoute(async (req, res) => {
+    const { action, min, max, up, down } = req.body;
+
+    if (action === 'start') {
+        await asSetConfig({ running: 'on' });
+        await asSetConfig({ min: min || 1, max: max || 5, up: up || 10, down: down || 2 });
+        await asLogEvent('⚡ Autoscaler DIAKTIFKAN — memantau beban setiap 5 detik', 'start');
+        return res.json({ ok: true, message: 'Autoscaler aktif' });
+    }
+    if (action === 'stop') {
+        await asSetConfig({ running: 'off' });
+        await asLogEvent('⏹ Autoscaler DIMATIKAN', 'stop');
+        return res.json({ ok: true, message: 'Autoscaler berhenti' });
+    }
+    if (action === 'clearlog') {
+        try { await redisClient.del('demo:as:log'); } catch {}
+        return res.json({ ok: true, message: 'Log dibersihkan' });
+    }
+    return sendError(res, 400, 'INVALID_ACTION', 'Action harus: start, stop, atau clearlog');
+}));
+
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Endpoint tidak ditemukan.'));
 
 app.use((error, req, res, next) => {
@@ -992,7 +1161,20 @@ async function initializeSchema() {
 }
 
 async function startServer() {
-    await initializeSchema();
+    // Retry init schema — DB mungkin belum siap saat container start
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 12; attempt++) {
+        try {
+            await initializeSchema();
+            lastErr = null;
+            break;
+        } catch (error) {
+            lastErr = error;
+            console.error(`Init schema gagal (percobaan ${attempt}/12): ${error.message}. Menunggu 5 detik...`);
+            await new Promise(r => setTimeout(r, 5000));
+        }
+    }
+    if (lastErr) throw lastErr;
     console.log('Auth schema and three catalog shard schemas are ready.');
 
     try {

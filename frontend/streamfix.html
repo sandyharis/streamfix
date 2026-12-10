@@ -963,6 +963,77 @@ footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; text-align:
     🌐 Uji CDN
 </button>
 
+<!-- ── Demo UAS Autoscale Button ── -->
+<button class="demo-fab" id="asFab" hidden type="button" style="bottom:136px;border-color:#facc1555;color:#facc15;box-shadow:0 8px 32px #facc151a" aria-label="Buka demo uji autoscaling">
+    <span class="fab-dot" style="background:#facc15;box-shadow:0 0 8px #facc15"></span>
+    ⚡ Autoscale
+</button>
+
+<!-- ── Demo UAS Autoscale Modal ── -->
+<div class="demo-modal" id="asModal" hidden role="dialog" aria-modal="true" aria-labelledby="asTitle">
+    <div class="demo-box">
+        <div class="demo-header">
+            <div class="demo-header-left">
+                <span class="demo-badge" style="background:#facc1520;border-color:#facc1540;color:#facc15">⚡ UAS Cloud</span>
+                <h2 class="demo-title" id="asTitle">Soal 3 — Uji Autoscaling</h2>
+            </div>
+            <button class="demo-close" id="asClose" type="button" aria-label="Tutup demo autoscaling">×</button>
+        </div>
+        <div class="demo-body">
+
+            <!-- Status Live -->
+            <div class="demo-card">
+                <p class="demo-card-title" style="color:#facc15"><span>📊</span> Status Live Backend</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat"><div class="demo-stat-label">Replica Aktif</div><div class="demo-stat-value accent" id="asReplicas">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Beban Saat Ini</div><div class="demo-stat-value" id="asRate">—</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Total Request</div><div class="demo-stat-value" id="asTotal">0</div></div>
+                    <div class="demo-stat"><div class="demo-stat-label">Autoscaler</div><div class="demo-stat-value" id="asRunning">—</div></div>
+                </div>
+            </div>
+
+            <!-- Kontrol -->
+            <div class="demo-card">
+                <p class="demo-card-title" style="color:#facc15"><span>🎛️</span> Kontrol Demo</p>
+                <p style="font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6">
+                    Aktifkan autoscaler, lalu mulai beban. Replica akan <strong style="color:#4ade80">bertambah otomatis</strong> saat beban naik,
+                    dan <strong style="color:#60a5fa">berkurang otomatis</strong> saat beban berhenti.
+                </p>
+                <div class="demo-actions">
+                    <button class="demo-btn success" id="asStartBtn" type="button">⚡ Aktifkan Autoscaler</button>
+                    <button class="demo-btn primary" id="asLoadBtn" type="button" style="background:linear-gradient(135deg,#e6590c,#c4440a)">🔥 Mulai Beban</button>
+                </div>
+                <div class="demo-actions" style="margin-top:8px">
+                    <span class="demo-pill yellow" id="asThresholds">up &gt; 10 req/s · down &lt; 2 req/s · min 1 · max 5</span>
+                </div>
+            </div>
+
+            <!-- Log Events -->
+            <div class="demo-card">
+                <p class="demo-card-title" style="color:#facc15"><span>📜</span> Log Keputusan Autoscaler</p>
+                <div class="demo-replica-list" id="asEvents" style="max-height:220px;overflow-y:auto">
+                    <p style="color:var(--muted);font-size:12px">Belum ada event. Aktifkan autoscaler untuk mulai.</p>
+                </div>
+            </div>
+
+            <!-- Penjelasan -->
+            <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
+                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Bagaimana Autoscaling Bekerja?</p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    Autoscaler adalah <strong style="color:var(--text)">pengawas beban otomatis</strong>. Setiap 5 detik ia membaca berapa banyak request per detik yang masuk ke backend (dihitung bersama lewat Redis, sehingga angkanya konsisten walau replica banyak).
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    Saat beban melewati ambang atas (misalnya &gt; 10 req/s), autoscaler memerintahkan Docker Swarm: <em>"tambah satu replica"</em> — begitu terus sampai beban turun atau mencapai batas maksimum. Saat beban turun di bawah ambang bawah, autoscaler <em>mengurangi</em> replica satu per satu (dengan jeda dua siklus agar tidak terlalu agresif) sampai batas minimum.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0">
+                    Ini persis prinsip <strong style="color:var(--text)">horizontal scaling otomatis</strong> seperti di cloud publik (AWS Auto Scaling, Kubernetes HPA): kapasitas mengikuti permintaan — hemat saat sepi, tangguh saat ramai — tanpa intervensi manual.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <!-- ── Demo UAS CDN Modal ── -->
 <div class="demo-modal" id="cdnModal" hidden role="dialog" aria-modal="true" aria-labelledby="cdnTitle">
     <div class="demo-box">
@@ -1262,6 +1333,7 @@ async function loadDashboard(user) {
     // Tampilkan tombol Demo UAS
     document.getElementById('demoFab').hidden = false;
     document.getElementById('cdnFab').hidden = false;
+    document.getElementById('asFab').hidden = false;
     document.getElementById('demoUserName').textContent = state.user?.name || '—';
     document.getElementById('demoUserEmail').textContent = state.user?.email || '—';
 }
@@ -1880,6 +1952,104 @@ document.getElementById('cdnModal').addEventListener('click', e => {
     if (e.target === e.currentTarget) hideCdnPanel();
 });
 document.getElementById('cdnTestBtn').addEventListener('click', cdnRunTest);
+
+// ── Demo UAS Soal 3: Autoscaling Panel Logic ───────────────────────
+let asLoadActive = false;
+let asPollTimer = null;
+
+function showAsPanel() {
+    document.getElementById('asModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    asPoll();
+    asPollTimer = setInterval(asPoll, 2000);
+}
+
+function hideAsPanel() {
+    document.getElementById('asModal').hidden = true;
+    document.body.style.overflow = '';
+    if (asPollTimer) { clearInterval(asPollTimer); asPollTimer = null; }
+}
+
+async function asPoll() {
+    try {
+        const s = await api('/api/demo/autoscale');
+        const rep = document.getElementById('asReplicas');
+        rep.textContent = s.replicas + (s.replicas > 1 ? ' replica' : ' replica');
+        rep.className = 'demo-stat-value ' + (s.rate > s.upThreshold ? 'warn' : 'ok');
+
+        const rate = document.getElementById('asRate');
+        rate.textContent = s.rate.toFixed(1) + ' req/s';
+        rate.className = 'demo-stat-value ' + (s.rate > s.upThreshold ? 'err' : s.rate < s.downThreshold ? 'ok' : 'warn');
+
+        document.getElementById('asTotal').textContent = s.totalRequests.toLocaleString('id-ID');
+
+        const run = document.getElementById('asRunning');
+        run.textContent = s.running ? '✓ Aktif' : '✗ Mati';
+        run.className = 'demo-stat-value ' + (s.running ? 'ok' : 'err');
+
+        document.getElementById('asThresholds').textContent =
+            `up > ${s.upThreshold} req/s · down < ${s.downThreshold} req/s · min ${s.min} · max ${s.max}`;
+
+        // Tombol toggle
+        const startBtn = document.getElementById('asStartBtn');
+        startBtn.textContent = s.running ? '⏹ Matikan Autoscaler' : '⚡ Aktifkan Autoscaler';
+        startBtn.className = 'demo-btn ' + (s.running ? 'danger-btn' : 'success');
+
+        // Render events
+        const list = document.getElementById('asEvents');
+        if (s.events && s.events.length > 0) {
+            list.innerHTML = s.events.map(e => {
+                let color = 'var(--muted)';
+                if (e.type === 'up') color = '#4ade80';
+                else if (e.type === 'down') color = '#60a5fa';
+                else if (e.type === 'start') color = '#facc15';
+                else if (e.type === 'stop') color = '#ff7777';
+                const time = new Date(e.time).toLocaleTimeString('id-ID');
+                return `<div class="demo-replica-row"><span style="color:${color}">${escapeHtml(e.msg)}</span><span style="color:#55566a;font-size:10px">${time}</span></div>`;
+            }).join('');
+        }
+    } catch (err) {
+        console.error('asPoll error:', err);
+    }
+}
+
+async function asToggleStart() {
+    const s = await api('/api/demo/autoscale');
+    const action = s.running ? 'stop' : 'start';
+    await api('/api/demo/autoscale', { method: 'POST', body: JSON.stringify({ action }) });
+    asPoll();
+}
+
+async function asToggleLoad() {
+    asLoadActive = !asLoadActive;
+    const btn = document.getElementById('asLoadBtn');
+    if (asLoadActive) {
+        btn.textContent = '⏹ Stop Beban';
+        btn.style.background = 'linear-gradient(135deg,#888,#666)';
+        asGenerateLoad();
+    } else {
+        btn.textContent = '🔥 Mulai Beban';
+        btn.style.background = 'linear-gradient(135deg,#e6590c,#c4440a)';
+    }
+}
+
+async function asGenerateLoad() {
+    while (asLoadActive) {
+        const batch = Array.from({ length: 20 }, () =>
+            fetch('/api/demo/load', { cache: 'no-store' }).catch(() => {})
+        );
+        await Promise.all(batch);
+        await new Promise(r => setTimeout(r, 100));
+    }
+}
+
+document.getElementById('asFab').addEventListener('click', showAsPanel);
+document.getElementById('asClose').addEventListener('click', hideAsPanel);
+document.getElementById('asModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) hideAsPanel();
+});
+document.getElementById('asStartBtn').addEventListener('click', asToggleStart);
+document.getElementById('asLoadBtn').addEventListener('click', asToggleLoad);
 document.getElementById('demoResetSteps').addEventListener('click', () => {
     demoSetStep(1);
     document.getElementById('demoLog').innerHTML = 'Langkah direset. Tekan Ping untuk memulai ulang...';
