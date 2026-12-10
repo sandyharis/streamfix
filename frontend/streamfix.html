@@ -981,67 +981,70 @@ footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; text-align:
         <div class="demo-header">
             <div class="demo-header-left">
                 <span class="demo-badge" style="background:#2dd4bf20;border-color:#2dd4bf40;color:#2dd4bf">🗄 UAS Cloud</span>
-                <h2 class="demo-title" id="shTitle">Soal 4 — Uji Dynamic Sharding</h2>
+                <h2 class="demo-title" id="shTitle">Soal 4 — Dynamic Sharding (Auto Add &amp; Remove)</h2>
             </div>
             <button class="demo-close" id="shClose" type="button" aria-label="Tutup demo sharding">×</button>
         </div>
         <div class="demo-body">
 
-            <!-- Distribusi -->
+            <!-- Shard Status -->
             <div class="demo-card">
-                <p class="demo-card-title" style="color:#2dd4bf"><span>📊</span> Distribusi Lagu per Shard</p>
+                <p class="demo-card-title" style="color:#2dd4bf"><span>📊</span> Status Shard</p>
                 <p style="font-size:13px;color:var(--muted);margin:0 0 14px">
-                    Total <strong style="color:var(--text)" id="shTotal">0</strong> lagu tersebar di 3 shard. Setiap lagu ditempatkan otomatis berdasarkan <code style="color:#2dd4bf;background:#ffffff0a;padding:1px 5px;border-radius:4px">SHA-256(id) mod 3</code>.
+                    Total <strong style="color:var(--text)" id="shTotal2">0</strong> playlist ·
+                    <strong style="color:var(--text)" id="shActiveCount">1</strong> shard aktif ·
+                    ambang <strong style="color:var(--text)" id="shThreshold">3</strong> playlist/shard
                 </p>
                 <div class="demo-stat-row" id="shCards" style="grid-template-columns:repeat(3,1fr)">
-                    <div class="demo-stat" style="border-color:#2dd4bf30">
-                        <div class="demo-stat-label" style="color:#2dd4bf">Shard 1</div>
+                    <div class="demo-stat" id="shCardBox1" style="border-color:#2dd4bf30">
+                        <div class="demo-stat-label" style="color:#2dd4bf">Shard 1 <span class="demo-pill green" id="shPill1">ACTIVE</span></div>
                         <div class="demo-stat-value" id="shCount1">—</div>
-                        <div class="demo-stat-value" id="shIds1" style="font-size:10px;color:var(--muted);font-family:ui-monospace,monospace">—</div>
                     </div>
-                    <div class="demo-stat" style="border-color:#60a5fa30">
-                        <div class="demo-stat-label" style="color:#60a5fa">Shard 2</div>
+                    <div class="demo-stat" id="shCardBox2" style="border-color:#ffffff0a;opacity:.45">
+                        <div class="demo-stat-label" style="color:var(--muted)">Shard 2 <span class="demo-pill red" id="shPill2">OFF</span></div>
                         <div class="demo-stat-value" id="shCount2">—</div>
-                        <div class="demo-stat-value" id="shIds2" style="font-size:10px;color:var(--muted);font-family:ui-monospace,monospace">—</div>
                     </div>
-                    <div class="demo-stat" style="border-color:#facc1530">
-                        <div class="demo-stat-label" style="color:#facc15">Shard 3</div>
+                    <div class="demo-stat" id="shCardBox3" style="border-color:#ffffff0a;opacity:.45">
+                        <div class="demo-stat-label" style="color:var(--muted)">Shard 3 <span class="demo-pill red" id="shPill3">OFF</span></div>
                         <div class="demo-stat-value" id="shCount3">—</div>
-                        <div class="demo-stat-value" id="shIds3" style="font-size:10px;color:var(--muted);font-family:ui-monospace,monospace">—</div>
                     </div>
                 </div>
             </div>
 
             <!-- Kontrol -->
             <div class="demo-card">
-                <p class="demo-card-title" style="color:#2dd4bf"><span>🎛️</span> Kontrol Data</p>
+                <p class="demo-card-title" style="color:#2dd4bf"><span>🎛️</span> Kontrol</p>
                 <div class="demo-actions">
-                    <button class="demo-btn success" id="shAddBtn" type="button">＋ Tambah 3 Lagu</button>
-                    <button class="demo-btn danger-btn" id="shDeleteBtn" type="button">－ Hapus 3 Lagu Terakhir</button>
+                    <button class="demo-btn success" id="shAddBtn" type="button">＋ Tambah Playlist</button>
+                    <button class="demo-btn danger-btn" id="shDeleteBtn" type="button">－ Hapus Playlist Terbaru</button>
                     <button class="demo-btn" id="shRefreshBtn" type="button">🔄 Refresh</button>
+                    <button class="demo-btn" id="shResetBtn" type="button">↺ Reset Demo</button>
                 </div>
-                <div class="demo-log" id="shLog" style="color:#2dd4bf">Panel siap. Tekan tombol untuk menambah / mengurangi data.</div>
+                <div class="demo-log" id="shLog" style="color:#2dd4bf">Panel siap. Tambah playlist melewati 3 → shard baru otomatis dibuat. Hapus hingga di bawah 3 → data di-merge dan shard dinonaktifkan.</div>
             </div>
 
-            <!-- Prediksi -->
+            <!-- Log -->
             <div class="demo-card">
-                <p class="demo-card-title" style="color:#2dd4bf"><span>🔮</span> Prediksi Shard untuk ID Berikutnya</p>
-                <div class="demo-replica-list" id="shPredictions">
-                    <p style="color:var(--muted);font-size:12px">Tekan Refresh untuk melihat prediksi.</p>
+                <p class="demo-card-title" style="color:#2dd4bf"><span>📜</span> Log Auto Scale &amp; Routing</p>
+                <div class="demo-replica-list" id="shEvents" style="max-height:220px;overflow-y:auto">
+                    <p style="color:var(--muted);font-size:12px">Belum ada event.</p>
                 </div>
             </div>
 
             <!-- Penjelasan -->
             <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
-                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Bagaimana Sharding Bekerja?</p>
+                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Bagaimana Dynamic Sharding Bekerja?</p>
                 <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
-                    Sharding adalah teknik <strong style="color:var(--text)">membagi satu database besar menjadi beberapa bagian</strong> (shard) yang tersebar di beberapa server — supaya beban penyimpanan dan query tidak menumpuk di satu tempat.
+                    Shard di sini adalah <strong style="color:var(--text)">partisi logis</strong> (schema) di dalam satu instance PostgreSQL — hemat RAM karena tidak perlu container database tambahan. Setiap playlist diarahkan ke shard aktif lewat routing <code style="color:#2dd4bf;background:#ffffff0a;padding:2px 6px;border-radius:4px">SHA-256(user_id:seq) mod jumlah_shard_aktif</code>.
                 </p>
                 <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
-                    StreamFix memakai 3 shard. Penempatan lagu ditentukan rumus <code style="color:#2dd4bf;background:#ffffff0a;padding:2px 6px;border-radius:4px">SHA-256(id) mod 3</code>: ID lagu di-hash kriptografis, hasilnya dibagi 3, sisanya (0, 1, atau 2) menunjukkan shard tujuan. Rumus ini deterministik — ID yang sama selalu jatuh ke shard yang sama, di server manapun.
+                    <strong style="color:#4ade80">Auto Scale Out:</strong> saat total playlist melewati ambang (3 per shard), sistem otomatis <em>membuat</em> schema shard baru, mengaktifkannya, dan mengarahkan data berikutnya ke sana — kapasitas bertambah tanpa intervensi.
+                </p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 12px">
+                    <strong style="color:#60a5fa">Auto Scale In:</strong> saat playlist dihapus hingga jumlah data muat di shard lebih sedikit, semua data dari shard terakhir <em>di-merge</em> (dipindah) dulu ke shard_1, baru shard tersebut dinonaktifkan — jumlah data sebelum dan sesudah merge dihitung dan dicatat, membuktikan <strong style="color:var(--text)">tidak ada data yang hilang</strong>.
                 </p>
                 <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0">
-                    Saat <strong style="color:var(--text)">menambah</strong> lagu: backend menghitung hash ID baru dan otomatis menulis ke shard yang tepat. Saat <strong style="color:var(--text)">mengurangi</strong> (hapus): backend tahu persis lagu itu ada di shard mana dan menghapus dari sana. Saat membaca katalog: backend query semua shard paralel lalu menggabungkan hasilnya — user tidak pernah sadar datanya terpisah di 3 tempat.
+                    Inilah prinsip <strong style="color:var(--text)">dynamic sharding</strong>: jumlah shard mengikuti volume data — bertambah saat ramai, menyusut saat sepi, dengan redistribusi yang aman.
                 </p>
             </div>
 
@@ -2132,7 +2135,7 @@ document.getElementById('asModal').addEventListener('click', e => {
 document.getElementById('asStartBtn').addEventListener('click', asToggleStart);
 document.getElementById('asLoadBtn').addEventListener('click', asToggleLoad);
 
-// ── Demo UAS Soal 4: Sharding Panel Logic ─────────────────────────
+// ── Demo UAS Soal 4: Dynamic Sharding Panel Logic ──────────────────
 function showShPanel() {
     document.getElementById('shModal').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2152,29 +2155,42 @@ function shLog(msg, color = '#2dd4bf') {
     el.scrollTop = el.scrollHeight;
 }
 
+function shRender(st) {
+    document.getElementById('shTotal2').textContent = st.total;
+    document.getElementById('shActiveCount').textContent = st.activeCount;
+    document.getElementById('shThreshold').textContent = st.threshold;
+
+    for (let i = 1; i <= 3; i++) {
+        const s = st.shards.find(x => x.name === `shard_${i}`);
+        const active = s ? s.active : false;
+        const count = s ? s.count : 0;
+        document.getElementById(`shCount${i}`).textContent = count + ' playlist';
+        document.getElementById(`shPill${i}`).textContent = active ? 'ACTIVE' : 'OFF';
+        document.getElementById(`shPill${i}`).className = 'demo-pill ' + (active ? 'green' : 'red');
+        document.getElementById(`shCardBox${i}`).style.opacity = active ? 1 : .45;
+        document.getElementById(`shCardBox${i}`).style.borderColor = active
+            ? (i === 1 ? '#2dd4bf30' : i === 2 ? '#60a5fa30' : '#facc1530') : '#ffffff0a';
+    }
+
+    const list = document.getElementById('shEvents');
+    if (st.events && st.events.length > 0) {
+        list.innerHTML = st.events.map(e => {
+            let color = 'var(--muted)';
+            if (e.type === 'scaleout') color = '#4ade80';
+            else if (e.type === 'scalein') color = '#60a5fa';
+            else if (e.type === 'add') color = '#2dd4bf';
+            else if (e.type === 'delete') color = '#ff7777';
+            else if (e.type === 'reset') color = '#facc15';
+            const time = new Date(e.time).toLocaleTimeString('id-ID');
+            return `<div class="demo-replica-row"><span style="color:${color}">${escapeHtml(e.msg)}</span><span style="color:#55566a;font-size:10px">${time}</span></div>`;
+        }).join('');
+    }
+}
+
 async function shRefresh() {
     try {
-        const info = await api('/api/demo/shard/info');
-        document.getElementById('shTotal').textContent = info.total;
-
-        for (let i = 1; i <= 3; i++) {
-            const shard = info.shards.find(s => s.shard === i);
-            const count = shard ? shard.count : 0;
-            const ids = shard ? shard.songs.map(s => s.id).join(', ') : '—';
-            document.getElementById(`shCount${i}`).textContent = count + ' lagu';
-            document.getElementById(`shCount${i}`).className = 'demo-stat-value ' + (count > 0 ? 'ok' : 'err');
-            document.getElementById(`shIds${i}`).textContent = ids || '(kosong)';
-        }
-
-        // Prediksi
-        const pred = document.getElementById('shPredictions');
-        if (info.predictions && info.predictions.length > 0) {
-            pred.innerHTML = info.predictions.map(p => `
-                <div class="demo-replica-row">
-                    <span>Lagu berikutnya dengan ID <strong style="color:#2dd4bf">${p.id}</strong></span>
-                    <span class="demo-pill ${p.shard === 1 ? 'green' : p.shard === 2 ? 'blue' : 'yellow'}">→ Shard ${p.shard}</span>
-                </div>`).join('');
-        }
+        const st = await api('/api/demo/sharding');
+        shRender(st);
     } catch (err) {
         shLog('✗ ' + err.message, '#ff7777');
     }
@@ -2183,19 +2199,19 @@ async function shRefresh() {
 async function shAdd() {
     const btn = document.getElementById('shAddBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="demo-spinner"></span> Menambah...';
+    btn.innerHTML = '<span class="demo-spinner"></span> Menulis...';
     try {
-        const r = await api('/api/demo/shard/song', { method: 'POST', body: JSON.stringify({ count: 3 }) });
-        for (const song of r.added) {
-            shLog(`＋ Lagu "${song.title}" (ID ${song.id}) → otomatis masuk <strong>Shard ${song.shard}</strong>`, '#4ade80');
+        const r = await api('/api/demo/sharding/playlist', { method: 'POST', body: JSON.stringify({}) });
+        shLog(`＋ "${r.name}" → ditulis ke ${r.target} (routing hash otomatis)`, '#4ade80');
+        if (r.scale && r.scale.action === 'scaleout') {
+            shLog(`${r.scale.newShard} DIBUAT & DIAKTIFKAN otomatis — kapasitas bertambah`, '#4ade80');
         }
-        shLog(`Distribusi otomatis — tidak ada data yang salah tempat ✅`, '#4ade80');
-        await shRefresh();
+        shRender(r.status);
     } catch (err) {
         shLog('✗ ' + err.message, '#ff7777');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '＋ Tambah 3 Lagu';
+        btn.innerHTML = '＋ Tambah Playlist';
     }
 }
 
@@ -2204,19 +2220,31 @@ async function shDelete() {
     btn.disabled = true;
     btn.innerHTML = '<span class="demo-spinner"></span> Menghapus...';
     try {
-        const r = await api('/api/demo/shard/song/delete', { method: 'POST', body: JSON.stringify({ count: 3 }) });
-        if (r.deleted.length === 0) {
-            shLog('Tidak ada lagu Demo tersisa untuk dihapus.', '#facc15');
+        const r = await api('/api/demo/sharding/playlist/delete', { method: 'POST', body: JSON.stringify({}) });
+        if (!r.ok) {
+            shLog(r.message, '#facc15');
+        } else {
+            shLog(`－ "${r.deleted.name}" dihapus dari ${r.deleted.schema}`, '#ff7777');
         }
-        for (const song of r.deleted) {
-            shLog(`－ Lagu "${song.title}" (ID ${song.id}) dihapus dari <strong>Shard ${song.shard}</strong>`, '#60a5fa');
+        if (r.scale && r.scale.action) {
+            // tampilan event scalein sudah masuk log events
         }
-        await shRefresh();
+        shRender(r.status);
     } catch (err) {
         shLog('✗ ' + err.message, '#ff7777');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '－ Hapus 3 Lagu Terakhir';
+        btn.innerHTML = '－ Hapus Playlist Terbaru';
+    }
+}
+
+async function shReset() {
+    try {
+        const r = await api('/api/demo/sharding/reset', { method: 'POST', body: JSON.stringify({}) });
+        shLog('↺ Demo direset — 1 shard aktif, 0 playlist', '#facc15');
+        shRender(r.status);
+    } catch (err) {
+        shLog('✗ ' + err.message, '#ff7777');
     }
 }
 
@@ -2227,10 +2255,8 @@ document.getElementById('shModal').addEventListener('click', e => {
 });
 document.getElementById('shAddBtn').addEventListener('click', shAdd);
 document.getElementById('shDeleteBtn').addEventListener('click', shDelete);
-document.getElementById('shRefreshBtn').addEventListener('click', () => {
-    shLog('Mengambil distribusi terbaru...', '#2dd4bf');
-    shRefresh();
-});
+document.getElementById('shRefreshBtn').addEventListener('click', shRefresh);
+document.getElementById('shResetBtn').addEventListener('click', shReset);
 document.getElementById('demoResetSteps').addEventListener('click', () => {
     demoSetStep(1);
     document.getElementById('demoLog').innerHTML = 'Langkah direset. Tekan Ping untuk memulai ulang...';

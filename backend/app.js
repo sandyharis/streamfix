@@ -1086,82 +1086,206 @@ app.post('/api/demo/autoscale', requireAuth, asyncRoute(async (req, res) => {
     return sendError(res, 400, 'INVALID_ACTION', 'Action harus: start, stop, atau clearlog');
 }));
 
-// --- Demo UAS Soal 4: Sharding info (distribusi lagu per shard) ---
-app.get('/api/demo/shard/info', requireAuth, asyncRoute(async (req, res) => {
+// --- Demo UAS Soal 4 (v2): Dynamic Shard Router & Auto-Manager ---
+// Shard logis = SCHEMA di dalam 1 instance PostgreSQL (db_shard1) — hemat RAM di 1 node
+const SH_MAX_SHARDS = 3;
+const SH_THRESHOLD = 3; // playlist per shard sebelum scale out
+
+const shCrypto = require('crypto');
+
+async function shInit() {
+    const pool = shardPools[0];
+    await pool.query(`CREATE TABLE IF NOT EXISTS public.shard_registry (
+        schema_name text PRIMARY KEY,
+        active boolean NOT NULL DEFAULT true,
+        created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await pool.query(`CREATE TABLE IF NOT EXISTS public.shard_events (
+        id bigserial PRIMARY KEY,
+        time timestamptz NOT NULL DEFAULT now(),
+        type text NOT NULL,
+        msg text NOT NULL
+    )`);
+    const c = await pool.query(`SELECT count(*)::int AS n FROM public.shard_registry`);
+    if (c.rows[0].n === 0) {
+        await shCreateShard(1);
+        await shEv('init', '⚙️ Sistem sharding dimulai dengan 1 shard aktif (shard_1)');
+    }
+}
+
+async function shCreateShard(n) {
+    const pool = shardPools[0];
+    await pool.query(`CREATE SCHEMA IF NOT EXISTS shard_${n}`);
+    await pool.query(`CREATE TABLE IF NOT EXISTS shard_${n}.playlists (
+        id bigserial PRIMARY KEY,
+        user_id integer NOT NULL,
+        name text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await pool.query(`INSERT INTO public.shard_registry (schema_name, active)
+        VALUES ('shard_${n}', true)
+        ON CONFLICT (schema_name) DO UPDATE SET active = true`);
+}
+
+async function shEv(type, msg) {
+    await shardPools[0].query(
+        `INSERT INTO public.shard_events (type, msg) VALUES ($1, $2)`, [type, msg]
+    );
+}
+
+async function shAllSchemas() {
+    const r = await shardPools[0].query(
+        `SELECT schema_name, active FROM public.shard_registry ORDER BY schema_name`
+    );
+    return r.rows;
+}
+
+async function shActive() {
+    const r = await shardPools[0].query(
+        `SELECT schema_name FROM public.shard_registry WHERE active ORDER BY schema_name`
+    );
+    return r.rows.map(row => row.schema_name);
+}
+
+async function shCountIn(schema) {
+    const r = await shardPools[0].query(`SELECT count(*)::int AS n FROM ${schema}.playlists`);
+    return r.rows[0].n;
+}
+
+async function shTotal() {
+    const all = await shAllSchemas();
+    let total = 0;
+    for (const s of all) total += await shCountIn(s.schema_name);
+    return total;
+}
+
+// Router: hash user_id + sequence → shard aktif (deterministik + tersebar)
+async function shRoute(userId, seq) {
+    const actives = await shActive();
+    const h = shCrypto.createHash('sha256').update(`${userId}:${seq}`).digest();
+    return actives[h.readUInt32BE(0) % actives.length];
+}
+
+// Cek & eksekusi auto-scale (dipanggil setelah tiap tulis/hapus)
+async function shAutoscale(afterAction) {
+    const actives = await shActive();
+    const total = await shTotal();
+
+    // SCALE OUT: data melewati kapasitas shard aktif → buat shard baru
+    if (total > SH_THRESHOLD * actives.length && actives.length < SH_MAX_SHARDS) {
+        const n = actives.length + 1;
+        await shCreateShard(n);
+        await shEv('scaleout', `🔺 SCALE OUT: total ${total} playlist > ${SH_THRESHOLD * actives.length} (kapasitas ${actives.length} shard) → shard_${n} DIBUAT & DIAKTIFKAN otomatis`);
+        return { action: 'scaleout', newShard: `shard_${n}` };
+    }
+
+    // SCALE IN: data muat di shard lebih sedikit → merge & nonaktifkan shard terakhir
+    const recheck = await shActive();
+    const t = await shTotal();
+    while (recheck.length > 1 && t < SH_THRESHOLD * (recheck.length - 1)) {
+        const last = recheck[recheck.length - 1];
+        const movingCount = await shCountIn(last);
+        if (movingCount > 0) {
+            await shardPools[0].query(
+                `INSERT INTO shard_1.playlists (user_id, name, created_at)
+                 SELECT user_id, name, created_at FROM ${last}.playlists`
+            );
+            await shardPools[0].query(`DELETE FROM ${last}.playlists`);
+        }
+        await shardPools[0].query(
+            `UPDATE public.shard_registry SET active = false WHERE schema_name = $1`, [last]
+        );
+        const after = await shTotal();
+        await shEv('scalein', `🔻 SCALE IN: total ${t} playlist cukup di ${recheck.length - 1} shard → ${movingCount} data dari ${last} di-MERGE ke shard_1, ${last} dinonaktifkan (data kini ${after}, tidak ada yang hilang)`);
+        recheck.splice(recheck.length - 1, 1);
+    }
+    return { action: afterAction };
+}
+
+// Status lengkap untuk panel
+async function shStatus() {
+    await shInit();
+    const schemas = await shAllSchemas();
     const shards = [];
     let total = 0;
-    for (let i = 0; i < shardPools.length; i++) {
-        const result = await shardPools[i].query(
-            'SELECT id, title, genre FROM songs ORDER BY id'
-        );
-        total += result.rows.length;
-        shards.push({
-            shard: i + 1,
-            count: result.rows.length,
-            songs: result.rows.map(r => ({ id: r.id, title: r.title, genre: r.genre }))
-        });
+    for (const s of schemas) {
+        const count = await shCountIn(s.schema_name);
+        total += count;
+        shards.push({ name: s.schema_name, active: s.active, count });
     }
-    // Prediksi shard untuk kandidat ID berikutnya
-    let nextId = 0;
-    for (const s of shards) {
-        for (const song of s.songs) if (song.id > nextId) nextId = song.id;
-    }
-    nextId += 1;
-    const predictions = [];
-    for (let id = nextId; id < nextId + 3; id++) {
-        predictions.push({ id, shard: getShardIndex(id) + 1 });
-    }
-    return res.json({ total, shards, nextId, predictions });
+    const events = (await shardPools[0].query(
+        `SELECT time, type, msg FROM public.shard_events ORDER BY id DESC LIMIT 25`
+    )).rows.map(r => ({ time: r.time, type: r.type, msg: r.msg }));
+
+    return {
+        total,
+        threshold: SH_THRESHOLD,
+        maxShards: SH_MAX_SHARDS,
+        activeCount: shards.filter(s => s.active).length,
+        shards,
+        events
+    };
+}
+
+app.get('/api/demo/sharding', requireAuth, asyncRoute(async (req, res) => {
+    return res.json(await shStatus());
 }));
 
-// --- Demo UAS Soal 4: Tambah lagu (otomatis ke shard sesuai SHA-256 hash) ---
-app.post('/api/demo/shard/song', requireAuth, asyncRoute(async (req, res) => {
-    const count = Math.min(Math.max(Number(req.body.count) || 1, 1), 5);
-
-    // Cari ID berikutnya (MAX di semua shard)
-    let maxId = 0;
-    await Promise.all(shardPools.map(async pool => {
-        const r = await pool.query('SELECT COALESCE(MAX(id), 0) AS max_id FROM songs');
-        if (r.rows[0].max_id > maxId) maxId = r.rows[0].max_id;
-    }));
-
-    const added = [];
-    for (let i = 0; i < count; i++) {
-        const id = maxId + 1 + i;
-        const shardIndex = getShardIndex(id);
-        const title = `Lagu Demo ${id}`;
-        await shardPools[shardIndex].query(
-            `INSERT INTO songs (id, title, genre, release_year, rating, poster_path, video_url)
-             VALUES ($1, $2, $3, 2024, 7.5, '/images/aku-ada-untukmu.png', '/videos/aku-ada-untukmu.mp4')
-             ON CONFLICT (id) DO NOTHING`,
-            [id, title, 'Demo']
-        );
-        added.push({ id, title, shard: shardIndex + 1 });
-    }
-    return res.json({ added });
+// Tambah playlist — routing otomatis + auto scale out
+app.post('/api/demo/sharding/playlist', requireAuth, asyncRoute(async (req, res) => {
+    await shInit();
+    const seq = (await shTotal()) + 1;
+    const name = `Playlist Demo ${seq}`;
+    const target = await shRoute(req.userId, seq);
+    await shardPools[0].query(
+        `INSERT INTO ${target}.playlists (user_id, name) VALUES ($1, $2)`,
+        [req.userId, name]
+    );
+    await shEv('add', `＋ "${name}" (user ${req.userId}) ditulis ke ${target} (routing hash otomatis)`);
+    const scale = await shAutoscale('add');
+    return res.json({ ok: true, name, target: target, scale, status: await shStatus() });
 }));
 
-// --- Demo UAS Soal 4: Hapus lagu (otomatis dari shard yang benar) ---
-app.post('/api/demo/shard/song/delete', requireAuth, asyncRoute(async (req, res) => {
-    const count = Math.min(Math.max(Number(req.body.count) || 1, 1), 5);
-
-    // Kumpulkan semua lagu Demo terbaru (hapus dari yang paling baru)
-    let allDemo = [];
-    await Promise.all(shardPools.map(async (pool, idx) => {
-        const r = await pool.query(
-            "SELECT id, title FROM songs WHERE genre = 'Demo' ORDER BY id DESC"
+// Hapus playlist terbaru — auto scale in (merge)
+app.post('/api/demo/sharding/playlist/delete', requireAuth, asyncRoute(async (req, res) => {
+    await shInit();
+    // Cari playlist terbaru di semua schema (aktif atau tidak — hanya aktif yang punya data)
+    const schemas = await shAllSchemas();
+    let newest = null;
+    for (const s of schemas) {
+        const r = await shardPools[0].query(
+            `SELECT id, user_id, name, created_at FROM ${s.schema_name}.playlists ORDER BY created_at DESC, id DESC LIMIT 1`
         );
-        r.rows.forEach(row => allDemo.push({ id: row.id, title: row.title, shard: idx + 1 }));
-    }));
-    allDemo.sort((a, b) => b.id - a.id);
-
-    const deleted = [];
-    for (const song of allDemo.slice(0, count)) {
-        const shardIndex = getShardIndex(song.id);
-        await shardPools[shardIndex].query('DELETE FROM songs WHERE id = $1', [song.id]);
-        deleted.push({ id: song.id, title: song.title, shard: shardIndex + 1 });
+        const row = r.rows[0];
+        if (row && (!newest || row.created_at > newest.created_at)) {
+            newest = { ...row, schema: s.schema_name };
+        }
     }
-    return res.json({ deleted });
+    if (!newest) {
+        return res.json({ ok: false, message: 'Tidak ada playlist demo tersisa.', status: await shStatus() });
+    }
+    await shardPools[0].query(`DELETE FROM ${newest.schema}.playlists WHERE id = $1`, [newest.id]);
+    await shEv('delete', `－ "${newest.name}" dihapus dari ${newest.schema}`);
+    const scale = await shAutoscale('delete');
+    return res.json({ ok: true, deleted: { name: newest.name, schema: newest.schema }, scale, status: await shStatus() });
+}));
+
+// Reset demo sharding
+app.post('/api/demo/sharding/reset', requireAuth, asyncRoute(async (req, res) => {
+    const pool = shardPools[0];
+    const schemas = await shAllSchemas();
+    for (const s of schemas) {
+        if (s.schema_name !== 'shard_1') {
+            await pool.query(`DROP SCHEMA IF EXISTS ${s.schema_name} CASCADE`);
+        } else {
+            await pool.query(`DELETE FROM shard_1.playlists`);
+        }
+    }
+    await pool.query(`DELETE FROM public.shard_registry`);
+    await pool.query(`DELETE FROM public.shard_events`);
+    await shInit();
+    await shEv('reset', '↺ Demo sharding direset — 1 shard aktif, 0 playlist');
+    return res.json({ ok: true, status: await shStatus() });
 }));
 
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Endpoint tidak ditemukan.'));
