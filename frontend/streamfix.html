@@ -559,6 +559,264 @@ footer { padding: 0 20px 24px; color: var(--muted); font-size: 12px; text-align:
         animation-iteration-count: 1 !important;
     }
 }
+/* ── Demo UAS Panel ───────────────────────────────────────────────── */
+.demo-fab {
+    position: fixed;
+    z-index: 30;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid #e5091455;
+    border-radius: 50px;
+    background: #12131aee;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .5px;
+    box-shadow: 0 8px 32px #e509141a, 0 2px 8px #0008;
+    backdrop-filter: blur(16px);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.demo-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px #e5091430;
+    border-color: #e5091488;
+}
+.demo-fab .fab-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px #e50914;
+    animation: demoPulse 2s ease-in-out infinite;
+}
+@keyframes demoPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.7); }
+}
+.demo-modal {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: #050507f0;
+    backdrop-filter: blur(8px);
+}
+.demo-box {
+    width: min(780px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid #e5091430;
+    border-radius: 20px;
+    background: #0f1018;
+    box-shadow: 0 40px 100px #000c, 0 0 0 1px #ffffff07 inset;
+    scrollbar-width: thin;
+    scrollbar-color: #363636 transparent;
+}
+.demo-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #ffffff0d;
+    background: #0f1018f8;
+    backdrop-filter: blur(16px);
+    border-radius: 20px 20px 0 0;
+}
+.demo-header-left { display: flex; align-items: center; gap: 12px; }
+.demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e5091420;
+    border: 1px solid #e5091440;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.demo-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+.demo-close {
+    display: grid;
+    width: 36px; height: 36px;
+    place-items: center;
+    border: 1px solid #ffffff14;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    transition: background .15s, color .15s;
+}
+.demo-close:hover { background: #ffffff10; color: var(--text); }
+.demo-body { padding: 20px 24px 24px; display: grid; gap: 16px; }
+.demo-card {
+    padding: 18px 20px;
+    border: 1px solid #ffffff0d;
+    border-radius: 14px;
+    background: #181920;
+    transition: border-color .2s ease;
+}
+.demo-card:hover { border-color: #ffffff15; }
+.demo-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.demo-card-title span { font-size: 15px; }
+.demo-stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.demo-stat {
+    padding: 12px 14px;
+    border: 1px solid #ffffff0a;
+    border-radius: 10px;
+    background: #0d0e14;
+}
+.demo-stat-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.demo-stat-value { font-size: 14px; font-weight: 750; color: var(--text); font-family: ui-monospace, monospace; }
+.demo-stat-value.ok { color: #4ade80; }
+.demo-stat-value.warn { color: #facc15; }
+.demo-stat-value.err { color: var(--danger); }
+.demo-stat-value.accent { color: var(--accent); }
+.demo-steps {
+    display: grid;
+    gap: 8px;
+}
+.demo-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #0d0e14;
+    border: 1px solid #ffffff08;
+    transition: border-color .2s ease, background .2s ease;
+}
+.demo-step.active-step {
+    border-color: #e5091440;
+    background: #1a0c0e;
+}
+.demo-step.done-step {
+    border-color: #4ade8030;
+    background: #0a1410;
+}
+.demo-step-num {
+    display: grid;
+    place-items: center;
+    width: 26px; height: 26px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #252525;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+.demo-step.active-step .demo-step-num { background: var(--accent); color: #fff; }
+.demo-step.done-step .demo-step-num { background: #4ade8030; color: #4ade80; }
+.demo-step-content { flex: 1; }
+.demo-step-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.demo-step-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+.demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.demo-btn:hover { transform: translateY(-1px); border-color: #ffffff30; background: #2a2b35; }
+.demo-btn:active { transform: translateY(0); }
+.demo-btn.primary {
+    background: linear-gradient(135deg, #e50914, #c40812);
+    border-color: transparent;
+    box-shadow: 0 4px 16px #e5091430;
+}
+.demo-btn.primary:hover { box-shadow: 0 6px 22px #e5091450; }
+.demo-btn.success { border-color: #4ade8040; color: #4ade80; background: #4ade8010; }
+.demo-btn.success:hover { background: #4ade8018; border-color: #4ade8060; }
+.demo-btn.danger-btn { border-color: #ff777740; color: var(--danger); background: #ff777710; }
+.demo-btn.danger-btn:hover { background: #ff777718; }
+.demo-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.demo-replica-list { display: grid; gap: 6px; margin-top: 10px; }
+.demo-replica-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #0d0e14;
+    border: 1px solid #ffffff08;
+    font-size: 12px;
+    font-family: ui-monospace, monospace;
+}
+.demo-replica-row.current { border-color: #e5091440; background: #1a0c0e; }
+.demo-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .5px;
+}
+.demo-pill.green { background: #4ade8020; color: #4ade80; border: 1px solid #4ade8030; }
+.demo-pill.red { background: #ff777720; color: var(--danger); border: 1px solid #ff777740; }
+.demo-pill.blue { background: #60a5fa20; color: #60a5fa; border: 1px solid #60a5fa30; }
+.demo-pill.yellow { background: #facc1520; color: #facc15; border: 1px solid #facc1540; }
+.demo-log {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #080808;
+    border: 1px solid #ffffff08;
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    color: #4ade80;
+    min-height: 36px;
+    line-height: 1.6;
+}
+.demo-spinner {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border: 2px solid #ffffff20;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -1165,6 +1423,309 @@ async function initialize() {
 }
 
 initialize();
+
+// ── Demo UAS Panel Logic ────────────────────────────────────────────
+let demoStepCurrent = 1;
+let demoPingCount = 0;
+
+function showDemoPanel() {
+    document.getElementById('demoModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    demoPing();
+}
+
+function hideDemoPanel() {
+    document.getElementById('demoModal').hidden = true;
+    document.body.style.overflow = '';
+}
+
+function demoLog(msg, color = '#4ade80') {
+    const el = document.getElementById('demoLog');
+    const time = new Date().toLocaleTimeString('id-ID');
+    el.innerHTML += `\n[${time}] ${msg}`;
+    el.style.color = color;
+    el.scrollTop = el.scrollHeight;
+}
+
+function demoSetStep(step) {
+    demoStepCurrent = step;
+    for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`demoStep${i}`);
+        if (!el) continue;
+        el.classList.remove('active-step', 'done-step');
+        if (i < step) el.classList.add('done-step');
+        else if (i === step) el.classList.add('active-step');
+    }
+}
+
+async function demoPing() {
+    const btn = document.getElementById('demoPingBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="demo-spinner"></span> Memproses...';
+
+    document.getElementById('demoReqStatus').textContent = '⟳ Mengirim...';
+    document.getElementById('demoReqStatus').className = 'demo-stat-value warn';
+
+    try {
+        const result = await api('/api/demo/cluster-info');
+        demoPingCount++;
+
+        // Update kartu login
+        document.getElementById('demoUserName').textContent = result.user?.name || '—';
+        document.getElementById('demoUserEmail').textContent = result.user?.email || '—';
+        document.getElementById('demoTokenStatus').textContent = '✓ Valid — Sesi Aktif';
+        document.getElementById('demoTokenStatus').className = 'demo-stat-value ok';
+
+        // Update kartu container
+        document.getElementById('demoServedBy').textContent = result.servedBy;
+        document.getElementById('demoTimestamp').textContent = new Date(result.timestamp).toLocaleString('id-ID');
+        document.getElementById('demoReqStatus').textContent = `✓ Berhasil (ping ke-${demoPingCount})`;
+        document.getElementById('demoReqStatus').className = 'demo-stat-value ok';
+
+        // Update replica
+        const replicaCount = result.replicas?.length || '?';
+        document.getElementById('demoReplicaCount').textContent = replicaCount + ' replica';
+        document.getElementById('demoReplicaCount').className = 'demo-stat-value ok';
+
+        // Render daftar replica
+        const list = document.getElementById('demoReplicaList');
+        if (result.replicas && result.replicas.length > 0) {
+            list.innerHTML = result.replicas.map(r => `
+                <div class="demo-replica-row ${r.name?.includes(result.servedBy?.substring(0,6)) ? 'current' : ''}">
+                    <span style="color:var(--text)">${escapeHtml(r.name || r.id)}</span>
+                    <span style="color:var(--muted)">${escapeHtml(r.node || '')}</span>
+                    <span class="demo-pill green">${escapeHtml(r.state || 'running')}</span>
+                </div>`).join('');
+        } else {
+            list.innerHTML = `<div class="demo-replica-row">
+                <span style="color:var(--muted)">Container: <strong style="color:#60a5fa">${escapeHtml(result.servedBy)}</strong></span>
+                <span class="demo-pill green">running</span>
+            </div>`;
+        }
+
+        demoLog(`✓ Request berhasil → served by: ${result.servedBy} | user: ${result.user?.name}`);
+
+        // Auto-advance steps
+        if (demoStepCurrent === 1) demoSetStep(2);
+        else if (demoStepCurrent === 5) demoSetStep(5);
+
+    } catch (err) {
+        document.getElementById('demoReqStatus').textContent = '✗ Gagal — ' + err.message;
+        document.getElementById('demoReqStatus').className = 'demo-stat-value err';
+        document.getElementById('demoTokenStatus').textContent = '✗ Token Tidak Valid';
+        document.getElementById('demoTokenStatus').className = 'demo-stat-value err';
+        demoLog(`✗ Error: ${err.message}`, '#ff7777');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🔄 Ping — Test Request Terproteksi';
+    }
+}
+
+async function demoScale(action, label) {
+    const logMsg = `→ Mengirim perintah: ${label}...`;
+    demoLog(logMsg, '#facc15');
+
+    // Update step
+    if (action === 'scale_2' && demoStepCurrent <= 1) demoSetStep(1);
+    if (action === 'scale_0') demoSetStep(3);
+    if (action === 'scale_2' && demoStepCurrent === 3) demoSetStep(4);
+
+    try {
+        const result = await api('/api/demo/scale', {
+            method: 'POST',
+            body: JSON.stringify({ action })
+        });
+        demoLog(`✓ ${result.message}`, '#4ade80');
+        if (action !== 'scale_0') {
+            setTimeout(() => {
+                demoLog('⟳ Auto-refresh setelah 15 detik...', '#60a5fa');
+                setTimeout(demoPing, 15000);
+            }, 500);
+        }
+        if (action === 'scale_2' && demoStepCurrent === 4) {
+            demoSetStep(5);
+        }
+    } catch (err) {
+        demoLog(`⚠ Perintah dikirim tapi tidak bisa dieksekusi dari container ini.`, '#facc15');
+        demoLog(`  Jalankan manual: docker service scale streamfix_stack_backend=N`, '#facc15');
+    }
+}
+
+// Event listeners demo panel
+document.getElementById('demoFab').addEventListener('click', showDemoPanel);
+document.getElementById('demoClose').addEventListener('click', hideDemoPanel);
+document.getElementById('demoModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) hideDemoPanel();
+});
+document.getElementById('demoPingBtn').addEventListener('click', demoPing);
+document.getElementById('demoScale2').addEventListener('click', () => demoScale('scale_2', 'Scale ke 2 replica'));
+document.getElementById('demoScale0').addEventListener('click', () => demoScale('scale_0', 'Scale ke 0 (matikan semua)'));
+document.getElementById('demoScale1').addEventListener('click', () => demoScale('scale_1', 'Scale ke 1 replica'));
+document.getElementById('demoScaleForce').addEventListener('click', () => demoScale('force_restart', 'Force restart'));
+document.getElementById('demoResetSteps').addEventListener('click', () => {
+    demoSetStep(1);
+    document.getElementById('demoLog').innerHTML = 'Langkah direset. Tekan Ping untuk memulai ulang...';
+    demoPingCount = 0;
+});
+
+// Tampilkan FAB saat dashboard muncul
+const _origLoadDashboard = loadDashboard;
+// Patch loadDashboard untuk show demo fab
+async function loadDashboard(user) {
+    await _origLoadDashboard(user);
+    document.getElementById('demoFab').hidden = false;
+    // Isi nama user di demo stat
+    document.getElementById('demoUserName').textContent = state.user?.name || '—';
+    document.getElementById('demoUserEmail').textContent = state.user?.email || '—';
+}
 </script>
+
+<!-- ── Demo UAS Button (muncul setelah login) ── -->
+<button class="demo-fab" id="demoFab" hidden type="button" aria-label="Buka panel demo UAS">
+    <span class="fab-dot"></span>
+    🎓 Demo UAS
+</button>
+
+<!-- ── Demo UAS Modal ── -->
+<div class="demo-modal" id="demoModal" hidden role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <div class="demo-box">
+        <div class="demo-header">
+            <div class="demo-header-left">
+                <span class="demo-badge">🎓 UAS Cloud</span>
+                <h2 class="demo-title" id="demoTitle">Soal 1 — Stateless Login & Scaling</h2>
+            </div>
+            <button class="demo-close" id="demoClose" type="button" aria-label="Tutup panel demo">×</button>
+        </div>
+        <div class="demo-body">
+
+            <!-- Kartu: Status Login -->
+            <div class="demo-card">
+                <p class="demo-card-title"><span>👤</span> Status Login Stateless</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">User</div>
+                        <div class="demo-stat-value accent" id="demoUserName">—</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Email</div>
+                        <div class="demo-stat-value" id="demoUserEmail" style="font-size:12px">—</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">JWT Token</div>
+                        <div class="demo-stat-value ok" id="demoTokenStatus">✓ Valid</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Auth Type</div>
+                        <div class="demo-stat-value" style="color:#60a5fa">Stateless JWT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu: Container Responder -->
+            <div class="demo-card">
+                <p class="demo-card-title"><span>🖥️</span> Container yang Melayani Request</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Served By (Hostname)</div>
+                        <div class="demo-stat-value accent" id="demoServedBy">—</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Timestamp</div>
+                        <div class="demo-stat-value" id="demoTimestamp" style="font-size:11px">—</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Status Request</div>
+                        <div class="demo-stat-value" id="demoReqStatus">—</div>
+                    </div>
+                </div>
+                <div class="demo-actions">
+                    <button class="demo-btn primary" id="demoPingBtn" type="button">🔄 Ping — Test Request Terproteksi</button>
+                </div>
+                <div class="demo-log" id="demoLog">Tekan Ping untuk memulai uji stateless...</div>
+            </div>
+
+            <!-- Kartu: Replika Aktif -->
+            <div class="demo-card">
+                <p class="demo-card-title"><span>⚙️</span> Kontrol Replika Backend</p>
+                <div class="demo-stat-row">
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Replika Aktif</div>
+                        <div class="demo-stat-value ok" id="demoReplicaCount">—</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="demo-stat-label">Service</div>
+                        <div class="demo-stat-value" style="font-size:11px">streamfix_backend</div>
+                    </div>
+                </div>
+                <div class="demo-actions">
+                    <button class="demo-btn success" id="demoScale2" type="button">▲ Scale ke 2</button>
+                    <button class="demo-btn danger-btn" id="demoScale0" type="button">■ Scale ke 0</button>
+                    <button class="demo-btn" id="demoScale1" type="button">● Scale ke 1</button>
+                    <button class="demo-btn" id="demoScaleForce" type="button">⟳ Restart Paksa</button>
+                </div>
+                <div class="demo-replica-list" id="demoReplicaList">
+                    <p style="color:var(--muted);font-size:12px">Tekan Ping untuk melihat daftar replica...</p>
+                </div>
+            </div>
+
+            <!-- Kartu: Panduan Langkah Demo -->
+            <div class="demo-card">
+                <p class="demo-card-title"><span>📋</span> Panduan Demo ke Dosen</p>
+                <div class="demo-steps">
+                    <div class="demo-step active-step" id="demoStep1">
+                        <div class="demo-step-num">1</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Scale ke 2 Replica</div>
+                            <div class="demo-step-desc">Tekan tombol "Scale ke 2" di atas → tunggu 15 detik → tekan Ping untuk verifikasi</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep2">
+                        <div class="demo-step-num">2</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Login ke Aplikasi</div>
+                            <div class="demo-step-desc">Sudah login ✓ — Token JWT tersimpan di cookie browser, bukan di server</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep3">
+                        <div class="demo-step-num">3</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Matikan Semua Replica (Scale ke 0)</div>
+                            <div class="demo-step-desc">Tekan "Scale ke 0" → semua container backend mati → tunggu 5 detik</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep4">
+                        <div class="demo-step-num">4</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Nyalakan Replica Baru (Scale ke 2)</div>
+                            <div class="demo-step-desc">Tekan "Scale ke 2" lagi → tunggu 15 detik → container baru muncul (ID berbeda)</div>
+                        </div>
+                    </div>
+                    <div class="demo-step" id="demoStep5">
+                        <div class="demo-step-num">5</div>
+                        <div class="demo-step-content">
+                            <div class="demo-step-title">Tekan Ping → Tidak Logout = STATELESS ✅</div>
+                            <div class="demo-step-desc">Tekan "Ping" → response berhasil dengan data user → "Served By" menunjukkan container BARU → sesi tetap valid karena JWT tidak disimpan di server</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-actions" style="margin-top:16px">
+                    <button class="demo-btn" id="demoResetSteps" type="button">↺ Reset Langkah</button>
+                </div>
+            </div>
+
+            <!-- Kartu: Penjelasan Stateless -->
+            <div class="demo-card" style="border-color:#60a5fa20;background:#0a0d18">
+                <p class="demo-card-title" style="color:#60a5fa"><span>💡</span> Mengapa Tidak Logout?</p>
+                <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0">
+                    Token JWT ditandatangani dengan <code style="color:#60a5fa;background:#ffffff0a;padding:1px 5px;border-radius:4px">JWT_SECRET</code> yang sama di semua replica.
+                    Cookie disimpan di browser — bukan di memori server. Saat replica baru menyala,
+                    ia bisa langsung verifikasi token lama karena secret-nya sama.
+                    Itulah definisi <strong style="color:var(--text)">Stateless Authentication</strong>.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
 </body>
 </html>

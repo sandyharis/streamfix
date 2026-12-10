@@ -756,6 +756,65 @@ app.get('/api/stream/data', asyncRoute(async (req, res) => {
     return res.json({ source: 'database', cdn: CDN_ACTIVE ? 'active' : 'disabled', data });
 }));
 
+// --- Demo UAS Soal 1: Cluster Info ---
+app.get('/api/demo/cluster-info', requireAuth, asyncRoute(async (req, res) => {
+    const os = require('os');
+    const { exec } = require('child_process');
+
+    // Ambil daftar replica backend dari Docker (jika tersedia)
+    const replicas = await new Promise(resolve => {
+        exec('docker service ps streamfix_stack_backend --filter "desired-state=running" --format "{{.ID}}|{{.Name}}|{{.Node}}|{{.CurrentState}}" 2>/dev/null || echo ""', (err, stdout) => {
+            if (err || !stdout.trim()) return resolve([]);
+            const rows = stdout.trim().split('\n').filter(Boolean).map(line => {
+                const [id, name, node, state] = line.split('|');
+                return { id: (id||'').substring(0,12), name: name||'', node: node||'', state: state||'' };
+            });
+            resolve(rows);
+        });
+    });
+
+    return res.json({
+        servedBy: os.hostname(),
+        nodeRole: process.env.NODE_ENV || 'production',
+        timestamp: new Date().toISOString(),
+        authenticated: true,
+        user: req.user,
+        replicas
+    });
+}));
+
+// --- Demo UAS Soal 1: Scale Control ---
+app.post('/api/demo/scale', requireAuth, asyncRoute(async (req, res) => {
+    const { exec } = require('child_process');
+    const { action } = req.body;
+
+    const commands = {
+        'scale_1': 'docker service scale streamfix_stack_backend=1',
+        'scale_2': 'docker service scale streamfix_stack_backend=2',
+        'scale_0': 'docker service scale streamfix_stack_backend=0',
+        'scale_4': 'docker service scale streamfix_stack_backend=4',
+        'scale_5': 'docker service scale streamfix_stack_backend=5',
+        'force_restart': 'docker service update --force streamfix_stack_backend'
+    };
+
+    const cmd = commands[action];
+    if (!cmd) {
+        return sendError(res, 400, 'INVALID_ACTION', `Action tidak valid. Pilih: ${Object.keys(commands).join(', ')}`);
+    }
+
+    // Jalankan perintah (non-blocking)
+    exec(cmd, (err, stdout, stderr) => {
+        if (err) console.error('Scale command error:', err.message);
+    });
+
+    return res.json({
+        ok: true,
+        action,
+        command: cmd,
+        message: `Perintah "${cmd}" dikirim. Tunggu 10-15 detik.`
+    });
+}));
+
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Endpoint tidak ditemukan.'));
 
 app.use((error, req, res, next) => {
