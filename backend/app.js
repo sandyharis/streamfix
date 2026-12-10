@@ -1086,6 +1086,84 @@ app.post('/api/demo/autoscale', requireAuth, asyncRoute(async (req, res) => {
     return sendError(res, 400, 'INVALID_ACTION', 'Action harus: start, stop, atau clearlog');
 }));
 
+// --- Demo UAS Soal 4: Sharding info (distribusi lagu per shard) ---
+app.get('/api/demo/shard/info', requireAuth, asyncRoute(async (req, res) => {
+    const shards = [];
+    let total = 0;
+    for (let i = 0; i < shardPools.length; i++) {
+        const result = await shardPools[i].query(
+            'SELECT id, title, genre FROM songs ORDER BY id'
+        );
+        total += result.rows.length;
+        shards.push({
+            shard: i + 1,
+            count: result.rows.length,
+            songs: result.rows.map(r => ({ id: r.id, title: r.title, genre: r.genre }))
+        });
+    }
+    // Prediksi shard untuk kandidat ID berikutnya
+    let nextId = 0;
+    for (const s of shards) {
+        for (const song of s.songs) if (song.id > nextId) nextId = song.id;
+    }
+    nextId += 1;
+    const predictions = [];
+    for (let id = nextId; id < nextId + 3; id++) {
+        predictions.push({ id, shard: getShardIndex(id) + 1 });
+    }
+    return res.json({ total, shards, nextId, predictions });
+}));
+
+// --- Demo UAS Soal 4: Tambah lagu (otomatis ke shard sesuai SHA-256 hash) ---
+app.post('/api/demo/shard/song', requireAuth, asyncRoute(async (req, res) => {
+    const count = Math.min(Math.max(Number(req.body.count) || 1, 1), 5);
+
+    // Cari ID berikutnya (MAX di semua shard)
+    let maxId = 0;
+    await Promise.all(shardPools.map(async pool => {
+        const r = await pool.query('SELECT COALESCE(MAX(id), 0) AS max_id FROM songs');
+        if (r.rows[0].max_id > maxId) maxId = r.rows[0].max_id;
+    }));
+
+    const added = [];
+    for (let i = 0; i < count; i++) {
+        const id = maxId + 1 + i;
+        const shardIndex = getShardIndex(id);
+        const title = `Lagu Demo ${id}`;
+        await shardPools[shardIndex].query(
+            `INSERT INTO songs (id, title, genre, release_year, rating, poster_path, video_url)
+             VALUES ($1, $2, $3, 2024, 7.5, '/images/aku-ada-untukmu.png', '/videos/aku-ada-untukmu.mp4')
+             ON CONFLICT (id) DO NOTHING`,
+            [id, title, 'Demo']
+        );
+        added.push({ id, title, shard: shardIndex + 1 });
+    }
+    return res.json({ added });
+}));
+
+// --- Demo UAS Soal 4: Hapus lagu (otomatis dari shard yang benar) ---
+app.post('/api/demo/shard/song/delete', requireAuth, asyncRoute(async (req, res) => {
+    const count = Math.min(Math.max(Number(req.body.count) || 1, 1), 5);
+
+    // Kumpulkan semua lagu Demo terbaru (hapus dari yang paling baru)
+    let allDemo = [];
+    await Promise.all(shardPools.map(async (pool, idx) => {
+        const r = await pool.query(
+            "SELECT id, title FROM songs WHERE genre = 'Demo' ORDER BY id DESC"
+        );
+        r.rows.forEach(row => allDemo.push({ id: row.id, title: row.title, shard: idx + 1 }));
+    }));
+    allDemo.sort((a, b) => b.id - a.id);
+
+    const deleted = [];
+    for (const song of allDemo.slice(0, count)) {
+        const shardIndex = getShardIndex(song.id);
+        await shardPools[shardIndex].query('DELETE FROM songs WHERE id = $1', [song.id]);
+        deleted.push({ id: song.id, title: song.title, shard: shardIndex + 1 });
+    }
+    return res.json({ deleted });
+}));
+
 app.use((req, res) => sendError(res, 404, 'NOT_FOUND', 'Endpoint tidak ditemukan.'));
 
 app.use((error, req, res, next) => {

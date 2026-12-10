@@ -349,7 +349,7 @@ volumes:
 
 configs:
   streamfix_html:
-    name: streamfix_html_v8
+    name: streamfix_html_v9
     file: ./frontend/streamfix.html
   streamfix_nginx:
     name: streamfix_nginx_v3
